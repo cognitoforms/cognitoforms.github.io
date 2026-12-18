@@ -4444,23 +4444,55 @@ function prepareStudyForm() {
 	studyForm = loadCognito().then(Cognito => {
 		const wrap = document.createElement('div');
 		wrap.setAttribute('aria-hidden', 'true');
-		wrap.inert = true;
 		wrap.style.cssText = 'position:fixed;left:-10000px;top:0;width:600px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none;';
 		const host = wrap.appendChild(document.createElement('div'));
 		document.body.appendChild(wrap);
 		const handle = Cognito('VSqLsE7970G2a-Ir3-x6cg').mount('378', host);
+		handle.wrap = wrap;
 		return handle.ready.then(() => handle);
 	});
 	studyForm.catch(() => { studyForm = null; });
 	return studyForm;
+}
+const STUDY_LABELS = {
+	ParticipantID: 'Participant ID', StudyID: 'Study ID', SessionID: 'Session ID', Version: 'Version',
+	Task1Answer: 'Task 1 Answer', Task1Correct: 'Task 1 Correct', Task1Seconds: 'Task 1 Seconds',
+	Task2Answer: 'Task 2 Answer', Task2Correct: 'Task 2 Correct', Task2Seconds: 'Task 2 Seconds',
+	StatusBarFoundBy: 'Status Bar Found By', StatusBarFoundAtSeconds: 'Status Bar Found At Seconds',
+	TotalSeconds: 'Total Seconds', ScreenSize: 'Screen Size', ClickLog: 'Click Log'
+};
+function fillStudyForm(root, data) {
+	const fields = [...root.querySelectorAll('.cog-field')];
+	const fieldFor = label => fields.find(f => (f.querySelector('label, legend, .cog-label')?.textContent || '').trim() === label);
+	const missing = [];
+	Object.entries(STUDY_LABELS).forEach(([key, label]) => {
+		const f = fieldFor(label), v = data[key];
+		if (!f) { missing.push(label); return; }
+		if (typeof v === 'boolean') {
+			const radio = [...f.querySelectorAll('input[type="radio"]')].find(r => (r.closest('label')?.textContent || '').trim() === (v ? 'Yes' : 'No'));
+			if (radio && !radio.checked) radio.click();
+			return;
+		}
+		const el = f.querySelector('textarea, input');
+		if (!el) { missing.push(label); return; }
+		el.focus();
+		el.value = v == null ? '' : String(v);
+		el.dispatchEvent(new Event('input', { bubbles: true }));
+		el.dispatchEvent(new Event('change', { bubbles: true }));
+		el.blur();
+	});
+	return missing;
 }
 function sendStudyEntry() {
 	const data = studyEntry();
 	return prepareStudyForm().then(handle => new Promise((resolve, reject) => {
 		const timer = setTimeout(() => reject(new Error('timeout')), 20000);
 		handle.on('afterSubmit', () => { clearTimeout(timer); resolve(); });
-		handle.prefill(data);
-		setTimeout(() => handle.submit(), 300);
+		const active = document.activeElement;
+		const missing = fillStudyForm(handle.wrap, data);
+		if (active && active.focus) active.focus({ preventScroll: true });
+		if (missing.length) console.warn('Study form fields not found:', missing);
+		setTimeout(() => handle.submit(), 400);
 	}));
 }
 {
