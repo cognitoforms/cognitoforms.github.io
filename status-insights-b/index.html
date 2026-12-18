@@ -2134,13 +2134,7 @@ body.has-entry-details .task-card { right: min(calc(var(--entry-details-width, 7
 .task-card__results summary, .task-card__results dt, .task-card__results li span { color: var(--tc-muted); }
 
 .task-card__link { color: var(--tc-accent); font-weight: 600; }
-#task-body .cog-form .cog-header, #task-body .cog-form .cog-body .cog-row, #task-body .cog-form .cog-branding { display: none !important; }
-#task-body .cog-form { margin: 0 !important; padding: 0 !important; max-width: none !important; }
-#task-body .cog-form .cog-form__container { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; width: auto !important; }
-#task-body .cog-form .cog-body, #task-body .cog-form .cog-page, #task-body .cog-form .cog-page__navigation { padding: 0 !important; margin: 0 !important; }
-#task-body .cog-form .cog-page__navigation { display: flex !important; justify-content: flex-end !important; }
-#task-body .cog-form .cog-button--submit { background: var(--tc-accent) !important; color: #1c2626 !important; border: 0 !important; border-radius: 6px !important; font: inherit !important; font-weight: 600 !important; min-height: 36px !important; padding: 0 16px !important; }
-#task-body .cog-form .cog-button--submit:hover { background: #5cd6ca !important; }
+.task-card__error { margin: 0; color: #ffb4a8; }
 .task-card__choices { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .task-card__choices legend { padding: 0; margin-bottom: 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-muted); font-weight: 600; }
 .task-card__choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
@@ -4444,29 +4438,66 @@ function loadCognito() {
 		document.head.appendChild(s);
 	});
 }
-function mountStudyForm(host) {
-	const data = studyEntry();
-	return loadCognito().then(Cognito => new Promise((resolve, reject) => {
+let studyForm = null;
+function prepareStudyForm() {
+	if (studyForm) return studyForm;
+	studyForm = loadCognito().then(Cognito => {
+		const host = document.createElement('div');
+		host.setAttribute('aria-hidden', 'true');
+		host.style.cssText = 'position:fixed;left:-10000px;top:0;width:600px;height:1px;overflow:hidden;';
+		document.body.appendChild(document.createElement('div')).appendChild(host);
 		const handle = Cognito('VSqLsE7970G2a-Ir3-x6cg').mount('378', host);
-		handle.on('afterSubmit', () => resolve());
-		handle.ready.then(() => handle.prefill(data), reject);
+		return handle.ready.then(() => handle);
+	});
+	studyForm.catch(() => { studyForm = null; });
+	return studyForm;
+}
+function sendStudyEntry() {
+	const data = studyEntry();
+	return prepareStudyForm().then(handle => new Promise((resolve, reject) => {
+		const timer = setTimeout(() => reject(new Error('timeout')), 20000);
+		handle.on('afterSubmit', () => { clearTimeout(timer); resolve(); });
+		handle.prefill(data);
+		setTimeout(() => handle.submit(), 300);
 	}));
+}
+{
+	const baseStart = startTask;
+	startTask = function (id) {
+		baseStart(id);
+		if (id === FLOW[FLOW.length - 1]) prepareStudyForm();
+	};
 }
 {
 	const baseFinish = finishTask;
 	finishTask = function () {
-		const before = flowResults.length;
+		const submit = document.getElementById('task-submit');
+		const answer = document.getElementById('task-answer');
+		if (task && task.id === FLOW[FLOW.length - 1] && answer && answer.value.trim() && submit) {
+			if (submit.disabled) return;
+			submit.disabled = true;
+			submit.textContent = 'Submitting…';
+			task.done = true;
+			const ms = Date.now() - task.start, g = TASKS[task.id].grade(answer.value.trim());
+			flowResults.push({ id: task.id, answer: answer.value.trim(), note: g.note, right: g.right, ms, log: task.log.slice() });
+			const done = STUDY.cc ? `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(STUDY.cc)}` : '';
+			const finish = () => {
+				taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`
+					+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
+				if (done) setTimeout(() => { location.href = done; }, 1500);
+			};
+			sendStudyEntry().then(finish, () => {
+				if (!STUDY.pid) { finish(); return; }
+				flowResults.pop();
+				task.done = false;
+				submit.disabled = false;
+				submit.textContent = 'Submit';
+				taskBody.querySelector('.task-card__error')?.remove();
+				submit.closest('.task-card__actions').insertAdjacentHTML('beforebegin', `<p class="task-card__error">Your results didn’t send. Please click Submit again.</p>`);
+			});
+			return;
+		}
 		baseFinish();
-		if (flowResults.length === before || flowResults.length < FLOW.length) return;
-		const done = STUDY.cc ? `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(STUDY.cc)}` : '';
-		taskBody.innerHTML = `<p class="task-card__done">Thanks! One last step: send your results.</p><div class="task-card__send"><div></div></div>`;
-		mountStudyForm(taskBody.querySelector('.task-card__send > div')).then(() => {
-			taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`
-				+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
-			if (done) setTimeout(() => { location.href = done; }, 1500);
-		}, () => {
-			taskBody.innerHTML = STUDY.pid ? `<p class="task-card__done">Something went wrong sending your results. Please refresh the page and try again.</p>` : `<p class="task-card__done">Thanks! You’re all done.</p>`;
-		});
 	};
 }
 taskBody.addEventListener('click', e => {
