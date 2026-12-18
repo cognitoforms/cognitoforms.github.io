@@ -2135,6 +2135,17 @@ body.has-entry-details .task-card { right: min(calc(var(--entry-details-width, 7
 
 .task-card__link { color: var(--tc-accent); font-weight: 600; }
 .task-card__error { margin: 0; color: #ffb4a8; }
+.task-card__ease { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.task-card__ease legend { padding: 0; margin-bottom: 10px; }
+.task-card__scale { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.task-card__scale label { position: relative; display: block; }
+.task-card__scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.task-card__scale span { display: flex; align-items: center; justify-content: center; height: 32px; border: 1px solid rgb(255 255 255 / .4); border-radius: 6px; font-weight: 600; transition: border-color var(--duration-hovered); }
+.task-card__scale label:hover span { border-color: rgb(255 255 255 / .7); }
+.task-card__scale input:checked + span { border-color: var(--tc-accent); background: rgb(46 196 182 / .14); color: var(--tc-accent); }
+.task-card__scale input:focus-visible + span { outline: 2px solid var(--tc-accent); outline-offset: 2px; }
+.task-card__scale-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--tc-muted); }
+.task-card__body #task-comment { height: auto; padding: 6px 8px; resize: vertical; }
 .task-card__send { position: relative; }
 #task-body .study-form .cog-header, #task-body .study-form .cog-branding, #task-body .study-form .cog-row:not(:has(#cog-recaptcha)) { display: none !important; }
 #task-body .study-form .cog-form, #task-body .study-form .cog-form__container, #task-body .study-form .cog-page { background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
@@ -4371,19 +4382,45 @@ render();
 const FLOW = ['slowest', 'review'];
 const FLOW_NAMES = { slowest: 'Slowest status (Facility Rental Request)', review: 'Longest in review (Volunteer Application)' };
 let flowResults = [];
+let flowComment = '';
+let completeFlow = () => { taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`; };
+function showFeedback(id) {
+	const last = FLOW.indexOf(id) === FLOW.length - 1;
+	taskBody.dataset.feedback = id;
+	taskBody.innerHTML = `<fieldset class="task-card__ease"><legend class="task-card__prompt">How easy or difficult was this task?</legend>
+		<div class="task-card__scale">${[1, 2, 3, 4, 5, 6, 7].map(n => `<label><input type="radio" name="task-ease" value="${n}"><span>${n}</span></label>`).join('')}</div>
+		<div class="task-card__scale-ends"><span>Very difficult</span><span>Very easy</span></div></fieldset>
+		${last ? `<label for="task-comment">Anything confusing? (optional)</label><textarea class="input" id="task-comment" rows="3"></textarea>` : ''}
+		<div class="task-card__actions"><button type="button" class="button button--primary" id="task-submit">${last ? 'Submit' : 'Next task'}</button></div>`;
+}
+taskBody.addEventListener('change', e => { if (e.target.name === 'task-ease') taskBody.querySelector('.task-card__ease + .task-card__error')?.remove(); });
 {
 	const baseStart = startTask;
 	startTask = function (id) {
-		if (id === FLOW[0]) flowResults = [];
+		if (id === FLOW[0]) { flowResults = []; flowComment = ''; }
+		delete taskBody.dataset.feedback;
 		baseStart(id);
 		const head = document.getElementById('task-toggle');
 		if (head && head.firstChild) head.firstChild.textContent = `Task ${FLOW.indexOf(id) + 1} of ${FLOW.length} `;
-		const submit = document.getElementById('task-submit');
-		if (submit && FLOW.indexOf(id) < FLOW.length - 1) submit.textContent = 'Next task';
 	};
 }
 endTask = function () {};
 finishTask = function () {
+	const fb = taskBody.dataset.feedback;
+	if (fb) {
+		const pick = taskBody.querySelector('[name="task-ease"]:checked');
+		if (!pick) {
+			if (!taskBody.querySelector('.task-card__ease + .task-card__error')) taskBody.querySelector('.task-card__ease').insertAdjacentHTML('afterend', '<p class="task-card__error">Pick a number from 1 to 7.</p>');
+			return;
+		}
+		const res = flowResults.find(x => x.id === fb);
+		if (res) res.ease = +pick.value;
+		const next = FLOW[FLOW.indexOf(fb) + 1];
+		if (next) { startTask(next); return; }
+		flowComment = (document.getElementById('task-comment')?.value || '').trim();
+		completeFlow();
+		return;
+	}
 	const input = document.getElementById('task-answer');
 	const answer = input.value.trim();
 	if (!answer) { (taskBody.querySelector('[name="task-choice"]') || document.getElementById('task-answer')).focus(); return; }
@@ -4391,11 +4428,7 @@ finishTask = function () {
 	const ms = Date.now() - task.start;
 	const g = TASKS[task.id].grade(answer);
 	flowResults.push({ id: task.id, answer, note: g.note, right: g.right, ms, log: task.log.slice() });
-	const i = FLOW.indexOf(task.id);
-	if (i < FLOW.length - 1) { startTask(FLOW[i + 1]); return; }
-	const text = flowResults.map(r => [FLOW_NAMES[r.id], `Answer: ${r.answer} (${r.note})`, `Right answer: ${r.right}`, `Time: ${secs(r.ms)}`, ...r.log.map(l => `${secs(l.t)}  ${l.what}`)].join('\n')).join('\n\n');
-	taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`;
-	taskBody.dataset.copy = text;
+	showFeedback(task.id);
 };
 // ---------- Study recording ----------
 // Sends one entry per participant to the Status Insights Prototype form (cognitoformsmarketing, form 378).
@@ -4455,8 +4488,8 @@ function studyEntry() {
 	const clicks = studyClicks.map(c => `T${c.task} ${stamp(c.t)}  ${c.what}`);
 	return {
 		ParticipantID: STUDY.pid, StudyID: STUDY.study, SessionID: STUDY.session, Version: STUDY.version,
-		Task1Answer: t1.answer || '', Task1Correct: /^Correct/.test(t1.note || ''), Task1Result: t1.note || '', Task1Seconds: studySecs(t1.ms || 0),
-		Task2Answer: t2.answer || '', Task2Correct: /^Correct/.test(t2.note || ''), Task2Result: t2.note || '', Task2Seconds: studySecs(t2.ms || 0),
+		Task1Answer: t1.answer || '', Task1Correct: /^Correct/.test(t1.note || ''), Task1Result: t1.note || '', Task1Ease: t1.ease ?? null, Task1Seconds: studySecs(t1.ms || 0),
+		Task2Answer: t2.answer || '', Task2Correct: /^Correct/.test(t2.note || ''), Task2Result: t2.note || '', Task2Ease: t2.ease ?? null, Comments: flowComment, Task2Seconds: studySecs(t2.ms || 0),
 		StatusBarFoundBy: statusBarFound ? `${statusBarFound.by} (task ${statusBarFound.task})` : 'Never',
 		StatusBarFoundAtSeconds: statusBarFound ? studySecs(statusBarFound.ms) : null,
 		TotalSeconds: studySecs(Date.now() - studyVisit.first),
@@ -4494,8 +4527,8 @@ function prepareStudyForm() {
 }
 const STUDY_LABELS = {
 	ParticipantID: 'Participant ID', StudyID: 'Study ID', SessionID: 'Session ID', Version: 'Version',
-	Task1Answer: 'Task 1 Answer', Task1Correct: 'Task 1 Correct', Task1Result: 'Task 1 Result', Task1Seconds: 'Task 1 Seconds',
-	Task2Answer: 'Task 2 Answer', Task2Correct: 'Task 2 Correct', Task2Result: 'Task 2 Result', Task2Seconds: 'Task 2 Seconds',
+	Task1Answer: 'Task 1 Answer', Task1Correct: 'Task 1 Correct', Task1Result: 'Task 1 Result', Task1Ease: 'Task 1 Ease', Task1Seconds: 'Task 1 Seconds',
+	Task2Answer: 'Task 2 Answer', Task2Correct: 'Task 2 Correct', Task2Result: 'Task 2 Result', Task2Ease: 'Task 2 Ease', Comments: 'Comments', Task2Seconds: 'Task 2 Seconds',
 	StatusBarFoundBy: 'Status Bar Found By', StatusBarFoundAtSeconds: 'Status Bar Found At Seconds',
 	TotalSeconds: 'Total Seconds', PageLoads: 'Page Loads', ScreenSize: 'Screen Size', ClickLog: 'Click Log'
 };
@@ -4567,66 +4600,56 @@ function showStudyCaptcha(handle) {
 		if (id === FLOW[FLOW.length - 1]) prepareStudyForm();
 	};
 }
-{
-	const baseFinish = finishTask;
-	finishTask = function () {
-		const submit = document.getElementById('task-submit');
-		const answer = document.getElementById('task-answer');
-		if (task && task.id === FLOW[FLOW.length - 1] && answer && answer.value.trim() && submit) {
-			if (taskBody.querySelector('.task-card__send')) { if (!submit.disabled && submit.onclick) submit.click(); return; }
-			if (submit.disabled) return;
-			submit.disabled = true;
-			submit.textContent = 'Submitting…';
-			task.done = true;
-			const ms = Date.now() - task.start, g = TASKS[task.id].grade(answer.value.trim());
-			flowResults.push({ id: task.id, answer: answer.value.trim(), note: g.note, right: g.right, ms, log: task.log.slice() });
-			const done = STUDY.cc ? `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(STUDY.cc)}` : '';
-			const finish = () => {
-				try { sessionStorage.removeItem(`study-visit:${STUDY.session || STUDY.pid || location.pathname}`); } catch (e) {}
-				taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`
-					+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
-				if (done) setTimeout(() => { location.href = done; }, 1500);
-			};
-			const giveUp = () => {
-				try { sessionStorage.removeItem(`study-visit:${STUDY.session || STUDY.pid || location.pathname}`); } catch (e) {}
-				taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done. We couldn’t save your results, but you’ll still get credit.</p>`
-					+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
-			};
-			answer.readOnly = true;
-			const actions = submit.closest('.task-card__actions');
-			const slot = document.createElement('div');
-			slot.className = 'task-card__send';
-			actions.before(slot);
-			const showError = text => {
-				taskBody.querySelector('.task-card__error')?.remove();
-				slot.insertAdjacentHTML('beforebegin', `<p class="task-card__error">${text}</p>`);
-			};
-			let tries = 0;
-			const attempt = () => Promise.race([sendStudyEntry(slot), new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 25000))]).then(finish, err => {
-				tries++;
-				if (err && err.captcha) {
-					showError('Your results didn’t send yet. Check the box, then click Submit.');
-					actions.hidden = true;
-					showStudyCaptcha(err.handle).then(finish, giveUp);
-					return;
-				}
-				if (tries >= 2) { giveUp(); return; }
-				showError('Your results didn’t send yet. Click Submit to try again.');
-				submit.disabled = false;
-				submit.textContent = 'Submit';
-				submit.onclick = e => {
-					e.stopImmediatePropagation();
-					submit.disabled = true;
-					submit.textContent = 'Submitting…';
-					attempt();
-				};
-			});
-			attempt();
+completeFlow = function () {
+	const submit = document.getElementById('task-submit');
+	if (!submit || submit.disabled || taskBody.querySelector('.task-card__send')) return;
+	submit.disabled = true;
+	submit.textContent = 'Submitting…';
+	const done = STUDY.cc ? `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(STUDY.cc)}` : '';
+	const finish = () => {
+		try { sessionStorage.removeItem(`study-visit:${STUDY.session || STUDY.pid || location.pathname}`); } catch (e) {}
+		taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`
+			+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
+		if (done) setTimeout(() => { location.href = done; }, 1500);
+	};
+	const giveUp = () => {
+		try { sessionStorage.removeItem(`study-visit:${STUDY.session || STUDY.pid || location.pathname}`); } catch (e) {}
+		taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done. We couldn’t save your results, but you’ll still get credit.</p>`
+			+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
+	};
+	taskBody.querySelectorAll('[name="task-ease"]').forEach(x => { x.disabled = true; });
+	const comment = document.getElementById('task-comment');
+	if (comment) comment.readOnly = true;
+	const actions = submit.closest('.task-card__actions');
+	const slot = document.createElement('div');
+	slot.className = 'task-card__send';
+	actions.before(slot);
+	const showError = text => {
+		taskBody.querySelector('.task-card__error')?.remove();
+		slot.insertAdjacentHTML('beforebegin', `<p class="task-card__error">${text}</p>`);
+	};
+	let tries = 0;
+	const attempt = () => Promise.race([sendStudyEntry(slot), new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 25000))]).then(finish, err => {
+		tries++;
+		if (err && err.captcha) {
+			showError('Your results didn’t send yet. Check the box, then click Submit.');
+			actions.hidden = true;
+			showStudyCaptcha(err.handle).then(finish, giveUp);
 			return;
 		}
-		baseFinish();
-	};
-}
+		if (tries >= 2) { giveUp(); return; }
+		showError('Your results didn’t send yet. Click Submit to try again.');
+		submit.disabled = false;
+		submit.textContent = 'Submit';
+		submit.onclick = e => {
+			e.stopImmediatePropagation();
+			submit.disabled = true;
+			submit.textContent = 'Submitting…';
+			attempt();
+		};
+	});
+	attempt();
+};
 taskBody.addEventListener('click', e => {
 	if (e.target.closest('#task-next')) startTask(taskBody.dataset.next);
 	else if (e.target.closest('#task-restart')) startTask(FLOW[0]);
