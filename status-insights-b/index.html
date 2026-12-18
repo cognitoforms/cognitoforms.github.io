@@ -4438,8 +4438,8 @@ function studyEntry() {
 	const clicks = studyClicks.map(c => `T${c.task} ${stamp(c.t)}  ${c.what}`);
 	return {
 		ParticipantID: STUDY.pid, StudyID: STUDY.study, SessionID: STUDY.session, Version: STUDY.version,
-		Task1Answer: t1.answer || '', Task1Correct: /^Correct/.test(t1.note || ''), Task1Seconds: studySecs(t1.ms || 0),
-		Task2Answer: t2.answer || '', Task2Correct: /^Correct/.test(t2.note || ''), Task2Seconds: studySecs(t2.ms || 0),
+		Task1Answer: t1.answer || '', Task1Correct: /^Correct/.test(t1.note || ''), Task1Result: t1.note || '', Task1Seconds: studySecs(t1.ms || 0),
+		Task2Answer: t2.answer || '', Task2Correct: /^Correct/.test(t2.note || ''), Task2Result: t2.note || '', Task2Seconds: studySecs(t2.ms || 0),
 		StatusBarFoundBy: statusBarFound ? `${statusBarFound.by} (task ${statusBarFound.task})` : 'Never',
 		StatusBarFoundAtSeconds: statusBarFound ? studySecs(statusBarFound.ms) : null,
 		TotalSeconds: studySecs(Date.now() - studyVisit.first),
@@ -4477,8 +4477,8 @@ function prepareStudyForm() {
 }
 const STUDY_LABELS = {
 	ParticipantID: 'Participant ID', StudyID: 'Study ID', SessionID: 'Session ID', Version: 'Version',
-	Task1Answer: 'Task 1 Answer', Task1Correct: 'Task 1 Correct', Task1Seconds: 'Task 1 Seconds',
-	Task2Answer: 'Task 2 Answer', Task2Correct: 'Task 2 Correct', Task2Seconds: 'Task 2 Seconds',
+	Task1Answer: 'Task 1 Answer', Task1Correct: 'Task 1 Correct', Task1Result: 'Task 1 Result', Task1Seconds: 'Task 1 Seconds',
+	Task2Answer: 'Task 2 Answer', Task2Correct: 'Task 2 Correct', Task2Result: 'Task 2 Result', Task2Seconds: 'Task 2 Seconds',
 	StatusBarFoundBy: 'Status Bar Found By', StatusBarFoundAtSeconds: 'Status Bar Found At Seconds',
 	TotalSeconds: 'Total Seconds', PageLoads: 'Page Loads', ScreenSize: 'Screen Size', ClickLog: 'Click Log'
 };
