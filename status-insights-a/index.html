@@ -4398,6 +4398,8 @@ taskBody.addEventListener('change', e => { if (e.target.name === 'task-ease') ta
 		if (id === FLOW[0]) { flowResults = []; flowComment = ''; }
 		delete taskBody.dataset.feedback;
 		baseStart(id);
+		const submit = document.getElementById('task-submit');
+		if (submit) submit.textContent = 'Next';
 		const head = document.getElementById('task-toggle');
 		if (head && head.firstChild) head.firstChild.textContent = `Task ${FLOW.indexOf(id) + 1} of ${FLOW.length} `;
 	};
