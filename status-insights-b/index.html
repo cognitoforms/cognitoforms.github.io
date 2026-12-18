@@ -2135,6 +2135,12 @@ body.has-entry-details .task-card { right: min(calc(var(--entry-details-width, 7
 
 .task-card__link { color: var(--tc-accent); font-weight: 600; }
 .task-card__error { margin: 0; color: #ffb4a8; }
+.task-card__send { position: relative; }
+#task-body .study-form .cog-header, #task-body .study-form .cog-branding, #task-body .study-form .cog-row:not(:has(#cog-recaptcha)) { display: none !important; }
+#task-body .study-form .cog-form, #task-body .study-form .cog-form__container, #task-body .study-form .cog-page { background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+#task-body .study-form .cog-page__navigation { display: flex !important; justify-content: flex-end; padding: 0 !important; margin-top: 10px !important; }
+#task-body .study-form .cog-button--submit { background: var(--tc-accent) !important; color: #1c2626 !important; border: 0 !important; border-radius: 6px !important; font-weight: 600 !important; }
+#task-body .study-form .cog-button--submit:hover { background: #5cd6ca !important; }
 .task-card__choices { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .task-card__choices legend { padding: 0; margin-bottom: 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-muted); font-weight: 600; }
 .task-card__choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
@@ -4496,17 +4502,44 @@ function fillStudyForm(root, data) {
 	});
 	return missing;
 }
-function sendStudyEntry() {
+function sendStudyEntry(slot) {
 	const data = studyEntry();
 	return prepareStudyForm().then(handle => new Promise((resolve, reject) => {
-		const timer = setTimeout(() => reject(new Error('timeout')), 20000);
-		handle.on('afterSubmit', () => { clearTimeout(timer); resolve(); });
+		const wrap = handle.wrap;
+		if (slot && wrap.parentElement !== slot) {
+			wrap.style.position = 'absolute';
+			slot.appendChild(wrap);
+		}
+		let settled = false;
+		const finish = (fn, v) => { if (settled) return; settled = true; clearTimeout(timer); observer.disconnect(); fn(v); };
+		const timer = setTimeout(() => finish(reject, new Error('timeout')), 15000);
+		const observer = new MutationObserver(() => {
+			if (wrap.querySelector('#cog-recaptcha')) finish(reject, Object.assign(new Error('captcha'), { captcha: true, handle }));
+		});
+		observer.observe(wrap, { childList: true, subtree: true });
+		handle.on('afterSubmit', () => finish(resolve));
 		const active = document.activeElement;
-		const missing = fillStudyForm(handle.wrap, data);
+		const missing = fillStudyForm(wrap, data);
 		if (active && active.focus) active.focus({ preventScroll: true });
 		if (missing.length) console.warn('Study form fields not found:', missing);
 		setTimeout(() => handle.submit(), 400);
 	}));
+}
+function showStudyCaptcha(handle) {
+	const wrap = handle.wrap;
+	wrap.removeAttribute('aria-hidden');
+	wrap.style.cssText = '';
+	wrap.classList.add('study-form');
+	return new Promise((resolve, reject) => {
+		let timer = null;
+		handle.on('afterSubmit', () => { clearTimeout(timer); resolve(); });
+		wrap.addEventListener('click', e => {
+			if (!e.target.closest('.cog-button--submit')) return;
+			const solved = window.grecaptcha && [...wrap.querySelectorAll('textarea[name="g-recaptcha-response"]')].some(t => t.value);
+			if (!solved || timer) return;
+			timer = setTimeout(() => reject(new Error('timeout')), 15000);
+		}, true);
+	});
 }
 {
 	const baseStart = startTask;
@@ -4521,6 +4554,7 @@ function sendStudyEntry() {
 		const submit = document.getElementById('task-submit');
 		const answer = document.getElementById('task-answer');
 		if (task && task.id === FLOW[FLOW.length - 1] && answer && answer.value.trim() && submit) {
+			if (taskBody.querySelector('.task-card__send')) { if (!submit.disabled && submit.onclick) submit.click(); return; }
 			if (submit.disabled) return;
 			submit.disabled = true;
 			submit.textContent = 'Submitting…';
@@ -4534,15 +4568,41 @@ function sendStudyEntry() {
 					+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
 				if (done) setTimeout(() => { location.href = done; }, 1500);
 			};
-			sendStudyEntry().then(finish, () => {
-				if (!STUDY.pid) { finish(); return; }
-				flowResults.pop();
-				task.done = false;
+			const giveUp = () => {
+				try { sessionStorage.removeItem(`study-visit:${STUDY.session || STUDY.pid || location.pathname}`); } catch (e) {}
+				taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done. We couldn’t save your results, but you’ll still get credit.</p>`
+					+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
+			};
+			answer.readOnly = true;
+			const actions = submit.closest('.task-card__actions');
+			const slot = document.createElement('div');
+			slot.className = 'task-card__send';
+			actions.before(slot);
+			const showError = text => {
+				taskBody.querySelector('.task-card__error')?.remove();
+				slot.insertAdjacentHTML('beforebegin', `<p class="task-card__error">${text}</p>`);
+			};
+			let tries = 0;
+			const attempt = () => Promise.race([sendStudyEntry(slot), new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 25000))]).then(finish, err => {
+				tries++;
+				if (err && err.captcha) {
+					showError('Your results didn’t send yet. Check the box, then click Submit.');
+					actions.hidden = true;
+					showStudyCaptcha(err.handle).then(finish, giveUp);
+					return;
+				}
+				if (tries >= 2) { giveUp(); return; }
+				showError('Your results didn’t send yet. Click Submit to try again.');
 				submit.disabled = false;
 				submit.textContent = 'Submit';
-				taskBody.querySelector('.task-card__error')?.remove();
-				submit.closest('.task-card__actions').insertAdjacentHTML('beforebegin', `<p class="task-card__error">Your results didn’t send. Please click Submit again.</p>`);
+				submit.onclick = e => {
+					e.stopImmediatePropagation();
+					submit.disabled = true;
+					submit.textContent = 'Submitting…';
+					attempt();
+				};
 			});
+			attempt();
 			return;
 		}
 		baseFinish();
