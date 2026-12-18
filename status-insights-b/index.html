@@ -3453,13 +3453,13 @@ const TASKS = {
 		form: 'rental',
 		prompt: 'You manage room rentals for a community center. Rental requests get held up at some steps more than others. In which status do rental requests wait the longest?',
 		label: 'Status',
-		choices: () => activeList().map(x => x.name),
+		choices: () => [...activeList().map(x => x.name), 'I couldn’t tell'],
 		grade(answer) {
 			const { right, most } = slowestAnswer();
 			const a = normAns(answer), rt = normAns(right.name);
 			const correct = a.length >= 5 && (a === rt || rt.includes(a) || a.includes(rt));
 			const isName = n => a.length >= 5 && (a === normAns(n) || normAns(n).includes(a));
-			const note = correct ? 'Correct' : isName(most.name) ? 'Incorrect: status with the most entries, not the longest wait' : 'Incorrect';
+			const note = correct ? 'Correct' : a === normAns('I couldn’t tell') ? 'Couldn’t tell' : isName(most.name) ? 'Incorrect: status with the most entries, not the longest wait' : 'Incorrect';
 			return { note, right: `${right.name} (typical ${days(BASE[right.name].typ)})` };
 		}
 	}
