@@ -2289,6 +2289,7 @@ const STATUSES = [
 ];
 const WEIGHTS = [6, 9, 8, 5, 4, 4, 4, 7, 4, 6, 3, 3, 3, 2, 2];
 const FIRST = ['Avery','Jordan','Maria','Sam','Priya','Diego','Hannah','Marcus','Lena','Owen','Grace','Theo','Nia','Caleb','Sofia','Ethan','Imani','Lucas','Rosa','Kenji','Abby','Isaac','Mei','Noah','Zara','Elijah','Tessa','Mateo','Ruth','Felix'];
+const EXTRA_FIRST = ['Adele','Aiden','Alma','Amir','Anika','Arjun','Asher','Bianca','Blake','Bruno','Camila','Carmen','Cecil','Chloe','Clara','Colin','Cora','Dante','Delia','Derek','Eden','Elena','Elise','Emil','Esme','Ezra','Farah','Fiona','Gavin','Gemma','Gideon','Hana','Harper','Hector','Hugo','Ines','Iris','Ivan','Jada','Jasper','Joel','Julia','Kai','Kara','Keira','Leo','Lila','Liam','Lorenzo','Luca','Lydia','Maya','Milo','Mira','Nadia','Naomi','Nico','Nora','Omar','Opal','Oscar','Paige','Pablo','Quinn','Rafael','Reed','Remy','Rhea','Rory','Rowan','Sasha','Selena','Silas','Simone','Soren','Stella','Talia','Tariq','Uma','Vera','Victor','Violet','Wade','Willa','Wyatt','Xavier','Yara','Yusuf','Zane','Zoe','Ada','Bea','Cyrus','Dahlia','Enzo','Freya','Gus','Hazel','Idris','June'];
 const LAST = ['Nguyen','Patel','Garcia','Johnson','Okafor','Kim','Schmidt','Rivera','Brooks','Chen','Hughes','Alvarez','Murphy','Singh','Bennett','Foster','Castillo','Ward','Ito','Reyes','Coleman','Price','Hayes','Lopez'];
 const ROLES = ['Food Pantry','Youth Mentoring','Event Setup','Front Desk','Delivery Driver','Tutoring','Fundraising','Grounds Crew','Translation','Data Entry'];
 const LOCATIONS = ['Columbia, SC','Greenville, SC','Charleston, SC','Rock Hill, SC','Spartanburg, SC','Florence, SC','Aiken, SC','Remote'];
@@ -2348,7 +2349,23 @@ for (let i = 1; i <= 120; i++) {
 		}
 	}
 }
+uniqueFirstNames();
 computeBaseline();
+}
+// Every applicant gets a first name no one else in the form (or the staff list) has, so a first name is a full answer.
+function uniqueFirstNames() {
+	const used = new Set(STAFF.map(n => n.split(' ')[0]));
+	const spare = EXTRA_FIRST.slice();
+	const keep = FORM_ID === 'volunteer' ? taskAnswer().right : null;
+	const order = keep ? [keep, ...ROWS.filter(r => r !== keep)] : ROWS;
+	order.forEach(r => {
+		const [f, l] = r.name.split(' ');
+		if (!used.has(f)) { used.add(f); return; }
+		const n = spare.shift();
+		used.add(n);
+		r.name = n + ' ' + l;
+		r.email = r.email.replace(/^[^.]+/, n.toLowerCase());
+	});
 }
 
 // Status baseline: each status is judged against how long past entries took to leave it.
@@ -3440,12 +3457,12 @@ const TASKS = {
 	review: {
 		form: 'volunteer',
 		prompt: TASK_PROMPT,
-		label: 'Applicant’s name',
+		label: 'Applicant’s first name',
 		grade(answer) {
 			const { right, earliest } = taskAnswer();
-			const first = right.name.split(' ')[0];
-			const correct = normAns(answer) === normAns(right.name) || normAns(answer) === normAns(first) && ROWS.filter(r => r.status.name === 'In Review' && r.name.split(' ')[0] === first).length === 1;
-			const note = correct ? 'Correct' : normAns(answer) === normAns(first) ? `Unclear: first name only (more than one ${first} is in review)` : normAns(answer) === normAns(earliest.name) ? 'Incorrect: earliest submitted, not longest in review' : 'Incorrect';
+			const a = normAns(answer), first = n => normAns(n.split(' ')[0]);
+			const matches = n => a === first(n) || a === normAns(n);
+			const note = matches(right.name) ? 'Correct' : matches(earliest.name) ? 'Incorrect: earliest submitted, not longest in review' : 'Incorrect';
 			return { note, right: `${right.name} (${days(right.since)} in In Review)` };
 		}
 	},
