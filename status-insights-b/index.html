@@ -4383,6 +4383,18 @@ const STUDY = (() => {
 	};
 })();
 const studyStart = Date.now();
+const studyVisit = (() => {
+	const key = `study-visit:${STUDY.session || STUDY.pid || location.pathname}`;
+	try {
+		const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+		const visit = saved && saved.first ? { first: saved.first, loads: (saved.loads || 1) + 1 } : { first: studyStart, loads: 1 };
+		sessionStorage.setItem(key, JSON.stringify(visit));
+		return visit;
+	}
+	catch (e) {
+		return { first: studyStart, loads: 1 };
+	}
+})();
 const studyClicks = [];
 let statusBarFound = null;
 {
@@ -4422,7 +4434,8 @@ function studyEntry() {
 		Task2Answer: t2.answer || '', Task2Correct: /^Correct/.test(t2.note || ''), Task2Seconds: studySecs(t2.ms || 0),
 		StatusBarFoundBy: statusBarFound ? `${statusBarFound.by} (task ${statusBarFound.task})` : 'Never',
 		StatusBarFoundAtSeconds: statusBarFound ? studySecs(statusBarFound.ms) : null,
-		TotalSeconds: studySecs(Date.now() - studyStart),
+		TotalSeconds: studySecs(Date.now() - studyVisit.first),
+		PageLoads: studyVisit.loads,
 		ScreenSize: `${innerWidth}x${innerHeight} (screen ${screen.width}x${screen.height})`,
 		ClickLog: ['Actions (seconds since each task began):', ...actions, '', 'Clicks (seconds since the study began):', ...clicks].join('\n')
 	};
@@ -4459,7 +4472,7 @@ const STUDY_LABELS = {
 	Task1Answer: 'Task 1 Answer', Task1Correct: 'Task 1 Correct', Task1Seconds: 'Task 1 Seconds',
 	Task2Answer: 'Task 2 Answer', Task2Correct: 'Task 2 Correct', Task2Seconds: 'Task 2 Seconds',
 	StatusBarFoundBy: 'Status Bar Found By', StatusBarFoundAtSeconds: 'Status Bar Found At Seconds',
-	TotalSeconds: 'Total Seconds', ScreenSize: 'Screen Size', ClickLog: 'Click Log'
+	TotalSeconds: 'Total Seconds', PageLoads: 'Page Loads', ScreenSize: 'Screen Size', ClickLog: 'Click Log'
 };
 function fillStudyForm(root, data) {
 	const fields = [...root.querySelectorAll('.cog-field')];
@@ -4516,6 +4529,7 @@ function sendStudyEntry() {
 			flowResults.push({ id: task.id, answer: answer.value.trim(), note: g.note, right: g.right, ms, log: task.log.slice() });
 			const done = STUDY.cc ? `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(STUDY.cc)}` : '';
 			const finish = () => {
+				try { sessionStorage.removeItem(`study-visit:${STUDY.session || STUDY.pid || location.pathname}`); } catch (e) {}
 				taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`
 					+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
 				if (done) setTimeout(() => { location.href = done; }, 1500);
