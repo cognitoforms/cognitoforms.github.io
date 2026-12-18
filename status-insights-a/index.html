@@ -4440,10 +4440,12 @@ let studyForm = null;
 function prepareStudyForm() {
 	if (studyForm) return studyForm;
 	studyForm = loadCognito().then(Cognito => {
-		const host = document.createElement('div');
-		host.setAttribute('aria-hidden', 'true');
-		host.style.cssText = 'position:fixed;left:-10000px;top:0;width:600px;height:1px;overflow:hidden;';
-		document.body.appendChild(document.createElement('div')).appendChild(host);
+		const wrap = document.createElement('div');
+		wrap.setAttribute('aria-hidden', 'true');
+		wrap.inert = true;
+		wrap.style.cssText = 'position:fixed;left:-10000px;top:0;width:600px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none;';
+		const host = wrap.appendChild(document.createElement('div'));
+		document.body.appendChild(wrap);
 		const handle = Cognito('VSqLsE7970G2a-Ir3-x6cg').mount('378', host);
 		return handle.ready.then(() => handle);
 	});
