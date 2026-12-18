@@ -2133,6 +2133,7 @@ body.has-entry-details .task-card { right: min(calc(var(--entry-details-width, 7
 .task-card .button--secondary:hover { background: rgb(255 255 255 / .08); }
 .task-card__results summary, .task-card__results dt, .task-card__results li span { color: var(--tc-muted); }
 
+.task-card__link { color: var(--tc-accent); font-weight: 600; }
 .task-card__choices { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .task-card__choices legend { padding: 0; margin-bottom: 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-muted); font-weight: 600; }
 .task-card__choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
@@ -4368,6 +4369,106 @@ finishTask = function () {
 	taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`;
 	taskBody.dataset.copy = text;
 };
+// ---------- Study recording ----------
+// Sends one entry per participant to the Status Insights Prototype form (cognitoformsmarketing, form 378).
+// Prolific adds PROLIFIC_PID, STUDY_ID and SESSION_ID to the link; cc is the study's completion code.
+const STUDY = (() => {
+	const q = new URLSearchParams(location.search);
+	return {
+		pid: q.get('PROLIFIC_PID') || '', study: q.get('STUDY_ID') || '', session: q.get('SESSION_ID') || '', cc: q.get('cc') || '',
+		version: /Version B/.test(document.title) ? 'B' : 'A'
+	};
+})();
+const studyStart = Date.now();
+const studyClicks = [];
+let statusBarFound = null;
+{
+	const baseWatch = taskWatch;
+	taskWatch = function () {
+		const prev = taskSig;
+		baseWatch();
+		const cur = taskSig;
+		if (statusBarFound || !task || !prev || !cur || prev === cur || !cur.pinned || prev.pinned) return;
+		const by = cur.filter && cur.filter !== prev.filter ? 'Filtering by status' : cur.sort !== prev.sort ? 'Sorting by status' : 'Status Bar toggle in Filter menu';
+		statusBarFound = { by, ms: Date.now() - studyStart, task: FLOW.indexOf(task.id) + 1 };
+	};
+}
+const clickLabel = el => {
+	const t = el.closest('button, a, [role="button"], [role="tab"], [role="menuitem"], [role="option"], label, th, td, .status-bar__seg, input, select, [data-tooltip]');
+	if (!t) return `page: ${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}`;
+	const text = (t.getAttribute('aria-label') || t.dataset.status || t.textContent || t.value || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+	const where = t.closest('#task-card') ? 'task card' : t.closest('.toolbar-panel, .menu, .flyout-menu') ? 'menu' : t.closest('.eb-overlay, .dialog, [role="dialog"]') ? 'dialog' : t.closest('.status-filter') ? 'status bar' : t.closest('.grid thead') ? 'heading' : t.closest('.grid') ? 'grid' : t.closest('.entry-details') ? 'entry' : t.closest('.toolbar') ? 'toolbar' : 'page';
+	return `${where}: ${text || t.tagName.toLowerCase()}`;
+};
+document.addEventListener('click', e => {
+	if (!task) return;
+	const c = { t: Date.now() - studyStart, task: FLOW.indexOf(task.id) + 1, what: clickLabel(e.target) }, last = studyClicks[studyClicks.length - 1];
+	if (last && last.what === c.what && c.t - last.t < 100) return;
+	studyClicks.push(c);
+}, true);
+const studySecs = ms => Math.round(ms / 100) / 10;
+function studyEntry() {
+	const r = id => flowResults.find(x => x.id === id) || {};
+	const t1 = r(FLOW[0]), t2 = r(FLOW[1]);
+	const stamp = ms => `${studySecs(ms).toFixed(1)}s`;
+	const actions = flowResults.flatMap((x, i) => x.log.map(l => `T${i + 1} +${stamp(l.t)}  ${l.what}`));
+	const clicks = studyClicks.map(c => `T${c.task} ${stamp(c.t)}  ${c.what}`);
+	return {
+		ParticipantID: STUDY.pid, StudyID: STUDY.study, SessionID: STUDY.session, Version: STUDY.version,
+		Task1Answer: t1.answer || '', Task1Correct: /^Correct/.test(t1.note || ''), Task1Seconds: studySecs(t1.ms || 0),
+		Task2Answer: t2.answer || '', Task2Correct: /^Correct/.test(t2.note || ''), Task2Seconds: studySecs(t2.ms || 0),
+		StatusBarFoundBy: statusBarFound ? `${statusBarFound.by} (task ${statusBarFound.task})` : 'Never',
+		StatusBarFoundAtSeconds: statusBarFound ? studySecs(statusBarFound.ms) : null,
+		TotalSeconds: studySecs(Date.now() - studyStart),
+		ScreenSize: `${innerWidth}x${innerHeight} (screen ${screen.width}x${screen.height})`,
+		ClickLog: ['Actions (seconds since each task began):', ...actions, '', 'Clicks (seconds since the study began):', ...clicks].join('\n')
+	};
+}
+function loadCognito() {
+	if (window.Cognito) return Promise.resolve(window.Cognito);
+	return new Promise((resolve, reject) => {
+		const s = document.createElement('script');
+		s.src = 'https://www.cognitoforms.com/f/seamless.js';
+		s.setAttribute('data-key', 'VSqLsE7970G2a-Ir3-x6cg');
+		s.onload = () => resolve(window.Cognito);
+		s.onerror = reject;
+		document.head.appendChild(s);
+	});
+}
+let studySent = null;
+function sendStudyEntry() {
+	if (studySent) return studySent;
+	const data = studyEntry();
+	studySent = loadCognito().then(Cognito => new Promise((resolve, reject) => {
+		const host = document.createElement('div');
+		host.setAttribute('aria-hidden', 'true');
+		host.style.cssText = 'position:fixed;left:-10000px;top:0;width:600px;height:1px;overflow:hidden;';
+		document.body.appendChild(host);
+		const handle = Cognito('VSqLsE7970G2a-Ir3-x6cg').mount('378', host);
+		const timer = setTimeout(() => reject(new Error('timeout')), 20000);
+		handle.on('afterSubmit', () => { clearTimeout(timer); resolve(); });
+		handle.on('failedValidation', () => { clearTimeout(timer); reject(new Error('validation')); });
+		handle.ready.then(() => { handle.prefill(data); setTimeout(() => handle.submit(), 300); }, reject);
+	}));
+	studySent.catch(() => { studySent = null; });
+	return studySent;
+}
+{
+	const baseFinish = finishTask;
+	finishTask = function () {
+		const before = flowResults.length;
+		baseFinish();
+		if (flowResults.length === before || flowResults.length < FLOW.length || !STUDY.pid) return;
+		const done = STUDY.cc ? `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(STUDY.cc)}` : '';
+		const finish = ok => {
+			taskBody.innerHTML = `<p class="task-card__done">${ok ? 'Thanks! You’re all done.' : 'Thanks! You’re all done. We couldn’t save your answers, but you’ll still be credited.'}</p>`
+				+ (done ? `<p class="task-card__done"><a class="task-card__link" href="${done}">Return to Prolific</a></p>` : '');
+			if (done) setTimeout(() => { location.href = done; }, ok ? 1500 : 4000);
+		};
+		taskBody.innerHTML = `<p class="task-card__done">Saving your answers…</p>`;
+		sendStudyEntry().then(() => finish(true), () => sendStudyEntry().then(() => finish(true), () => finish(false)));
+	};
+}
 taskBody.addEventListener('click', e => {
 	if (e.target.closest('#task-next')) startTask(taskBody.dataset.next);
 	else if (e.target.closest('#task-restart')) startTask(FLOW[0]);
