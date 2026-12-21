@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public Invoice Form</title>
+<script src="./vendor/open-from-disk.js" data-key="0b99f9bc-c043-4f0d-9c7b-d76276eadd4d" data-page="PublicForm.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="concentric/tokens.css">
+<link rel="stylesheet" href="concentric/public-form.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0; }
+.pf-offscreen { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pf-saved--with-card { margin-bottom: 12px; }
+.pf-card-list { position: relative; }
+.pf-card-list__toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--border-primary, #b7c4c4); border-radius: 4px; background: var(--bg-primary, #fff); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pf-card-list--open .pf-card-list__toggle { border-bottom-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.pf-card-list__toggle-value { display: flex; align-items: center; min-width: 0; min-height: 1.4em; margin-right: auto; }
+.pf-card-list__toggle-prompt { font-size: .875em; font-weight: 600; }
+.pf-card-list__toggle-icon { flex-shrink: 0; width: 1.2em; height: 1.2em; transition: transform .15s; }
+.pf-card-list--open .pf-card-list__toggle-icon { transform: rotate(180deg); }
+.pf-card-list__menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 10; border: 1px solid var(--border-primary, #b7c4c4); border-top: 0; border-radius: 0 0 4px 4px; background: var(--bg-primary, #fff); box-shadow: 0 6px 12px rgba(0, 0, 0, .12); }
+.pf-card-list__item { display: flex; flex-wrap: wrap; align-items: center; }
+.pf-card-list__item.is-checked, .pf-card-list__item:hover:not(.is-disabled) { background: rgba(0, 0, 0, .04); }
+.pf-card-list__item.is-disabled { opacity: .6; }
+.pf-card-list__option { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 12px; cursor: pointer; user-select: none; }
+.pf-card-list__item.is-disabled .pf-card-list__option { cursor: not-allowed; }
+.pf-saved__details { display: flex; flex: 1; flex-wrap: wrap; align-items: center; column-gap: 6px; min-width: 0; }
+.pf-saved__card { display: flex; flex-shrink: 0; align-items: center; gap: 6px; }
+.pf-saved__brand { display: block; flex-shrink: 0; }
+.pf-saved__other { opacity: .7; }
+.pf-saved__value { font-weight: 500; white-space: nowrap; }
+.pf-saved__description { font-size: .875em; white-space: nowrap; }
+.pf-saved__actions { display: flex; align-items: center; padding: 6px 12px; font-size: .875em; }
+.pf-saved__confirm { display: flex; align-items: center; gap: 6px; }
+.pf-saved__action { display: flex; align-items: center; margin: 0; padding: 2px; border: 0; background: none; color: inherit; font: inherit; line-height: 1; cursor: pointer; }
+.pf-saved__confirm .pf-saved__action { font-weight: 500; white-space: nowrap; }
+.pf-saved__action:hover { color: var(--jaywalk, #1a7f86); }
+.pf-saved__action:focus-visible { outline: 1px solid currentColor; outline-offset: 1px; }
+.pf-saved__action svg { display: block; width: 1.7em; height: 1.7em; }
+.pf-card__row > .pf-card__field { flex: 1 1 0; min-width: 0; }
+:where(.pf-card .cog-error-message) { margin-top: 4px; font-size: .875em; color: var(--text-error, #b42318); }
+.pf-person { position: relative; }
+.pf-person__text { display: none; }
+.pf-person--text select, .pf-person--text .pf-person__chevron { display: none; }
+.pf-person--text .pf-person__text { display: block; }
+.pf-person select { appearance: none; padding-right: calc(var(--input__padding-h) * 2 + 16px); cursor: default; }
+.pf-person select:disabled { border-color: var(--input__border-color); background-color: var(--input__background-color); color: var(--input__color); opacity: 1; }
+.cog-table.is-read-only td.cog-right .cog-input { white-space: nowrap; overflow-wrap: normal; }
+.pf-person__chevron { position: absolute; top: calc(50% + var(--gutter) / 8); right: var(--input__padding-h); width: 16px; height: 16px; transform: translateY(-50%); color: var(--input__border-color); pointer-events: none; }
+</style>
+</helmet>
+<div class="cog-cognito cog-form cog-cognito--styled cog-form--light-background">
+	<div class="cog-form__container">
+		<div class="cog-form__content">
+			<sc-if value="{{ showHeader }}" hint-placeholder-val="{{ true }}">
+				<header class="cog-header cog-wrapper cog-header--left">
+					<div class="cog-header__text">
+						<h1 class="cog-heading">Landscaping Services</h1>
+						<div class="cog-header__description">Greenway Landscaping</div>
+					</div>
+				</header>
+			</sc-if>
+			<div class="cog-body">
+				<div class="cog-page cog-wrapper">
+					<sc-if value="{{ confirmedTop }}" hint-placeholder-val="{{ false }}">
+						<div class="cog-confirmation">
+							<div class="cog-confirmation-message">
+								<div class="cog-confirmation__message" role="alert"><p>{{ confirmation }}</p></div>
+							</div>
+						</div>
+					</sc-if>
+					<section class="cog-payment cog-section cog-payment--cognitopay pf-receipt" aria-label="Receipt">
+						<div class="cog-section__inner cog-section__inner--background">
+							<div class="cog-row">
+								<div class="cog-col cog-col--12">
+									<h3 class="cog-heading">Invoice Details</h3>
+									<table class="cog-payment__payment-details">
+										<tbody>
+											<sc-for list="{{ receipt.details }}" as="row" hint-placeholder-count="3">
+												<tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+											</sc-for>
+										</tbody>
+									</table>
+								</div>
+								<div class="cog-col cog-col--12">
+									<h3 class="cog-heading">Billed To</h3>
+									<div class="cog-payment__payment-details">
+										<p>{{ entry.name }}</p>
+										<p>{{ entry.email }}</p>
+									</div>
+								</div>
+							</div>
+							<div class="cog-payment__order-details">
+								<table>
+									<tbody class="cog-payment__line-items">
+										<sc-for list="{{ entry.items }}" as="item" hint-placeholder-count="2">
+											<tr><td>{{ item.label }}</td><td>{{ item.amount }}</td></tr>
+										</sc-for>
+									</tbody>
+									<tbody class="cog-payment__subtotal">
+										<tr><td class="cog-right">Subtotal:</td><td>{{ entry.totalText }}</td></tr>
+									</tbody>
+									<tbody class="cog-payment__summary">
+										<sc-for list="{{ receipt.summary }}" as="line" hint-placeholder-count="1">
+											<tr class="{{ line.cls }}"><td class="cog-right">{{ line.label }}</td><td>{{ line.value }}</td></tr>
+										</sc-for>
+									</tbody>
+									<tfoot>
+										<tr><td colspan="2"><div class="cog-order-details__total">Order Total: {{ entry.totalText }}</div></td></tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</section>
+					<div class="cog-row">
+						<div class="cog-field cog-col cog-col--12 cog-person">
+							<label class="cog-label" for="pf-customer">Customer</label>
+							<div class="{{ customerCls }}">
+								<select id="pf-customer" disabled="{{ customerLocked }}"><option>{{ entry.name }}</option></select><span class="pf-person__text">{{ entry.name }}</span>
+								<svg class="pf-person__chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							</div>
+						</div>
+					</div>
+					<div class="cog-row">
+						<div class="cog-field cog-col cog-col--12 cog-date">
+							<div class="cog-label">Service Date</div>
+							<div class="cog-input is-read-only">{{ entry.serviceField }}</div>
+						</div>
+						<div class="cog-field cog-col cog-col--12 cog-date">
+							<sc-if value="{{ showDue }}" hint-placeholder-val="{{ true }}"><div class="cog-label">Due Date</div>
+							<div class="cog-input is-read-only">{{ entry.dueField }}</div></sc-if>
+						</div>
+					</div>
+					<div class="cog-row">
+						<figure class="cog-table cog-section cog-col cog-col--24 cog-table-bands is-read-only">
+							<figcaption><h2 class="cog-heading">Line Items</h2></figcaption>
+							<table>
+								<thead>
+									<tr><th scope="col">Description</th><th scope="col" class="cog-right">Amount</th></tr>
+								</thead>
+								<tbody>
+									<sc-for list="{{ entry.items }}" as="item" hint-placeholder-count="2">
+										<tr><td><div class="cog-input is-read-only">{{ item.label }}</div></td><td class="cog-right"><div class="cog-input is-read-only">{{ item.amount }}</div></td></tr>
+									</sc-for>
+								</tbody>
+							</table>
+						</figure>
+					</div>
+					<sc-if value="{{ canPay }}" hint-placeholder-val="{{ true }}">
+						<section class="cog-payment cog-section cog-payment--cognitopay" aria-labelledby="pf-payment-heading">
+							<div class="cog-section__inner">
+								<h2 id="pf-payment-heading" class="cog-heading">Payment</h2>
+								<div class="cog-row">
+									<div class="cog-col cog-col--24">
+										<div class="cog-section__inner cog-section__inner--background">
+											<div class="cog-row cog-payment__content-row">
+												<div class="cog-col cog-col--12">
+													<div class="cog-payment__field">
+														<sc-if value="{{ saved.offered }}" hint-placeholder-val="{{ true }}">
+															<div class="pf-offscreen" role="status">{{ saved.announcement }}</div>
+														</sc-if>
+														<sc-if value="{{ saved.hasCards }}" hint-placeholder-val="{{ true }}">
+															<div class="{{ saved.wrapCls }}">
+																<div class="{{ saved.listCls }}">
+																	<button class="pf-card-list__toggle" type="button" aria-expanded="{{ saved.expandedText }}" onClick="{{ saved.toggle }}">
+																		<span class="pf-card-list__toggle-value">
+																			<sc-if value="{{ saved.open }}" hint-placeholder-val="{{ false }}"><span class="pf-card-list__toggle-prompt">Pay with</span></sc-if>
+																			<sc-if value="{{ saved.closed }}" hint-placeholder-val="{{ true }}">
+																				<span class="pf-offscreen">Pay with</span>
+																				<span class="pf-saved__details">
+																					<span class="pf-saved__card"><sc-if value="{{ saved.shown.isVisa }}" hint-placeholder-val="{{ true }}"><svg class="pf-saved__brand" role="img" aria-label="Visa" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#1434CB" rx="2"/><path fill="#fff" d="M19.428 9.212 14.453 20.82h-3.246L8.76 11.556c-.149-.57-.278-.78-.73-1.02-.738-.391-1.957-.759-3.029-.987l.073-.337h5.225c.666 0 1.264.434 1.415 1.184l1.294 6.715 3.195-7.9h3.226v.001Zm12.718 7.817c.013-3.063-4.332-3.232-4.302-4.6.009-.417.415-.86 1.302-.973.44-.056 1.652-.099 3.027.52l.54-2.461A8.415 8.415 0 0 0 29.84 9c-3.035 0-5.17 1.578-5.189 3.837-.02 1.67 1.525 2.603 2.688 3.158 1.197.569 1.599.934 1.594 1.443-.008.778-.954 1.122-1.838 1.135-1.544.024-2.44-.408-3.153-.733l-.557 2.543c.718.322 2.042.603 3.415.617 3.226 0 5.336-1.558 5.346-3.97Zm8.014 3.79H43L40.521 9.212H37.9c-.59 0-1.087.336-1.307.852l-4.607 10.755h3.224l.64-1.734h3.94l.37 1.733Zm-3.426-4.113 1.616-4.358.93 4.358h-2.546ZM23.815 9.212 21.276 20.82h-3.07l2.54-11.607h3.07Z"/></svg></sc-if><sc-if value="{{ saved.shown.isMastercard }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand" role="img" aria-label="Mastercard" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#231F20" rx="2"/><path fill="#FF5F00" d="M28.528 7.139h-8.75V22.86h8.75V7.14Z"/><path fill="#EB001B" d="M20.333 15c0-3.056 1.417-5.972 3.806-7.861C19.805 3.722 13.5 4.472 10.083 8.833c-3.389 4.334-2.639 10.611 1.723 14.028a9.974 9.974 0 0 0 12.36 0A10.004 10.004 0 0 1 20.334 15Z"/><path fill="#F79E1B" d="M40.333 15c0 5.528-4.472 10-10 10-2.25 0-4.416-.75-6.166-2.139 4.333-3.417 5.083-9.694 1.666-14.055-.5-.612-1.055-1.195-1.666-1.667C28.5 3.722 34.806 4.472 38.194 8.833A9.897 9.897 0 0 1 40.334 15Z"/></svg></sc-if><sc-if value="{{ saved.shown.isAmex }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand" role="img" aria-label="American Express" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#fff" rx="2"/><path fill="#006FCF" d="m42.65 7.36.96-2.61H48V2c0-1.1-.9-2-2-2H2C.9 0 0 .9 0 2v26c0 1.1.9 2 2 2h44c1.1 0 2-.9 2-2v-2.74h-4.14l-1.53-1.79-1.59 1.79H28.98v-9.53H25.1l4.85-10.98h4.72l1.14 2.49V4.75h5.86l.98 2.61Zm-3.31 1.73V8.04l.39 1.05 1.95 5.21h1.94l1.96-5.21.38-1.04v6.25H48v-8h-3.39l-1.54 4.06-.41 1.1-.42-1.1-1.55-4.06H37.3v8h2.04V9.09Zm-4.39 5.21h2.35l-3.52-8h-2.73l-3.54 8h2.32l.62-1.54h3.88l.62 1.54Zm-2.96-5.29.4-1 .4 1 .83 2.02h-2.46l.83-2.02Zm-1.37 6.73v7.97h6.68v-1.73h-4.64v-1.39h4.55v-1.72h-4.55v-1.4h4.64v-1.73h-6.68Zm14.11 7.97h2.65l-3.74-4 3.74-3.97h-2.61l-2.41 2.59-2.4-2.59H37.3l3.73 4-3.73 3.97h2.58l2.43-2.6 2.42 2.6Zm1.01-4.01L48 22v-4.57l-2.26 2.27Z"/></svg></sc-if><sc-if value="{{ saved.shown.isOtherBrand }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand" aria-hidden="true" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#D0DBDB" rx="2"/><path stroke="#234652" stroke-linecap="round" stroke-linejoin="round" d="M16.794 18.294h4.324m-7.824-6.588h21.412m-20.14-4.941h18.867c1.158 0 2.096.921 2.096 2.059v12.353c0 1.137-.938 2.058-2.096 2.058H14.567c-1.158 0-2.096-.921-2.096-2.058V8.824c0-1.138.938-2.06 2.096-2.06Z"/></svg></sc-if><sc-if value="{{ saved.shown.isOther }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand pf-saved__other" aria-hidden="true" width="30" height="21" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.125 10.5H6.75M2 6.5H15M2.77273 3.5H14.2273C14.9302 3.5 15.5 4.05964 15.5 4.75V12.25C15.5 12.9404 14.9302 13.5 14.2273 13.5H2.77273C2.06982 13.5 1.5 12.9404 1.5 12.25V4.75C1.5 4.05964 2.06982 3.5 2.77273 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></g></svg></sc-if><span class="pf-saved__value" aria-hidden="true">{{ saved.shown.label }}</span><span class="pf-offscreen">{{ saved.shown.spoken }}</span></span>
+																					<sc-if value="{{ saved.shown.hasDescription }}" hint-placeholder-val="{{ true }}"><span class="pf-saved__description">{{ saved.shown.description }}</span></sc-if>
+																				</span>
+																			</sc-if>
+																		</span>
+																		<svg class="icon icon--chevron-down pf-card-list__toggle-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 5.5L8.47369 11.5263L2.44738 5.5" stroke="currentColor" stroke-width="0.962184" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+																	</button>
+																	<sc-if value="{{ saved.open }}" hint-placeholder-val="{{ false }}">
+																		<div class="pf-card-list__menu" role="radiogroup" aria-label="Saved cards">
+																			<sc-for list="{{ saved.options }}" as="opt" hint-placeholder-count="3">
+																				<div class="{{ opt.itemCls }}">
+																					<label class="pf-card-list__option">
+																						<input type="radio" name="pf-pay-method" checked="{{ opt.checked }}" disabled="{{ opt.disabled }}" onChange="{{ opt.pick }}" onClick="{{ opt.pick }}">
+																						<span class="pf-saved__details">
+																							<span class="pf-saved__card"><sc-if value="{{ opt.isVisa }}" hint-placeholder-val="{{ true }}"><svg class="pf-saved__brand" role="img" aria-label="Visa" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#1434CB" rx="2"/><path fill="#fff" d="M19.428 9.212 14.453 20.82h-3.246L8.76 11.556c-.149-.57-.278-.78-.73-1.02-.738-.391-1.957-.759-3.029-.987l.073-.337h5.225c.666 0 1.264.434 1.415 1.184l1.294 6.715 3.195-7.9h3.226v.001Zm12.718 7.817c.013-3.063-4.332-3.232-4.302-4.6.009-.417.415-.86 1.302-.973.44-.056 1.652-.099 3.027.52l.54-2.461A8.415 8.415 0 0 0 29.84 9c-3.035 0-5.17 1.578-5.189 3.837-.02 1.67 1.525 2.603 2.688 3.158 1.197.569 1.599.934 1.594 1.443-.008.778-.954 1.122-1.838 1.135-1.544.024-2.44-.408-3.153-.733l-.557 2.543c.718.322 2.042.603 3.415.617 3.226 0 5.336-1.558 5.346-3.97Zm8.014 3.79H43L40.521 9.212H37.9c-.59 0-1.087.336-1.307.852l-4.607 10.755h3.224l.64-1.734h3.94l.37 1.733Zm-3.426-4.113 1.616-4.358.93 4.358h-2.546ZM23.815 9.212 21.276 20.82h-3.07l2.54-11.607h3.07Z"/></svg></sc-if><sc-if value="{{ opt.isMastercard }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand" role="img" aria-label="Mastercard" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#231F20" rx="2"/><path fill="#FF5F00" d="M28.528 7.139h-8.75V22.86h8.75V7.14Z"/><path fill="#EB001B" d="M20.333 15c0-3.056 1.417-5.972 3.806-7.861C19.805 3.722 13.5 4.472 10.083 8.833c-3.389 4.334-2.639 10.611 1.723 14.028a9.974 9.974 0 0 0 12.36 0A10.004 10.004 0 0 1 20.334 15Z"/><path fill="#F79E1B" d="M40.333 15c0 5.528-4.472 10-10 10-2.25 0-4.416-.75-6.166-2.139 4.333-3.417 5.083-9.694 1.666-14.055-.5-.612-1.055-1.195-1.666-1.667C28.5 3.722 34.806 4.472 38.194 8.833A9.897 9.897 0 0 1 40.334 15Z"/></svg></sc-if><sc-if value="{{ opt.isAmex }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand" role="img" aria-label="American Express" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#fff" rx="2"/><path fill="#006FCF" d="m42.65 7.36.96-2.61H48V2c0-1.1-.9-2-2-2H2C.9 0 0 .9 0 2v26c0 1.1.9 2 2 2h44c1.1 0 2-.9 2-2v-2.74h-4.14l-1.53-1.79-1.59 1.79H28.98v-9.53H25.1l4.85-10.98h4.72l1.14 2.49V4.75h5.86l.98 2.61Zm-3.31 1.73V8.04l.39 1.05 1.95 5.21h1.94l1.96-5.21.38-1.04v6.25H48v-8h-3.39l-1.54 4.06-.41 1.1-.42-1.1-1.55-4.06H37.3v8h2.04V9.09Zm-4.39 5.21h2.35l-3.52-8h-2.73l-3.54 8h2.32l.62-1.54h3.88l.62 1.54Zm-2.96-5.29.4-1 .4 1 .83 2.02h-2.46l.83-2.02Zm-1.37 6.73v7.97h6.68v-1.73h-4.64v-1.39h4.55v-1.72h-4.55v-1.4h4.64v-1.73h-6.68Zm14.11 7.97h2.65l-3.74-4 3.74-3.97h-2.61l-2.41 2.59-2.4-2.59H37.3l3.73 4-3.73 3.97h2.58l2.43-2.6 2.42 2.6Zm1.01-4.01L48 22v-4.57l-2.26 2.27Z"/></svg></sc-if><sc-if value="{{ opt.isOtherBrand }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand" aria-hidden="true" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#D0DBDB" rx="2"/><path stroke="#234652" stroke-linecap="round" stroke-linejoin="round" d="M16.794 18.294h4.324m-7.824-6.588h21.412m-20.14-4.941h18.867c1.158 0 2.096.921 2.096 2.059v12.353c0 1.137-.938 2.058-2.096 2.058H14.567c-1.158 0-2.096-.921-2.096-2.058V8.824c0-1.138.938-2.06 2.096-2.06Z"/></svg></sc-if><sc-if value="{{ opt.isOther }}" hint-placeholder-val="{{ false }}"><svg class="pf-saved__brand pf-saved__other" aria-hidden="true" width="30" height="21" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.125 10.5H6.75M2 6.5H15M2.77273 3.5H14.2273C14.9302 3.5 15.5 4.05964 15.5 4.75V12.25C15.5 12.9404 14.9302 13.5 14.2273 13.5H2.77273C2.06982 13.5 1.5 12.9404 1.5 12.25V4.75C1.5 4.05964 2.06982 3.5 2.77273 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></g></svg></sc-if><span class="pf-saved__value" aria-hidden="true">{{ opt.label }}</span><span class="pf-offscreen">{{ opt.spoken }}</span></span>
+																							<sc-if value="{{ opt.hasDescription }}" hint-placeholder-val="{{ true }}"><span class="pf-saved__description">{{ opt.description }}</span></sc-if>
+																						</span>
+																					</label>
+																					<sc-if value="{{ opt.canRemove }}" hint-placeholder-val="{{ true }}">
+																						<div class="pf-saved__actions">
+																							<sc-if value="{{ opt.confirming }}" hint-placeholder-val="{{ false }}">
+																								<div class="pf-saved__confirm" role="group" aria-label="Remove this card?">
+																									<button class="pf-saved__action" type="button" onClick="{{ opt.confirmRemove }}">Delete</button>
+																									<button class="pf-saved__action" type="button" onClick="{{ opt.cancelRemove }}">Cancel</button>
+																								</div>
+																							</sc-if>
+																							<sc-if value="{{ opt.idle }}" hint-placeholder-val="{{ true }}">
+																								<button class="pf-saved__action" type="button" aria-label="{{ opt.removeLabel }}" title="Remove card" onClick="{{ opt.startRemove }}"><svg class="icon icon--ex-outline" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M11.125 5.875L8.62899 8.55903M8.62899 8.55903L5.875 11.125M8.62899 8.55903L5.875 5.875M8.62899 8.55903L11.125 11.125M15.5 8.5C15.5 12.366 12.366 15.5 8.5 15.5C4.63401 15.5 1.5 12.366 1.5 8.5C1.5 4.63401 4.63401 1.5 8.5 1.5C12.366 1.5 15.5 4.63401 15.5 8.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button>
+																							</sc-if>
+																						</div>
+																					</sc-if>
+																				</div>
+																			</sc-for>
+																		</div>
+																	</sc-if>
+																</div>
+															</div>
+														</sc-if>
+														<sc-if value="{{ saved.showNewCard }}" hint-placeholder-val="{{ true }}">
+															<div class="cog-stripe-payment">
+																<div class="cog-payment__frame cog-field pf-card">
+																	<div class="pf-card__field">
+																		<div class="{{ newCard.num.cls }}"><input type="text" aria-label="Card number" placeholder="Card number" aria-invalid="{{ newCard.num.invalid }}" value="{{ newCard.num.value }}" onChange="{{ newCard.num.set }}"></div>
+																		<sc-if value="{{ newCard.num.bad }}" hint-placeholder-val="{{ false }}"><div class="cog-error-message" role="alert">{{ newCard.num.error }}</div></sc-if>
+																	</div>
+																	<div class="pf-card__row">
+																		<div class="pf-card__field">
+																			<div class="{{ newCard.exp.cls }}"><input type="text" aria-label="Expiration date" placeholder="Expiration date" aria-invalid="{{ newCard.exp.invalid }}" value="{{ newCard.exp.value }}" onChange="{{ newCard.exp.set }}"></div>
+																			<sc-if value="{{ newCard.exp.bad }}" hint-placeholder-val="{{ false }}"><div class="cog-error-message" role="alert">{{ newCard.exp.error }}</div></sc-if>
+																		</div>
+																		<div class="pf-card__field">
+																			<div class="{{ newCard.cvc.cls }}"><input type="text" aria-label="Security code" placeholder="Security code" aria-invalid="{{ newCard.cvc.invalid }}" value="{{ newCard.cvc.value }}" onChange="{{ newCard.cvc.set }}"></div>
+																			<sc-if value="{{ newCard.cvc.bad }}" hint-placeholder-val="{{ false }}"><div class="cog-error-message" role="alert">{{ newCard.cvc.error }}</div></sc-if>
+																		</div>
+																	</div>
+																	<div class="pf-card__row">
+																		<div class="pf-card__field">
+																			<div class="cog-input"><select aria-label="Country"><option value="US">United States</option></select></div>
+																		</div>
+																		<div class="pf-card__field">
+																			<div class="{{ newCard.zip.cls }}"><input type="text" aria-label="ZIP code" placeholder="ZIP code" aria-invalid="{{ newCard.zip.invalid }}" value="{{ newCard.zip.value }}" onChange="{{ newCard.zip.set }}"></div>
+																			<sc-if value="{{ newCard.zip.bad }}" hint-placeholder-val="{{ false }}"><div class="cog-error-message" role="alert">{{ newCard.zip.error }}</div></sc-if>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</sc-if>
+													</div>
+												</div>
+												<div class="cog-payment__order-details cog-col cog-col--12">
+													<table>
+														<tbody class="cog-payment__line-items">
+															<sc-for list="{{ entry.items }}" as="item" hint-placeholder-count="2">
+																<tr><td>{{ item.label }}</td><td>{{ item.amount }}</td></tr>
+															</sc-for>
+														</tbody>
+														<tbody class="cog-payment__subtotal">
+															<tr><td class="cog-right">Subtotal:</td><td>{{ entry.totalText }}</td></tr>
+														</tbody>
+														<tfoot>
+															<tr><td colspan="2"><div class="cog-order-details__total">Amount Due: {{ entry.totalText }}</div></td></tr>
+														</tfoot>
+													</table>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</section>
+						<div class="cog-page__navigation">
+							<button class="cog-button cog-button--primary cog-button--navigation cog-button--submit" type="button" onClick="{{ pay }}"><span class="cog-button__text">Pay Invoice</span></button>
+						</div>
+					</sc-if>
+					<sc-if value="{{ canAccept }}" hint-placeholder-val="{{ false }}">
+						<div class="cog-page__navigation">
+							<button class="cog-button cog-button--primary cog-button--navigation cog-button--submit" type="button" onClick="{{ acceptQuote }}"><span class="cog-button__text">Approve Quote</span></button>
+						</div>
+					</sc-if>
+					<sc-if value="{{ confirmedBottom }}" hint-placeholder-val="{{ false }}">
+						<div class="cog-confirmation">
+							<div class="cog-confirmation-message">
+								<div class="cog-confirmation__message" role="alert"><p>{{ confirmation }}</p></div>
+							</div>
+						</div>
+					</sc-if>
+				</div>
+			</div>
+		</div>
+	</div>
+	<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+		<nav class="proto-nav" aria-label="Prototype navigation">
+			<sc-if value="{{ backToEntries }}" hint-placeholder-val="{{ true }}">
+				<a class="proto-pill" href="Entries.dc.html" aria-label="Back to Entry" onClick="{{ rememberEntry }}"><svg class="icon icon--arrow-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.57665 4.49771L2.38194 8.5M2.38194 8.5L6.57665 12.5023M2.38194 8.5L14.5 8.50001" stroke="currentColor" stroke-width="0.941716" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="proto-pill__label">Back to Entry</span></a>
+			</sc-if>
+			<sc-if value="{{ backToMain }}" hint-placeholder-val="{{ false }}">
+				<a class="proto-pill" href="Main.dc.html" aria-label="Back to Entry" onClick="{{ rememberEntry }}"><svg class="icon icon--arrow-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.57665 4.49771L2.38194 8.5M2.38194 8.5L6.57665 12.5023M2.38194 8.5L14.5 8.50001" stroke="currentColor" stroke-width="0.941716" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="proto-pill__label">Back to Entry</span></a>
+			</sc-if>
+			<sc-if value="{{ backToPortal }}" hint-placeholder-val="{{ false }}">
+				<a class="proto-pill" href="GuestPortal.dc.html" aria-label="Back to Portal"><svg class="icon icon--arrow-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.57665 4.49771L2.38194 8.5M2.38194 8.5L6.57665 12.5023M2.38194 8.5L14.5 8.50001" stroke="currentColor" stroke-width="0.941716" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="proto-pill__label">Back to Portal</span></a>
+			</sc-if>
+			<div class="proto-pill proto-pill--stepper" role="group" aria-label="Sample entry">
+				<button class="proto-pill__step" type="button" aria-label="Previous Entry" onClick="{{ showPrevious }}"><svg class="icon icon--chevron-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M11.5 14.5L5.5 8.5L11.5 2.50001" stroke="currentColor" stroke-width="0.957983" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button>
+				<span class="proto-pill__status" aria-live="polite">{{ stepLabel }}</span>
+				<button class="proto-pill__step" type="button" aria-label="Next Entry" onClick="{{ showNext }}"><svg class="icon icon--chevron-right" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M5.5 2.5L11.5 8.5L5.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button>
+			</div>
+		</nav>
+	</sc-if>
+	<sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
+		<div class="proto-toast" role="status">{{ toast }}</div>
+	</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"entryId":{"editor":"enum","options":["1055","1054","1053","1052","1051","1050","1049","1048","1047","1046","1045","1044","1043","1042","1041","1040","1039","1038","1037","1036","1035","1034","1033","1031","1029","1024"],"default":"1042"},"presentation":{"editor":"enum","options":["Page","Lightbox"],"default":"Page"},"onChange":{"editor":null},"onClose":{"editor":null},"$preview":{"width":1360,"height":1190}}'>
+// Sample dates are written as of 11/18/2026 and shifted at load time so they stay relative to today
+const __DATE_BASE = Date.UTC(2026, 10, 18);
+const __DATE_NOW = new Date();
+const __DATE_OFF = Math.round((Date.UTC(__DATE_NOW.getFullYear(), __DATE_NOW.getMonth(), __DATE_NOW.getDate()) - __DATE_BASE) / 864e5);
+function __shift(s) { return String(s).replace(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g, (m, mo, d, y) => { const t = new Date(Date.UTC(+y, +mo - 1, +d) + __DATE_OFF * 864e5); return String(t.getUTCMonth() + 1).padStart(2, '0') + '/' + String(t.getUTCDate()).padStart(2, '0') + '/' + t.getUTCFullYear(); }); }
+function __exp(month, year) { const t = new Date(Date.UTC(year, month - 1, 15) + __DATE_OFF * 864e5); return { expMonth: t.getUTCMonth() + 1, expYear: t.getUTCFullYear() }; }
+const store = {
+	get(k, d) { try { const v = window.localStorage.getItem('invoicing.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+	set(k, v) { try { window.localStorage.setItem('invoicing.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+const TODAY = __shift('11/18/2026');
+const NOW_TEXT = __shift('11/18/2026 3:05 PM');
+
+const ENTRIES = [
+	{ id: '1055', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 2200, due: '', status: 'Quote', submitted: __shift('11/18/2026 11:36 AM'), viewed: '', serviceDate: __shift('12/18/2026'), orderId: 'F4E1055T1', items: [['Garden Bed Redesign', 1450], ['Perennial Planting', 750]] },
+	{ id: '1054', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 7400, due: '', status: 'Quote', submitted: __shift('11/18/2026 9:20 AM'), viewed: __shift('11/18/2026 9:58 AM'), serviceDate: __shift('12/15/2026'), orderId: 'F4E1054T1', items: [['Paver Patio Installation', 4800], ['Gas Fire Pit', 1650], ['Low-Voltage Path Lighting', 950]] },
+	{ id: '1053', name: 'Hannah Brooks', initials: 'HB', email: 'hannah@brooksfamilydental.com', total: 2350, due: '', status: 'Quote', submitted: __shift('11/17/2026 4:26 PM'), viewed: '', serviceDate: __shift('12/09/2026'), orderId: 'F4E1053T1', items: [['Front Entry Landscape Refresh', 1900], ['Decorative Boulder Placement', 450]] },
+	{ id: '1052', name: 'Owen Gallagher', initials: 'OG', email: 'owen@gallagherbrewing.com', total: 1480, due: __shift('11/30/2026'), status: 'Pending', submitted: __shift('11/16/2026 9:12 AM'), viewed: __shift('11/17/2026 7:55 PM'), serviceDate: __shift('11/13/2026'), orderId: 'F4E1052T1', pendingAt: __shift('11/18/2026 9:41 AM'), method: 'Bank account - 6789', items: [['Fall Aeration and Overseeding', 980], ['Leaf Removal', 500]] },
+	{ id: '1051', name: 'Camille Laurent', initials: 'CL', email: 'camille@laurentvineyards.com', total: 11175, due: '', status: 'Quote', submitted: __shift('11/14/2026 10:18 AM'), viewed: __shift('11/15/2026 6:40 PM'), serviceDate: __shift('12/14/2026'), orderId: 'F4E1051T1', items: [['Landscape Design Plan', 1800], ['Stone Walkway Installation', 4250], ['Native Shrub Planting', 1375], ['Drip Irrigation System', 2150], ['Landscape Lighting', 1600]] },
+	{ id: '1050', name: 'Rafael Mendes', initials: 'RM', email: 'rafael@mendesautobody.com', total: 2750, due: __shift('12/01/2026'), status: 'Declined', submitted: __shift('11/13/2026 1:37 PM'), viewed: __shift('11/14/2026 8:12 AM'), serviceDate: __shift('11/11/2026'), orderId: 'F4E1050T1', attemptAt: __shift('11/17/2026 6:08 PM'), method: 'MasterCard - 4412', items: [['Retaining Wall Repair', 2750]] },
+	{ id: '1049', name: 'Beatrice Chen', initials: 'BC', email: 'beatrice@chenacupuncture.com', total: 540, due: __shift('11/26/2026'), status: 'Void', submitted: __shift('11/12/2026 3:48 PM'), viewed: __shift('11/13/2026 9:15 AM'), serviceDate: __shift('11/20/2026'), orderId: 'F4E1049T1', voidedAt: __shift('11/16/2026 10:22 AM'), items: [['Winter Garden Prep', 540]] },
+	{ id: '1048', name: 'Isaac Thornton', initials: 'IT', email: 'isaac@thorntonproperties.com', total: 780, due: '', status: 'Quote', submitted: __shift('11/11/2026 10:05 AM'), viewed: __shift('11/11/2026 1:32 PM'), serviceDate: __shift('12/02/2026'), orderId: 'F4E1048T1', items: [['Holiday Lighting Installation', 780]] },
+	{ id: '1047', name: 'Naomi Goldberg', initials: 'NG', email: 'naomi@goldberglawgroup.com', total: 2500, due: __shift('11/19/2026'), status: 'Partially Reversed', submitted: __shift('11/05/2026 9:26 AM'), viewed: __shift('11/05/2026 11:02 AM'), serviceDate: __shift('11/03/2026'), orderId: 'F4E1047T1', paidAt: __shift('11/06/2026 2:18 PM'), method: 'Bank account - 2204', reversed: 600, reversedAt: __shift('11/12/2026 8:03 AM'), items: [['Lawn Renovation', 1900], ['Topsoil and Grading', 600]] },
+	{ id: '1046', name: 'Victor Almeida', initials: 'VA', email: 'victor@almeidaimports.com', total: 1120, due: __shift('11/16/2026'), status: 'Reversed', submitted: __shift('11/02/2026 12:40 PM'), viewed: __shift('11/03/2026 8:20 AM'), serviceDate: __shift('10/31/2026'), orderId: 'F4E1046T1', paidAt: __shift('11/04/2026 9:15 AM'), method: 'Bank account - 5531', reversedAt: __shift('11/09/2026 7:30 AM'), items: [['Storm Cleanup', 1120]] },
+	{ id: '1045', name: 'Lydia Hargrove', initials: 'LH', email: 'lydia@hargrovegallery.com', total: 4300, due: __shift('11/04/2026'), status: 'Disputed', submitted: __shift('10/21/2026 2:02 PM'), viewed: __shift('10/22/2026 11:31 AM'), serviceDate: __shift('10/19/2026'), orderId: 'F4E1045T1', paidAt: __shift('10/22/2026 11:48 AM'), method: 'American Express - 1009', disputedAt: __shift('11/10/2026 4:16 PM'), items: [['Courtyard Fountain Installation', 4300]] },
+	{ id: '1044', name: 'Samuel Ortiz', initials: 'SO', email: 'samuel@ortizveterinary.com', total: 450, due: __shift('11/03/2026'), status: 'Refunded', submitted: __shift('10/20/2026 8:55 AM'), viewed: __shift('10/20/2026 5:10 PM'), serviceDate: __shift('10/17/2026'), orderId: 'F4E1044T1', paidAt: __shift('10/20/2026 5:21 PM'), method: 'Visa - 3318', refundedAt: __shift('10/27/2026 10:04 AM'), items: [['Shrub Removal', 450]] },
+	{ id: '1043', name: 'Keiko Tanaka', initials: 'KT', email: 'keiko@tanakaceramics.com', total: 1400, due: __shift('10/30/2026'), status: 'Partially Refunded', submitted: __shift('10/16/2026 3:15 PM'), viewed: __shift('10/17/2026 9:44 AM'), serviceDate: __shift('10/14/2026'), orderId: 'F4E1043T1', paidAt: __shift('10/19/2026 9:37 AM'), method: 'Discover - 6011', refunded: 250, refundedAt: __shift('10/23/2026 1:50 PM'), items: [['Fall Cleanup Package', 1150], ['Gutter Cleaning', 250]] },
+	{ id: '1042', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 1250, due: __shift('11/25/2026'), status: 'Unpaid', submitted: __shift('11/10/2026 2:14 PM'), viewed: __shift('11/11/2026 9:02 AM'), serviceDate: __shift('11/06/2026'), orderId: 'F4E1042T1', items: [['Leaf Removal & Bed Cleanup', 950], ['Mulch Delivery — 2 cubic yards', 300]] },
+	{ id: '1041', name: 'Priya Natarajan', initials: 'PN', email: 'priya@sunriseclinic.org', total: 480, due: __shift('11/12/2026'), status: 'Unpaid', submitted: __shift('10/29/2026 10:30 AM'), viewed: __shift('10/29/2026 4:47 PM'), serviceDate: __shift('10/27/2026'), orderId: 'F4E1041T1', items: [['Monthly Grounds Maintenance', 480]] },
+	{ id: '1040', name: 'Marcus Okafor', initials: 'MO', email: 'm.okafor@blueharbor.co', total: 3600, due: __shift('11/13/2026'), status: 'Paid', submitted: __shift('10/28/2026 9:05 AM'), viewed: __shift('10/28/2026 9:40 AM'), serviceDate: __shift('10/26/2026'), orderId: 'F4E1040T1', paidAt: __shift('10/28/2026 9:52 AM'), method: 'Visa - 0077', items: [['Annual Maintenance Plan', 3600]] },
+	{ id: '1039', name: 'Elena Vasquez', initials: 'EV', email: 'elena@vasquezbakery.com', total: 2100, due: __shift('11/20/2026'), status: 'Unpaid', submitted: __shift('11/06/2026 4:51 PM'), viewed: '', serviceDate: __shift('11/04/2026'), orderId: 'F4E1039T1', items: [['Patio Planter Installation', 1650], ['Seasonal Flowers', 450]] },
+	{ id: '1038', name: 'Tom Lindqvist', initials: 'TL', email: 'tom@lindqvistphoto.se', total: 325, due: '', status: 'Unpaid', submitted: __shift('11/04/2026 3:40 PM'), viewed: '', serviceDate: __shift('11/02/2026'), orderId: 'F4E1038T1', items: [['Hedge Trimming', 325]] },
+	{ id: '1037', name: 'Aisha Bello', initials: 'AB', email: 'aisha@bellodesignstudio.com', total: 640, due: __shift('11/02/2026'), status: 'Paid', submitted: __shift('10/19/2026 1:22 PM'), viewed: __shift('10/19/2026 2:03 PM'), serviceDate: __shift('10/16/2026'), orderId: 'F4E1037T1', paidAt: __shift('10/20/2026 8:47 AM'), method: 'MasterCard - 5524', items: [['Irrigation Tune-Up', 640]] },
+	{ id: '1036', name: 'Daniel Park', initials: 'DP', email: 'dpark@parkandsons.com', total: 760, due: __shift('11/04/2026'), status: 'Unpaid', submitted: __shift('10/14/2026 11:12 AM'), viewed: __shift('10/15/2026 8:15 AM'), serviceDate: __shift('10/12/2026'), orderId: 'F4E1036T1', items: [['Tree Pruning', 760]] },
+	{ id: '1035', name: 'Grace Whitfield', initials: 'GW', email: 'grace@whitfieldevents.com', total: 5000, due: '', status: 'Quote', submitted: __shift('11/12/2026 8:20 AM'), viewed: __shift('11/13/2026 10:11 AM'), serviceDate: __shift('12/05/2026'), orderId: 'F4E1035T1', items: [['Event Grounds Design', 5000]] },
+	{ id: '1034', name: 'Noah Fitzgerald', initials: 'NF', email: 'noah@fitzgeraldhvac.com', total: 1890, due: __shift('11/18/2026'), status: 'Unpaid', submitted: __shift('11/03/2026 8:20 AM'), viewed: '', serviceDate: __shift('10/30/2026'), orderId: 'F4E1034T1', items: [['Sod Installation', 1890]] },
+	{ id: '1033', name: 'Sofia Moreau', initials: 'SM', email: 'sofia@moreauinteriors.fr', total: 900, due: __shift('11/09/2026'), status: 'Paid', submitted: __shift('10/26/2026 2:45 PM'), viewed: __shift('10/26/2026 3:30 PM'), serviceDate: __shift('10/23/2026'), orderId: 'F4E1033T1', paidAt: __shift('10/26/2026 3:34 PM'), method: 'Visa - 8830', items: [['Garden Consultation', 900]] },
+	{ id: '1031', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 385, due: __shift('11/06/2026'), status: 'Unpaid', submitted: __shift('10/23/2026 9:30 AM'), viewed: __shift('10/23/2026 12:48 PM'), serviceDate: __shift('10/21/2026'), orderId: 'F4E1031T1', items: [['Irrigation Winterization', 385]] },
+	{ id: '1029', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 1150, due: __shift('10/22/2026'), status: 'Paid', submitted: __shift('10/08/2026 1:45 PM'), viewed: __shift('10/08/2026 6:02 PM'), serviceDate: __shift('10/06/2026'), orderId: 'F4E1029T1', paidAt: __shift('10/21/2026 7:40 PM'), method: 'Bank account - 3306', items: [['Fall Cleanup Package', 1150]] },
+	{ id: '1024', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 730, due: __shift('09/28/2026'), status: 'Paid', submitted: __shift('09/14/2026 10:20 AM'), viewed: __shift('09/14/2026 6:11 PM'), serviceDate: __shift('09/11/2026'), orderId: 'F4E1024T1', paidAt: __shift('09/15/2026 8:02 AM'), method: 'Visa - 4490', items: [['Lawn Aeration', 420], ['Overseeding', 310]] },
+];
+
+function readNewEntries() {
+	const saved = store.get('newEntries', []);
+	if (!Array.isArray(saved))
+		return [];
+	const text = (value) => (typeof value === 'string' ? value : '');
+	return saved
+		.filter((entry) => entry && typeof entry === 'object' && entry.form === 'Invoice' && /^\d+$/.test(text(entry.id)) && text(entry.name).trim() !== '' && typeof entry.total === 'number' && Array.isArray(entry.items))
+		.filter((entry, index, list) => !ENTRIES.some((known) => known.id === entry.id) && list.findIndex((other) => other.id === entry.id) === index)
+		.map((entry) => ({
+			id: entry.id,
+			name: entry.name,
+			initials: text(entry.initials),
+			email: text(entry.email),
+			total: entry.total,
+			due: /^\d{2}\/\d{2}\/\d{4}$/.test(text(entry.due)) ? entry.due : '',
+			status: orderStatusName(text(entry.status) || 'Unpaid'),
+			submitted: /^\d{2}\/\d{2}\/\d{4} \d{1,2}:\d{2} (AM|PM)$/.test(text(entry.submitted)) ? entry.submitted : NOW_TEXT,
+			viewed: text(entry.viewed),
+			serviceDate: text(entry.serviceDate),
+			orderId: text(entry.orderId),
+			items: entry.items.filter((item) => Array.isArray(item) && typeof item[0] === 'string' && typeof item[1] === 'number').map((item) => [item[0], item[1]]),
+		}));
+}
+
+const SWATCH = { Sent: 'swatch swatch--sent', Complete: 'swatch swatch--complete', Closed: 'swatch swatch--closed' };
+const BADGE_TYPE = { Paid: 'success', Overdue: 'warning', 'Partially Refunded': 'warning', 'Partially Reversed': 'warning', Disputed: 'error', Refunded: 'error', Reversed: 'error', Declined: 'error', Void: 'error' };
+const COLLECTED = ['Paid', 'Partially Refunded', 'Refunded', 'Disputed', 'Reversed', 'Partially Reversed'];
+const ENTRY_STATUSES = ['Incomplete', 'Quoted', 'Accepted', 'Sent', 'Complete', 'Closed'];
+
+function money(amount) {
+	return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function dayNumber(date) {
+	const parts = date.split('/');
+	return Math.round(Date.UTC(Number(parts[2]), Number(parts[0]) - 1, Number(parts[1])) / 86400000);
+}
+
+function orderStatusName(status) {
+	return status === 'Canceled' || status === 'Cancelled' ? 'Void' : status;
+}
+
+function withEdits(entry, patch) {
+	const text = (value) => (typeof value === 'string' ? value.trim() : '');
+	const isDate = (value) => typeof value === 'string' && (value === '' || /^\d{2}\/\d{2}\/\d{4}$/.test(value));
+	const items = Array.isArray(patch.items) ? patch.items.filter((item) => Array.isArray(item) && text(item[0]) !== '' && typeof item[1] === 'number' && item[1] > 0).map((item) => [item[0], item[1]]) : [];
+	const name = text(patch.name).replace(/\s+/g, ' ');
+	return {
+		...entry,
+		name: name || entry.name,
+		initials: name ? name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase() : entry.initials,
+		email: text(patch.email) || entry.email,
+		serviceDate: isDate(patch.serviceDate) ? patch.serviceDate : entry.serviceDate,
+		due: isDate(patch.due) ? patch.due : entry.due,
+		items: items.length ? items : entry.items,
+		total: items.length ? Math.round(items.reduce((sum, item) => sum + item[1], 0) * 100) / 100 : entry.total,
+	};
+}
+
+function resolveEntry(source, override) {
+	const patch = override || {};
+	const entry = withEdits(source, patch);
+	const baseStatus = orderStatusName(patch.status || entry.status);
+	const changedHere = baseStatus !== entry.status;
+	const daysLate = baseStatus === 'Unpaid' && entry.due ? dayNumber(TODAY) - dayNumber(entry.due) : null;
+	const isOverdue = daysLate !== null && daysLate > 0;
+	const orderStatus = isOverdue ? 'Overdue' : baseStatus;
+	const isOpen = baseStatus === 'Unpaid';
+	const isPaid = orderStatus === 'Paid';
+	const isVoid = orderStatus === 'Void';
+	const isCollected = COLLECTED.includes(orderStatus);
+	const owesBalance = isOpen || orderStatus === 'Pending' || orderStatus === 'Declined';
+	const entryStatus = ENTRY_STATUSES.includes(patch.entryStatus) ? patch.entryStatus : orderStatus === 'Quote' ? 'Quoted' : isCollected || orderStatus === 'Pending' ? 'Complete' : isVoid ? 'Closed' : 'Sent';
+	const refunded = orderStatus === 'Refunded' ? entry.total : orderStatus === 'Partially Refunded' ? entry.refunded : 0;
+	const reversed = orderStatus === 'Reversed' ? entry.total : orderStatus === 'Partially Reversed' ? entry.reversed : 0;
+	let dueNote = '';
+	if (isOverdue)
+		dueNote = daysLate === 1 ? '1 day overdue' : daysLate + ' days overdue';
+	else if (daysLate === 0)
+		dueNote = 'Due today';
+	return {
+		id: entry.id,
+		name: entry.name,
+		firstName: entry.name.split(' ')[0],
+		initials: entry.initials,
+		email: entry.email,
+		serviceDate: entry.serviceDate,
+		submitted: entry.submitted,
+		viewed: (typeof patch.viewed === 'string' && patch.viewed) || entry.viewed,
+		orderId: entry.orderId,
+		hasDue: !!entry.due,
+		due: entry.due,
+		dueText: entry.due || 'No due date',
+		dueCls: entry.due ? '' : 'text-subtle',
+		dueFieldCls: 'field-ro__value' + (entry.due ? '' : ' text-subtle'),
+		dueSummaryCls: entry.due ? 'invoice-summary__value' : 'text-subtle',
+		hasDueNote: dueNote !== '',
+		dueNote,
+		dueNoteCls: 'due-note' + (isOverdue ? '' : ' due-note--today'),
+		orderStatus,
+		isOpen,
+		isPaid,
+		isQuote: orderStatus === 'Quote',
+		isVoid,
+		isOverdue,
+		isCollected,
+		owesBalance,
+		badgeCls: 'badge badge--' + (BADGE_TYPE[orderStatus] || 'alt'),
+		entryStatus,
+		swatchCls: SWATCH[entryStatus],
+		avatarCls: 'avatar avatar--sm avatar--' + entry.id,
+		total: entry.total,
+		totalText: money(entry.total),
+		hasAmountDue: isCollected || owesBalance,
+		amountDue: isCollected ? money(0) : owesBalance ? money(entry.total) : '',
+		paidText: money(isCollected ? entry.total : 0),
+		paymentAmount: '-' + money(entry.total),
+		paidAt: changedHere && isPaid ? (typeof patch.paidAt === 'string' && patch.paidAt) || NOW_TEXT : isCollected ? entry.paidAt || '' : '',
+		method: changedHere ? (typeof patch.method === 'string' && patch.method) || '' : entry.method || '',
+		pendingAt: orderStatus === 'Pending' ? entry.pendingAt || '' : '',
+		attemptAt: orderStatus === 'Declined' ? entry.attemptAt || '' : '',
+		hasRefund: refunded > 0,
+		refundText: money(refunded),
+		refundedAt: refunded > 0 ? entry.refundedAt || '' : '',
+		hasReversal: reversed > 0,
+		reversalText: money(reversed),
+		reversedAt: reversed > 0 ? entry.reversedAt || '' : '',
+		disputedAt: orderStatus === 'Disputed' ? entry.disputedAt || '' : '',
+		voidedAt: isVoid ? (changedHere ? (typeof patch.voidedAt === 'string' && patch.voidedAt) || NOW_TEXT : entry.voidedAt || '') : '',
+		reminded: patch.reminded || '',
+		acceptedAt: entryStatus === 'Accepted' && typeof patch.acceptedAt === 'string' ? patch.acceptedAt : '',
+		changedHere,
+		items: entry.items.map((item, index) => ({
+			label: item[0],
+			amount: money(item[1]),
+			cls: index === entry.items.length - 1 ? 'order__group' : '',
+		})),
+	};
+}
+
+const DEFAULT_ENTRY = '1042';
+const PORTAL_PAGE = 'GuestPortal.dc.html';
+const BLANK = String.fromCharCode(160);
+const SEPARATOR = ' · ';
+const ACCEPT_CONFIRMATION = 'Thank you for approving this quote. Payment is now due.';
+const PAY_CONFIRMATION = 'Thank you for your payment!';
+
+function receiptFor(detail) {
+	const status = detail.orderStatus;
+	const details = [{ label: 'Number:', value: detail.orderId }, { label: 'Status:', value: status }];
+	const summary = [];
+	const addDetail = (label, value) => {
+		if (value)
+			details.push({ label, value });
+	};
+	if (detail.entryStatus === 'Accepted')
+		addDetail('Accepted:', detail.acceptedAt);
+	if (status === 'Unpaid' || status === 'Overdue' || status === 'Declined') {
+		addDetail('Due:', detail.isOverdue ? detail.due + SEPARATOR + detail.dueNote : detail.due);
+		summary.push({ label: 'Balance Due:', value: detail.totalText, cls: 'pf-balance' });
+	}
+	if (status === 'Declined')
+		addDetail('Last attempt:', detail.attemptAt.split(' ')[0] + SEPARATOR + detail.method);
+	if (status === 'Pending') {
+		addDetail('Submitted:', detail.pendingAt);
+		addDetail('Method:', detail.method);
+	}
+	if (detail.isCollected) {
+		addDetail('Paid:', detail.paidAt);
+		addDetail('Refunded:', detail.refundedAt);
+		addDetail('Method:', detail.method);
+		summary.push({ label: 'Amount Paid:', value: '(' + detail.totalText + ')', cls: '' });
+	}
+	if (detail.hasRefund)
+		summary.push({ label: 'Refunded:', value: detail.refundText, cls: '' });
+	if (detail.hasReversal)
+		summary.push({ label: 'Reversed:', value: detail.reversalText, cls: '' });
+	if (status === 'Void')
+		addDetail('Voided:', detail.voidedAt);
+	return { details, summary };
+}
+
+const NEW_CARD = 'new';
+const GUEST_EMAIL = 'jordan.rivera@gmail.com';
+const DEFAULT_CARDS = [
+	{ id: 'visa-4490', brand: 'Visa', last4: '4490', expMonth: 8, expYear: 2028, name: 'Jordan Rivera', address: '2418 Birchwood Lane, Asheville, NC 28804' },
+	{ id: 'mastercard-5127', brand: 'Mastercard', last4: '5127', ...__exp(12, 2026), name: 'Jordan Rivera', address: '2418 Birchwood Lane, Asheville, NC 28804' },
+];
+
+function portalState() {
+	const saved = store.get('portal', null);
+	return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+}
+
+function readSavedCards() {
+	const saved = store.get('portal', null);
+	const list = saved && typeof saved === 'object' && Array.isArray(saved.cards) ? saved.cards : null;
+	if (!list)
+		return DEFAULT_CARDS.map((card) => ({ ...card }));
+	const text = (value) => (typeof value === 'string' ? value : '');
+	const whole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+	return list
+		.filter((card) => card && typeof card === 'object' && text(card.id) !== '' && text(card.brand).trim() !== '' && /^\d{4}$/.test(text(card.last4)) && whole(card.expMonth, 1, 12) && whole(card.expYear, 2000, 2999))
+		.filter((card, index, all) => all.findIndex((other) => other.id === card.id) === index)
+		.map((card) => ({ id: card.id, brand: card.brand, last4: card.last4, expMonth: card.expMonth, expYear: card.expYear, name: text(card.name), address: text(card.address) }));
+}
+
+function cardEnds(card) {
+	return Date.UTC(card.expYear, card.expMonth, 1);
+}
+
+function cardExpired(card) {
+	return dayNumber(TODAY) * 86400000 >= cardEnds(card);
+}
+
+function cardExpiration(card) {
+	return String(card.expMonth).padStart(2, '0') + '/' + String(card.expYear % 100).padStart(2, '0');
+}
+
+function cardBrandMarks(brand) {
+	const compact = String(brand).toLowerCase().replace(/\s/g, '');
+	const key = compact === 'amex' ? 'americanexpress' : compact;
+	return { isVisa: key === 'visa', isMastercard: key === 'mastercard', isAmex: key === 'americanexpress', isOtherBrand: key !== 'visa' && key !== 'mastercard' && key !== 'americanexpress' };
+}
+
+function spellDigits(digits) {
+	return String(digits).split('').join(' ');
+}
+
+function cardOption(card) {
+	const expired = cardExpired(card);
+	return {
+		...cardBrandMarks(card.brand),
+		isOther: false,
+		label: '••••' + BLANK + card.last4,
+		spoken: 'ending in ' + spellDigits(card.last4),
+		hasDescription: true,
+		description: (expired ? 'Expired ' : 'Exp ') + cardExpiration(card),
+		expired,
+	};
+}
+
+const OTHER_CARD = { isVisa: false, isMastercard: false, isAmex: false, isOtherBrand: false, isOther: true, label: 'Other card', spoken: 'Other card', hasDescription: false, description: '', expired: false };
+const CARD_BRANDS = { 3: 'American Express', 4: 'Visa', 5: 'Mastercard', 6: 'Discover' };
+
+function emptyCard() {
+	return { num: '', exp: '', cvc: '', zip: '', errors: {} };
+}
+
+function newCardErrors(fields) {
+	const errors = {};
+	const digits = fields.num.replace(/\D/g, '');
+	if (!digits)
+		errors.num = 'Card number is required.';
+	else if (digits.length < 13)
+		errors.num = 'Please enter a valid card number.';
+	if (!fields.exp.trim())
+		errors.exp = 'Expiration date is required.';
+	else if (!/^(0[1-9]|1[0-2])\s*\/\s*\d{2}$/.test(fields.exp.trim()))
+		errors.exp = 'Expiration date must be formatted as MM/YY.';
+	if (!fields.cvc.trim())
+		errors.cvc = 'Security code is required.';
+	if (!fields.zip.trim())
+		errors.zip = 'ZIP code is required.';
+	return errors;
+}
+
+function newCardLabel(fields) {
+	const digits = fields.num.replace(/\D/g, '');
+	return (CARD_BRANDS[digits[0]] || 'Card') + ' - ' + digits.slice(-4);
+}
+
+function objectOf(value) {
+	return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+}
+
+class Component extends DCLogic {
+	state = {
+		orders: {},
+		added: readNewEntries(),
+		entry: null,
+		forProp: null,
+		returnTo: 'Entries.dc.html',
+		toast: '',
+		cards: readSavedCards(),
+		method: null,
+		cardsOpen: false,
+		confirming: null,
+		announcement: '',
+		accepted: null,
+		paid: null,
+		card: emptyCard(),
+	};
+
+	componentDidMount() {
+		const next = {};
+		const saved = store.get('orders', null);
+		if (saved && typeof saved === 'object')
+			next.orders = saved;
+		const stored = this.isLightbox() ? null : store.get('publicEntry', null);
+		if (stored !== null && stored !== undefined && this.entryIds().includes(String(stored))) {
+			next.entry = String(stored);
+			next.forProp = this.propEntry();
+		}
+		const returnTo = store.get('publicReturn', null);
+		if (returnTo === 'Main.dc.html' || returnTo === PORTAL_PAGE)
+			next.returnTo = returnTo;
+		next.cards = readSavedCards();
+		this.setState(next);
+	}
+
+	componentWillUnmount() {
+		clearTimeout(this.toastTimer);
+	}
+
+	isLightbox() {
+		return (this.props.presentation ?? 'Page') === 'Lightbox';
+	}
+
+	entries() {
+		const id = String(this.props.entryId ?? DEFAULT_ENTRY);
+		const known = ENTRIES.some((entry) => entry.id === id) || this.state.added.some((entry) => entry.id === id);
+		return (known ? this.state.added : readNewEntries()).concat(ENTRIES);
+	}
+
+	entryIds() {
+		return this.entries().map((entry) => entry.id).sort();
+	}
+
+	propEntry() {
+		const id = String(this.props.entryId ?? DEFAULT_ENTRY);
+		return this.entryIds().includes(id) ? id : DEFAULT_ENTRY;
+	}
+
+	entryId() {
+		const fromProp = this.propEntry();
+		return this.state.entry && this.state.forProp === fromProp ? this.state.entry : fromProp;
+	}
+
+	showEntry(id) {
+		clearTimeout(this.toastTimer);
+		store.set('publicEntry', id);
+		this.setState({ entry: id, forProp: this.propEntry(), toast: '', method: null, cardsOpen: false, confirming: null, announcement: '', accepted: null, paid: null, card: emptyCard() });
+	}
+
+	currentOrders() {
+		const saved = store.get('orders', null);
+		return saved && typeof saved === 'object' && !Array.isArray(saved) ? { ...this.state.orders, ...saved } : { ...this.state.orders };
+	}
+
+	saveOrder(id, patch) {
+		const orders = this.currentOrders();
+		orders[id] = { ...objectOf(orders[id]), ...patch };
+		if (typeof this.props.onChange === 'function')
+			this.props.onChange(id, patch);
+		else {
+			const saved = objectOf(store.get('orders', null));
+			store.set('orders', { ...saved, [id]: { ...objectOf(saved[id]), ...patch } });
+		}
+		return orders;
+	}
+
+	acceptQuote(id) {
+		const source = this.entries().find((entry) => entry.id === id);
+		if (!source)
+			return;
+		const detail = resolveEntry(source, objectOf(this.currentOrders()[id]));
+		if (detail.entryStatus !== 'Quoted')
+			return;
+		const orders = this.saveOrder(id, { entryStatus: 'Accepted', acceptedAt: NOW_TEXT, acceptedBy: detail.name, status: 'Unpaid' });
+		clearTimeout(this.toastTimer);
+		this.setState({ orders, accepted: id, toast: '' });
+	}
+
+	payInvoice(id) {
+		const source = this.entries().find((entry) => entry.id === id);
+		if (!source)
+			return;
+		const detail = resolveEntry(source, objectOf(this.currentOrders()[id]));
+		if (!detail.isOpen && detail.orderStatus !== 'Declined')
+			return;
+		const cards = detail.email === GUEST_EMAIL ? this.state.cards : [];
+		const method = this.payMethod(cards);
+		const card = method === NEW_CARD ? null : cards.find((candidate) => candidate.id === method);
+		if (!card) {
+			const errors = newCardErrors(this.state.card);
+			if (Object.keys(errors).length) {
+				this.setState({ method: NEW_CARD, cardsOpen: false, confirming: null, card: { ...this.state.card, errors } });
+				return;
+			}
+		}
+		const orders = this.saveOrder(id, { status: 'Paid', method: card ? card.brand + ' - ' + card.last4 : newCardLabel(this.state.card), paidAt: NOW_TEXT, entryStatus: 'Complete' });
+		clearTimeout(this.toastTimer);
+		this.setState({ orders, paid: id, toast: '', cardsOpen: false, confirming: null, card: emptyCard() });
+	}
+
+	payMethod(cards) {
+		const chosen = this.state.method;
+		if (chosen === NEW_CARD || (chosen && cards.some((card) => card.id === chosen && !cardExpired(card))))
+			return chosen;
+		const first = cards.find((card) => !cardExpired(card));
+		return first ? first.id : NEW_CARD;
+	}
+
+	pickMethod(method) {
+		this.setState({ method, cardsOpen: false, confirming: null });
+	}
+
+	removeCard(id) {
+		const removed = this.state.cards.find((card) => card.id === id);
+		if (!removed) {
+			this.setState({ confirming: null });
+			return;
+		}
+		const cards = this.state.cards.filter((card) => card.id !== id);
+		store.set('portal', { ...portalState(), cards });
+		this.setState({
+			cards,
+			confirming: null,
+			cardsOpen: cards.length > 0 && this.state.cardsOpen,
+			method: cards.length === 0 ? NEW_CARD : this.state.method === id ? null : this.state.method,
+			announcement: 'Card ending in ' + spellDigits(removed.last4) + ' removed',
+		});
+	}
+
+	renderVals() {
+		const id = this.entryId();
+		const ids = this.entryIds();
+		const detail = resolveEntry(this.entries().find((entry) => entry.id === id), this.state.orders[id]);
+		const index = ids.indexOf(id);
+		const step = (offset) => () => this.showEntry(ids[(index + offset + ids.length) % ids.length]);
+		const returnTo = this.state.returnTo;
+		const offered = detail.email === GUEST_EMAIL;
+		const cards = offered ? this.state.cards : [];
+		const method = this.payMethod(cards);
+		const cardsOpen = this.state.cardsOpen && cards.length > 0;
+		const confirming = this.state.confirming;
+		const shownCard = cards.find((card) => card.id === method);
+		const savedOptions = cards.map((card) => {
+			const option = cardOption(card);
+			const checked = method === card.id;
+			return {
+				...option,
+				itemCls: 'pf-card-list__item' + (checked ? ' is-checked' : '') + (option.expired ? ' is-disabled' : ''),
+				checked,
+				disabled: option.expired,
+				pick: () => this.pickMethod(card.id),
+				canRemove: true,
+				confirming: confirming === card.id,
+				idle: confirming !== card.id,
+				removeLabel: 'Remove card ending in ' + spellDigits(card.last4),
+				startRemove: () => this.setState({ confirming: card.id }),
+				confirmRemove: () => this.removeCard(card.id),
+				cancelRemove: () => this.setState({ confirming: null }),
+			};
+		});
+		const acceptedNow = this.state.accepted === id;
+		const paidNow = this.state.paid === id;
+		const card = this.state.card;
+		const cardField = (key) => ({
+			value: card[key],
+			cls: 'cog-input' + (card.errors[key] ? ' is-error' : ''),
+			bad: !!card.errors[key],
+			invalid: card.errors[key] ? 'true' : 'false',
+			error: card.errors[key] || '',
+			set: (event) => this.setState({ card: { ...this.state.card, [key]: event.target.value } }),
+		});
+		const otherOption = {
+			...OTHER_CARD,
+			itemCls: 'pf-card-list__item' + (method === NEW_CARD ? ' is-checked' : ''),
+			checked: method === NEW_CARD,
+			disabled: false,
+			pick: () => this.pickMethod(NEW_CARD),
+			canRemove: false,
+			confirming: false,
+			idle: true,
+			removeLabel: '',
+			startRemove: () => {},
+			confirmRemove: () => {},
+			cancelRemove: () => {},
+		};
+
+		return {
+			entry: { ...detail, serviceField: detail.serviceDate || BLANK, dueField: detail.due || BLANK },
+			receipt: receiptFor(detail),
+			canPay: (detail.isOpen || detail.orderStatus === 'Declined') && !acceptedNow,
+			saved: {
+				offered,
+				announcement: this.state.announcement,
+				hasCards: cards.length > 0,
+				wrapCls: 'pf-saved' + (method === NEW_CARD ? ' pf-saved--with-card' : ''),
+				listCls: 'pf-card-list' + (cardsOpen ? ' pf-card-list--open' : ''),
+				open: cardsOpen,
+				closed: !cardsOpen,
+				expandedText: cardsOpen ? 'true' : 'false',
+				toggle: () => this.setState({ cardsOpen: !cardsOpen, confirming: null }),
+				shown: shownCard ? cardOption(shownCard) : OTHER_CARD,
+				options: savedOptions.concat([otherOption]),
+				showNewCard: method === NEW_CARD,
+			},
+			newCard: { num: cardField('num'), exp: cardField('exp'), cvc: cardField('cvc'), zip: cardField('zip') },
+			canAccept: detail.entryStatus === 'Quoted' && !acceptedNow,
+			confirmed: acceptedNow || paidNow,
+			confirmedTop: acceptedNow || paidNow,
+			confirmedBottom: false,
+			confirmation: paidNow ? PAY_CONFIRMATION : ACCEPT_CONFIRMATION,
+			pay: () => this.payInvoice(id),
+			acceptQuote: () => this.acceptQuote(id),
+			showNav: !this.isLightbox(),
+			showHeader: !this.isLightbox(),
+			customerLocked: true,
+			customerCls: 'cog-input pf-person' + (this.isLightbox() ? ' is-read-only pf-person--text' : ''),
+			showDue: !this.isLightbox() || !!detail.due,
+			backToEntries: returnTo === 'Entries.dc.html',
+			backToPortal: returnTo === PORTAL_PAGE,
+			backToMain: returnTo === 'Main.dc.html',
+			rememberEntry: () => { store.set(returnTo === 'Main.dc.html' ? 'openLightbox' : 'openEntry', id); },
+			stepLabel: '#' + id + SEPARATOR + detail.orderStatus,
+			showPrevious: step(-1),
+			showNext: step(1),
+			toastVisible: this.state.toast !== '',
+			toast: this.state.toast,
+		};
+	}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greenway Landscaping - Cognito Forms</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f7d4f'/%3E%3Cpath d='M50 13C29 13 15 23 15 38c0 4.5 1.4 8.2 3.6 11C21 39 27 31 37 25c-8.5 6.3-14 14.4-16 25.3 2.6 1.1 5.6 1.7 8.8 1.7C46 52 53 37 50 13z' fill='%23fbfaf5'/%3E%3Cpath d='M15.5 54.5c1.6-3.9 3.4-7.3 5.5-10.3' stroke='%23c9a227' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<script src="./vendor/open-from-disk.js" data-key="0b99f9bc-c043-4f0d-9c7b-d76276eadd4d" data-page="GuestPortal.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="concentric/tokens.css">
+<link rel="stylesheet" href="concentric/productive-base.css">
+<link rel="stylesheet" href="concentric/app.css">
+<link rel="stylesheet" href="concentric/orders.css">
+<link rel="stylesheet" href="concentric/entries.css">
+<link rel="stylesheet" href="concentric/public-form.css">
+<link rel="stylesheet" href="concentric/shell.css">
+<link rel="stylesheet" href="concentric/portal.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body { margin: 0; }
+.gp-shell .shell-nav__tool--close { margin-left: auto; }
+.gp-row--static { cursor: default; }
+.gp-row.gp-row--static:hover { background: none; }
+.gp-row--static + .gp-row--static, .gp-row--static + .gp-row--static:hover, .gp-row--static:hover + .gp-row--static { box-shadow: 0 -1px 0 var(--border-subtle); }
+.gp-row--static .gp-amount { text-align: right; }
+.gp-cd--static { cursor: default; }
+.gp-cd.gp-cd--static:hover { border-color: var(--border-primary); }
+.gp-cd--static button.gp-act--solid, .gp-cd.gp-cd--static:hover button.gp-act--solid { border-color: var(--bg-cta); background: var(--bg-cta); color: var(--text-cta); }
+.gp-cd--static button.gp-act--solid:hover, .gp-cd--static button.gp-act--solid:focus-visible { border-color: var(--bg-cta-hovered); background: var(--bg-cta-hovered); }
+button.gp-act { min-width: 72px; margin: 0; background: var(--bg-primary); font: inherit; cursor: pointer; }
+.gp-row.gp-row--static:hover .gp-act { background: var(--bg-primary); color: var(--text-link); }
+.gp-row.gp-row--static .gp-act:hover, .gp-row.gp-row--static .gp-act:focus-visible { background: var(--bg-cta); color: var(--text-cta); }
+.gp-form-dialog__header { position: relative; flex-shrink: 0; padding: var(--spacing-modal-padding) calc(var(--spacing-modal-padding) + var(--spacing-5)) var(--spacing-4) var(--spacing-modal-padding); background: var(--bg-primary); }
+.gp-form-dialog__header .dialog__title { margin: 0; overflow-wrap: anywhere; }
+.gp-form-dialog__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.form-lightbox.app-styled-form .cog-wrapper { padding-right: var(--spacing-modal-padding); padding-left: var(--spacing-modal-padding); }
+.form-lightbox.app-styled-form .cog-form__container { padding-bottom: var(--spacing-modal-padding); }
+/* Welcome message mockups (Location 1: customized message above Needs Attention, no banner image): the organization speaking, so no widget icon or link to a full page */
+.gp-wm { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--border-radius-text-button); background: transparent; color: var(--text-primary); }
+.gp-wm__h { margin: 0 0 var(--spacing-3); font-family: var(--font-display); font-size: var(--text-6); font-weight: var(--font-extra-bold); line-height: 1.2; }
+.gp-wm__body { max-width: 68ch; font-size: var(--text-3); line-height: 1.6; }
+.gp-wm__body p { margin: 0 0 .8em; }
+.gp-wm__body > :last-child { margin-bottom: 0; }
+.gp-wm__body a { color: var(--text-link); text-decoration: underline; text-underline-offset: 2px; }
+.gp-wm__team-h { margin: 0 0 var(--spacing-3); color: var(--text-subtle); font-family: var(--font-body); font-size: var(--text-1); font-weight: var(--font-bold); letter-spacing: .02em; }
+.gp-wm__team { display: flex; flex-wrap: wrap; gap: var(--spacing-4) 14px; }
+.gp-wm__team figure { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3); width: 104px; margin: 0; text-align: center; }
+.gp-wm__face { display: block; width: 76px; height: 76px; border-radius: 50%; box-shadow: 0 0 0 3px var(--bg-primary), 0 0 0 4px var(--border-primary); }
+.gp-wm__team figcaption { display: flex; flex-direction: column; font-size: var(--text-1); line-height: 1.3; }
+.gp-wm__team figcaption span { color: var(--text-subtle); }
+.gp-wm__lk { border: 0; border-radius: var(--border-radius-text-button); padding: var(--spacing-2) var(--spacing-3); margin: calc(var(--spacing-2) * -1) calc(var(--spacing-3) * -1); background: none; color: var(--text-link); font: inherit; font-weight: var(--font-bold); cursor: pointer; transition: background-color var(--duration-hovered); }
+.gp-wm__lk:hover { background: var(--bg-hovered); }
+.gp-wm__divider { border: 0; border-top: 1px solid var(--border-subtle); margin: var(--spacing-4) 0; }
+/* 1. Above Needs Attention: full width, the team beside the text on wide screens, and a Hide */
+.gp-wm--above { margin-bottom: var(--spacing-5); padding: var(--spacing-5); }
+.gp-wm--above .gp-wm__h { padding-right: 72px; }
+.gp-wm__hide { position: absolute; top: var(--spacing-5); right: var(--spacing-5); margin: calc(var(--spacing-2) * -1) calc(var(--spacing-3) * -1) 0 0; }
+.gp-wm__grid { display: grid; gap: var(--spacing-4) var(--spacing-5); }
+.gp-wm--above .gp-wm__divider { display: block; }
+.gp-wm--min { flex-direction: row; align-items: center; gap: var(--spacing-4); margin-bottom: var(--spacing-5); padding: var(--spacing-3) var(--spacing-4); }
+.gp-wm--min .gp-wm__lk { margin: 0; }
+.gp-wm__min-h { flex: 1 1 auto; min-width: 0; overflow: hidden; font-family: var(--font-display); font-size: var(--text-3); font-weight: var(--font-extra-bold); text-overflow: ellipsis; white-space: nowrap; }
+/* 2. First widget: takes a widget's cell and the row's height; anything past it fades out behind Read More */
+.gp-wm--w { contain: size; overflow: hidden; padding: var(--spacing-4) var(--spacing-4) var(--spacing-3); min-height: 360px; }
+.gp-wm--w .gp-wm__h { font-size: var(--text-5); }
+.gp-wm--w .gp-wm__body { font-size: var(--text-2); }
+.gp-wm--w .gp-wm__clip { flex: 1 1 auto; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.gp-wm--w .gp-wm__team figure { width: 84px; }
+.gp-wm--w .gp-wm__face { width: 64px; height: 64px; }
+.gp-wm--w .gp-wm__more { align-self: flex-start; margin: var(--spacing-2) 0 0 calc(var(--spacing-3) * -1); }
+.gp-wm-dlg { width: min(640px, calc(100vw - var(--spacing-4))); max-height: calc(100vh - var(--spacing-5)); overflow-y: auto; }
+.gp-wm-dlg .gp-wm__h { padding-right: var(--spacing-5); }
+.gp-menu__group:last-child { border-bottom: 0; }
+/* No box around the message, so its text lines up with the widgets' edges */
+.gp-wm.gp-wm--above, .gp-wm.gp-wm--min, .gp-wm.gp-wm--w { padding-left: 0; padding-right: 0; }
+.gp-wm .gp-wm__hide { right: 0; }
+/* Rich-text editor content only: one image + text per paragraph, no columns */
+.gp-wm .gp-wm__team { display: block; }
+.gp-wm .gp-wm__member { display: flex; align-items: center; gap: var(--spacing-3); }
+.gp-wm .gp-wm__member .gp-wm__face { flex: none; width: 48px; height: 48px; border-radius: 0; box-shadow: none; }
+/* Images as uploaded through the editor: a full-width banner, and inline images in one paragraph */
+.gp-wm .gp-wm__banner { display: block; width: 100%; height: auto; border-radius: 0; }
+.gp-wm .gp-wm__img { margin-top: var(--spacing-4); }
+.gp-wm .gp-wm__faces { display: flex; flex-wrap: wrap; gap: var(--spacing-3); }
+.gp-wm .gp-wm__faces .gp-wm__face { width: 96px; height: 96px; border-radius: 0; box-shadow: none; }
+.gp-wm--w .gp-wm__faces .gp-wm__face { width: 72px; height: 72px; }
+.gp-wm.gp-wm--min .gp-wm__lk { margin-right: calc(var(--spacing-3) * -1); }
+@container portal (max-width: 640px) {
+	.gp-wm--above { margin-bottom: var(--spacing-4); padding: var(--spacing-4); }
+	.gp-wm__hide { top: var(--spacing-4); right: var(--spacing-4); }
+	.gp-wm__h { font-size: var(--text-5); }
+	.gp-wm--w { contain: none; min-height: 0; }
+}
+/* Organization Appearance (Settings > Organization > Appearance): Greenway Landscaping's colors, logo icon and "Use the default typeface of the user's OS for headers" */
+:root {
+	--text: #1f3a2b;
+	--background: #fbfaf5;
+	--primary: #2f7d4f;
+	--secondary: #c9a227;
+	--important: #c2410c;
+	--derived-text-for-primary: #ffffff;
+	--derived-text-for-important: #fceee8;
+	--derived-primary-text-for-background: #2d764b;
+	--derived-primary-icon-for-background: #2f7d4f;
+	--icon-success-for-background: var(--icon-subtle);
+	--icon-warning-for-background: var(--icon-subtle);
+	--font-display: system-ui;
+	--font-display-light: system-ui;
+}
+/* Greeting banner with a custom theme, as in HomeGreeting.vue: no sky, a primary-color gradient */
+.gp-greeting:not(.gp-tdb-head) { background: linear-gradient(var(--accent-5), var(--accent-7)); }
+.gp-greeting:not(.gp-tdb-head), .gp-greeting:not(.gp-tdb-head) a { color: var(--derived-text-for-primary, var(--accent-1)) !important; }
+/* My Tasks (TaskDashboard.vue, TaskGroup.vue, TaskCard.vue) as a guest sees it: no bulk action button on the group */
+@media (min-width: 700px) {
+	.gp-shell.gp-shell--tasks .shell-nav__tab[data-nav='home']::after { background-color: transparent; }
+	.gp-shell.gp-shell--tasks .shell-nav__tab[data-nav='home'] .shell-icon { color: var(--icon-subtle); }
+	.gp-shell.gp-shell--tasks .shell-nav__tab[data-nav='tasks']::after { background-color: var(--border-selected-nav-intense); }
+	.gp-shell.gp-shell--tasks .shell-nav__tab[data-nav='tasks'] .shell-icon { color: var(--text-primary); }
+}
+.shell-main > .gp-screen.gp-screen--tasks { background: var(--bg-primary); }
+.gp-greeting.gp-tdb-head { justify-content: flex-start; height: auto; padding: var(--spacing-4); background: var(--bg-primary); color: var(--text-primary); }
+.gp-tdb-head .gp-greeting__actions { top: 14px; right: var(--spacing-4); }
+.gp-tdb__title { display: flex; align-items: center; gap: var(--spacing-4); min-width: 0; height: 30px; padding-right: 48px; }
+.gp-tdb__title h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-6); font-weight: var(--font-extra-bold); line-height: 1.2; white-space: nowrap; }
+.gp-tdb__grouping { display: flex; align-items: flex-start; font-size: var(--text-2); }
+.gp-tdb__select { position: relative; }
+.gp-tdb__select-button { display: flex; align-items: center; border: 0; border-bottom: 1px dotted var(--shade-8); padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.gp-tdb__select-button:focus-visible { border-bottom: 1px solid var(--outline-focused); outline: none; }
+.gp-tdb__caret { width: 14px; height: 14px; margin-top: -3px; color: var(--icon-subtle); }
+.gp-tdb__menu { position: absolute; top: calc(100% + var(--spacing-2)); left: 0; z-index: 30; min-width: 120px; border: 1px solid var(--border-primary); border-radius: var(--border-radius-text-button); padding: var(--spacing-2) 0; background: var(--bg-primary); box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
+.gp-tdb__option { display: block; width: 100%; border: 0; padding: var(--spacing-3); background: none; color: var(--text-primary); font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.gp-tdb__option:hover, .gp-tdb__option[aria-checked='true'] { background: var(--bg-hovered); }
+.gp-tdb { container: task-dashboard / inline-size; padding: var(--spacing-4) var(--spacing-4) var(--spacing-6); }
+.gp-tdb__content { width: 100%; max-width: 1500px; margin: 0 auto; }
+.gp-tg { container: task-group / inline-size; }
+.gp-tg + .gp-tg { margin-top: var(--spacing-1); }
+.gp-tg--expanded + .gp-tg { margin-top: var(--spacing-6); }
+.gp-tg__head { display: flex; align-items: center; gap: var(--spacing-4); width: calc(100% + var(--spacing-3)); min-height: 50px; margin: 0 0 var(--spacing-4) calc(var(--spacing-3) * -1); }
+.gp-tg__toggle { display: flex; align-items: center; min-width: 0; border: 0; padding: 0 var(--spacing-3) 0 0; background: none; color: var(--shade-9); font: inherit; cursor: pointer; transition: color var(--duration-hovered); }
+.gp-tg--expanded .gp-tg__toggle { color: var(--text-primary); }
+.gp-tg__toggle:hover { color: var(--text-primary); }
+.gp-tg--expanded .gp-tg__toggle:hover { color: var(--shade-9); }
+.gp-tg__chev { display: flex; align-items: center; border-radius: 50%; margin-right: var(--spacing-1); padding: var(--spacing-3); color: var(--icon-subtle); transition: background-color var(--duration-hovered); }
+.gp-tg__toggle:hover .gp-tg__chev { background: var(--bg-hovered); }
+.gp-tg__chev .icon { width: var(--spacing-icon); height: var(--spacing-icon); transition: transform var(--duration-hovered); }
+.gp-tg:not(.gp-tg--expanded) .gp-tg__chev .icon { transform: rotate(-90deg); }
+.gp-tg__toggle h2 { overflow: hidden; margin: 0; font-family: var(--font-display); font-size: var(--text-4); font-weight: var(--font-extra-bold); text-overflow: ellipsis; white-space: nowrap; }
+.gp-badge { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; min-width: 19px; height: 19px; border-radius: 3em; margin-left: var(--spacing-4); padding: 0 .5em; background: var(--shade-2); box-shadow: 0 0 0 1px var(--shade-6); color: var(--text-primary); font-size: var(--text-1); font-weight: normal; line-height: 1; }
+.gp-tcard { display: flex; align-items: stretch; width: 100%; color: var(--text-primary); font-size: var(--text-2); cursor: pointer; transition: background-color var(--duration-hovered); }
+.gp-tcard:hover:not(:has(button:hover)) { background-color: var(--bg-hovered); }
+.gp-tcard + .gp-tcard { margin-top: var(--spacing-4); }
+.gp-tcard * { min-width: 0; }
+.gp-tcard__bar { flex-shrink: 0; width: 4px; border: 1px solid var(--border-primary); border-right: none; }
+.gp-tcard__inner { flex-grow: 1; border: 1px solid var(--border-primary); border-left: none; padding: var(--spacing-3) 12px 12px; }
+.gp-tcard__top { display: flex; align-items: center; color: var(--text-subtle); }
+.gp-tcard__swatch { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--spacing-icon-lg); height: var(--spacing-icon-lg); margin-right: var(--spacing-3); }
+.gp-tcard__dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.gp-tcard__top-content { display: flex; flex-grow: 1; align-items: center; }
+.gp-tcard__summary { overflow: hidden; margin-right: var(--spacing-4); color: var(--text-primary); font-size: var(--text-3); font-weight: var(--font-bold); text-overflow: ellipsis; white-space: nowrap; }
+.gp-tcard__due { flex-shrink: 0; margin-left: auto; }
+.gp-tcard__email { overflow: hidden; color: var(--text-subtle); text-overflow: ellipsis; white-space: nowrap; }
+.gp-tcard__pay { display: flex; flex-shrink: 0; align-items: center; gap: var(--spacing-2); color: var(--text-subtle); white-space: nowrap; }
+.gp-tcard__pay .icon { width: var(--spacing-icon); height: var(--spacing-icon); }
+.gp-tcard__bottom { display: flex; align-items: center; gap: var(--spacing-4); min-height: 27px; margin-top: var(--spacing-3); padding-left: calc(var(--spacing-icon-lg) + var(--spacing-3)); }
+.gp-tcard__source { overflow: hidden; border-radius: var(--border-radius-text-button); margin-left: calc(var(--spacing-2) * -1); padding: var(--spacing-1) var(--spacing-2); color: var(--text-subtle); text-overflow: ellipsis; white-space: nowrap; transition: background-color var(--duration-hovered); }
+.gp-tcard__source:hover { background-color: var(--bg-hovered); box-shadow: 0 0 0 1px var(--border-primary); }
+button.gp-tcard__action { display: flex; flex-shrink: 0; align-items: center; min-height: 27px; margin-left: auto; border: 0; border-radius: var(--border-radius-text-button); padding: .4rem .875rem; background-color: var(--shade-4); box-shadow: 0 0 0 1px var(--bg-primary); color: var(--text-primary); font: inherit; font-size: var(--text-1); font-weight: var(--font-bold); cursor: pointer; transition: background-color var(--duration-hovered); }
+button.gp-tcard__action:hover { background-color: var(--bg-hovered); }
+/* Guest form tree, entries pages and form lightboxes (FormTreeNode.vue, EntriesPage.vue, use-form-view-lightbox.ts) */
+@media (min-width: 700px) {
+	.gp-shell.gp-shell--form .shell-nav__tab[data-nav='home']::after { background-color: transparent; }
+	.gp-shell.gp-shell--form .shell-nav__tab[data-nav='home'] .shell-icon { color: var(--icon-subtle); }
+}
+.gp-shell .shell-tree__row.is-selected { background: linear-gradient(90deg, var(--border-selected-nav-intense) 4px, var(--bg-selected) 0); font-weight: var(--font-bold); }
+.gp-shell .shell-tree__row.is-selected .shell-tree__link .shell-icon { color: var(--icon-selected); }
+.gp-tree-stat { flex: none; margin-left: var(--spacing-2); }
+.gp-nav-label { margin-left: var(--spacing-3); white-space: nowrap; }
+@media (min-width: 700px) {
+	.gp-shell .shell-nav__tabs:not(.gp-nav--no-words) .shell-nav__tab-link { border-radius: var(--border-radius-text-button); }
+	.gp-shell .shell-nav__tabs:not(.gp-nav--no-words) .shell-tip { display: none; }
+	.gp-shell .shell-nav__tab-link[aria-current='page'] .gp-nav-label { font-weight: var(--font-bold); }
+	.gp-nav--no-words .gp-nav-label { display: none; }
+}
+@media (max-width: 699px) {
+	.gp-nav-label { display: none; }
+}
+.gp-tree-count { color: var(--text-subtle); font-size: var(--text-1); }
+.shell-main > .gp-screen.gp-screen--form { background: var(--bg-primary); }
+.gp-ev__name { overflow: hidden; margin-left: calc(var(--spacing-3) * -1); padding: var(--spacing-3); font-family: var(--font-display); font-size: var(--text-4); font-weight: var(--font-extra-bold); text-overflow: ellipsis; white-space: nowrap; }
+.gp-ev { color: var(--text-primary); font-size: var(--text-2); }
+.gp-ev .tabs__tab .badge { margin-left: var(--spacing-1); }
+.gp-ev .grid td.right, .gp-ev .grid th.right { text-align: right; }
+.gp-ev .grid th, .gp-ev .grid td { padding-top: var(--spacing-3); padding-bottom: var(--spacing-3); }
+.gp-ev .grid .text-subtle { color: var(--text-subtle); }
+.gp-ev .row.gap-2 { display: flex; align-items: center; gap: var(--spacing-2); }
+/* gridview.scss .entries-grid-loading with .c-progress-no-entries-found */
+.gp-ev__empty { position: absolute; top: 30%; right: 0; left: 0; display: flex; align-items: center; justify-content: center; min-width: 200px; max-width: min(90%, 550px); height: 125px; margin: 0 auto; border: 1px solid var(--shade-4); padding: 0 var(--spacing-4); background-color: var(--shade-2); box-shadow: 0 2px 6px rgba(0, 0, 0, .1); color: var(--text-primary); font-weight: var(--font-bold); text-align: center; }
+/* The grid fills the page, so its horizontal scrollbar sits at the bottom */
+.shell-main > .gp-screen.gp-screen--form { height: 100vh; height: 100dvh; }
+.gp-screen--form > .gp-portal { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
+.gp-ev { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
+.gp-ev .entries-split { flex: 1 1 0; min-height: 0; }
+.gp-ev__grid { position: relative; overflow: auto; }
+.gp-ev .grid thead th { position: sticky; top: 0; z-index: 1; }
+/* View tabs that overflow into "[x] more", or one dropdown when only the selected view fits */
+.gp-ev .entries-toolbar .gp-vtabs { position: relative; overflow: visible; min-width: 0; }
+.gp-vtabs .tabs__tab { flex-shrink: 0; }
+.gp-vtabs__measure { position: absolute; width: max-content; visibility: hidden; height: 0; overflow: hidden; pointer-events: none; }
+.gp-vtabs__measure .tabs__tab { flex-shrink: 0; }
+.gp-vtabs__chev { width: 14px; height: 14px; color: var(--icon-subtle); }
+.gp-vtabs__more { display: flex; flex-shrink: 0; align-items: center; gap: var(--spacing-1); margin-left: var(--spacing-3); border: 0; padding: 10px var(--spacing-3) 12px; background: none; color: var(--text-primary); font: inherit; white-space: nowrap; cursor: pointer; }
+.gp-vtabs__more:hover, .gp-vtabs__more[aria-expanded='true'] { background: var(--bg-hovered); }
+.gp-vtabs__single { display: flex; align-items: center; gap: var(--spacing-3); min-width: 0; max-width: 100%; margin-left: var(--spacing-2); border: 0; border-radius: var(--border-radius-text-button); padding: var(--spacing-2); background: none; color: var(--text-primary); font: inherit; cursor: pointer; }
+.gp-vtabs__single:hover, .gp-vtabs__single[aria-expanded='true'] { background: var(--bg-hovered); }
+.gp-vtabs__single .icon { flex-shrink: 0; color: var(--icon-subtle); }
+.gp-vtabs__name { overflow: hidden; font-weight: var(--font-bold); text-overflow: ellipsis; white-space: nowrap; }
+.gp-vmenu { position: absolute; top: 100%; left: var(--spacing-2); z-index: 30; min-width: 220px; border: 1px solid var(--border-primary); padding: var(--spacing-2) 0; background: var(--bg-primary); box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
+.gp-vtabs__anchor { position: relative; display: flex; flex-shrink: 0; min-width: 0; max-width: 100%; }
+.gp-vmenu--more { left: var(--spacing-3); }
+.gp-vmenu.gp-vmenu--flip { right: 0; left: auto; }
+.gp-vmenu { max-width: calc(100vw - var(--spacing-4)); max-height: 60vh; overflow-y: auto; }
+/* Nothing inside the entries page, the view menu included, can add page scrollbars; the grid scrolls on its own */
+.gp-screen--form .gp-ev { overflow: clip; }
+.gp-vmenu__item { display: flex; align-items: center; gap: var(--spacing-3); width: 100%; border: 0; padding: var(--spacing-3) var(--spacing-4); background: none; color: var(--text-primary); font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.gp-vmenu__item:hover { background: var(--bg-hovered); }
+.gp-vmenu__item .icon { flex-shrink: 0; color: var(--icon-subtle); }
+.gp-vmenu__badge { display: inline-flex; align-items: center; gap: 2px; }
+.gp-vmenu__badge .icon { width: 12px; height: 12px; color: inherit; }
+.gp-bar { display: flex; flex: 1 1 auto; min-width: 0; }
+.gp-bar__button { display: flex; flex: 1 1 auto; align-items: center; gap: var(--spacing-3); min-width: 0; border: 0; padding: 0; background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+.gp-bar__title { display: flex; align-items: center; gap: var(--spacing-3); min-width: 0; padding: var(--spacing-1) var(--spacing-1) var(--spacing-1) 0; }
+.gp-bar__title .badge { flex-shrink: 0; }
+.gp-bar__chev { flex-shrink: 0; width: var(--spacing-icon); height: var(--spacing-icon); margin-left: auto; color: var(--icon-subtle); }
+.gp-bar__overlay { position: fixed; inset: 0; z-index: 39; background: var(--bg-overlay); }
+.gp-bar__menu { position: absolute; top: 0; right: 0; left: 0; z-index: 40; max-height: 70vh; overflow-y: auto; border-radius: 0; padding-bottom: var(--spacing-2); background: var(--bg-primary); box-shadow: 0 4px 16px rgba(0, 0, 0, .16); }
+.gp-bar__head { display: flex; align-items: center; gap: var(--spacing-3); padding: 18px var(--spacing-4); font-family: var(--font-display); font-size: var(--text-3); font-weight: var(--font-extra-bold); }
+.gp-bar__form { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.gp-bar__close { display: flex; margin: calc(var(--spacing-3) * -1) calc(var(--spacing-3) * -1) calc(var(--spacing-3) * -1) auto; border: 0; padding: var(--spacing-3); background: none; color: var(--icon-subtle); cursor: pointer; }
+.gp-bar__close .icon { width: var(--spacing-icon-lg); height: var(--spacing-icon-lg); }
+.gp-bar__item { min-height: 40px; padding: var(--spacing-3) var(--spacing-4); }
+.gp-bar__item.is-current, .gp-bar__item.is-current:hover { background-color: var(--shade-3); }
+.gp-bar__item.is-current .gp-vmenu__name { font-weight: var(--font-bold); }
+@media (max-width: 699px) {
+	.gp-shell .shell-nav__bar { position: relative; }
+	.gp-ev .entries-toolbar .gp-vtabs, .gp-ev .gp-vtabs__measure { display: none; }
+	.gp-ev .entries-toolbar.gp-ev__toolbar--tabs-only { display: none; }
+	.gp-ev .entries-toolbar { justify-content: flex-end; }
+	.gp-greeting__actions, .gp-greeting.gp-head--view { display: none; }
+}
+.gp-fd .gp-form-dialog__body { padding: 0 var(--spacing-modal-padding) var(--spacing-modal-padding); }
+.gp-fd .cog-form { container-type: inline-size; }
+.gp-fd .cog-input select { appearance: auto; }
+.gp-fd .cog-choices { display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-4); }
+.gp-fd__confirm { padding: var(--spacing-4) 0; font-size: var(--text-3); }
+.gp-tdb__none { max-width: 900px; margin: 0 auto; padding: var(--spacing-4) 0; color: var(--text-primary); text-align: center; }
+.gp-tdb__none strong { display: block; }
+.gp-tdb__none-art { width: 200px; max-width: 90%; }
+@container task-group (max-width: 500px) {
+	.gp-tcard__top { align-items: flex-start; }
+	.gp-tcard__top-content { flex-wrap: wrap; row-gap: var(--spacing-2); }
+	.gp-tcard__summary { flex-basis: 100%; margin-bottom: var(--spacing-2); }
+	.gp-tcard__due { margin-left: 0; }
+	.gp-tcard__source { font-size: var(--text-1); font-weight: var(--font-bold); }
+}
+.gp-org-logo { display: block; position: relative; flex: none; width: var(--spacing-5); height: var(--spacing-5); border-radius: 4px; }
+/* Scrollbars, as libs/styles .scrollbar and @mixin scrollbar: thin 8px thumbs, 12px on a shade-3 track for the page and dialogs */
+:where(*) { scrollbar-width: auto; scrollbar-color: auto; }
+.gp-shell .shell-nav__scroll { scrollbar-width: auto; scrollbar-color: auto; }
+:where(*)::-webkit-scrollbar { width: 8px; height: 8px; }
+:where(*)::-webkit-scrollbar-track { background: transparent; }
+:where(*)::-webkit-scrollbar-corner { background: transparent; }
+:where(*)::-webkit-scrollbar-thumb { border: 1px solid var(--bg-primary); background-color: var(--bg-scrollbar); }
+:where(*):hover::-webkit-scrollbar-thumb { background-color: var(--bg-scrollbar-hovered); }
+:where(.shell-main, .lightbox, .gp-form-dialog__body, .gp-wm-dlg, .modal-overlay--scroll, .ed-tab-content)::-webkit-scrollbar { width: 12px; height: 12px; }
+:where(.shell-main, .lightbox, .gp-form-dialog__body, .gp-wm-dlg, .modal-overlay--scroll, .ed-tab-content)::-webkit-scrollbar-track { background: var(--shade-3); }
+@supports (-moz-appearance: none) {
+	:where(*), .gp-shell .shell-nav__scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--midnight) 23%, transparent) transparent; }
+	:where(.shell-main, .lightbox, .gp-form-dialog__body, .gp-wm-dlg, .modal-overlay--scroll, .ed-tab-content) { scrollbar-color: color-mix(in srgb, var(--midnight) 23%, transparent) var(--shade-3); }
+}
+</style>
+</helmet>
+<div class="{{ nav.shellCls }}">
+<nav class="shell-nav" aria-label="Cognito Forms">
+	<input class="shell-nav__check" type="checkbox" aria-label="Open Sidebar">
+	<div class="shell-nav__bar">
+		<span class="shell-nav__up"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M11.5 14.5L5.5 8.5L11.5 2.50001" stroke="currentColor" stroke-width="0.957983" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span>
+		<sc-if value="{{ bar.plain }}" hint-placeholder-val="{{ true }}">
+			<span class="shell-nav__bar-text">
+				<span class="shell-nav__bar-context">Greenway Landscaping</span>
+				<span class="shell-nav__bar-title">{{ nav.title }}</span>
+			</span>
+		</sc-if>
+		<sc-if value="{{ bar.views }}" hint-placeholder-val="{{ false }}">
+			<span class="gp-bar" data-menu-root="true">
+				<button class="gp-bar__button" type="button" aria-haspopup="true" aria-expanded="{{ bar.expanded }}" onClick="{{ bar.toggle }}">
+					<span class="shell-nav__bar-text">
+						<span class="shell-nav__bar-context">{{ bar.form }}</span>
+						<span class="gp-bar__title"><span class="shell-nav__bar-title">{{ fv.selected.name }}</span><span class="{{ fv.selected.badgeCls }}">{{ fv.selected.count }}</span></span>
+					</span>
+					<svg class="icon gp-bar__chev" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5263 7.5L8.5 11.5263L4.47368 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+				</button>
+				<sc-if value="{{ bar.open }}" hint-placeholder-val="{{ false }}">
+					<div class="gp-bar__overlay" onClick="{{ bar.close }}"></div>
+					<div class="gp-bar__menu" role="menu">
+						<div class="gp-bar__head"><span class="gp-bar__form">{{ bar.form }}</span><button class="gp-bar__close" type="button" aria-label="Close" onClick="{{ bar.close }}"><svg class="icon icon--ex" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 2.5L2.5 14.5M2.5 2.5L14.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button></div>
+						<sc-for list="{{ bar.items }}" as="bi" hint-placeholder-count="3">
+							<button class="{{ bi.itemCls }}" type="button" role="menuitem" onClick="{{ bi.pick }}"><sc-if value="{{ bi.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ bi.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ bi.isForm }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span class="gp-vmenu__name">{{ bi.name }}</span><span class="{{ bi.menuBadgeCls }}"><sc-if value="{{ bi.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 3.5L5.875 12.8333L1.5 8.52564" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>{{ bi.count }}</span></button>
+						</sc-for>
+					</div>
+				</sc-if>
+			</span>
+		</sc-if>
+	</div>
+	<span class="shell-nav__peek"><img class="gp-org-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f7d4f'/%3E%3Cpath d='M50 13C29 13 15 23 15 38c0 4.5 1.4 8.2 3.6 11C21 39 27 31 37 25c-8.5 6.3-14 14.4-16 25.3 2.6 1.1 5.6 1.7 8.8 1.7C46 52 53 37 50 13z' fill='%23fbfaf5'/%3E%3Cpath d='M15.5 54.5c1.6-3.9 3.4-7.3 5.5-10.3' stroke='%23c9a227' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" alt=""></span>
+	<div class="shell-nav__panel">
+		<div class="shell-nav__header">
+			<button class="shell-nav__cog" type="button" aria-label="Close Sidebar"><img class="gp-org-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f7d4f'/%3E%3Cpath d='M50 13C29 13 15 23 15 38c0 4.5 1.4 8.2 3.6 11C21 39 27 31 37 25c-8.5 6.3-14 14.4-16 25.3 2.6 1.1 5.6 1.7 8.8 1.7C46 52 53 37 50 13z' fill='%23fbfaf5'/%3E%3Cpath d='M15.5 54.5c1.6-3.9 3.4-7.3 5.5-10.3' stroke='%23c9a227' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" alt=""></button>
+			<span class="shell-nav__org">Greenway Landscaping</span>
+			<span class="shell-nav__account">
+				<button class="shell-nav__account-button" type="button" aria-label="Account"><span class="shell-avatar" style="background: #d0efec; color: #234652">JR</span></button>
+			</span>
+		</div>
+		<div class="shell-nav__main">
+			<ul class="{{ nav.tabsCls }}" data-nav-tabs="true">
+				<li class="shell-nav__tab" data-nav="home"><button class="shell-nav__tab-link" type="button" aria-label="Home" aria-current="{{ nav.home }}" onClick="{{ goHome }}"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.5 6.97597C2.5 6.81313 2.5793 6.6605 2.71253 6.56687L8.5 2.5L14.2875 6.56687C14.4207 6.6605 14.5 6.81313 14.5 6.97597V14C14.5 14.2761 14.2761 14.5 14 14.5H10.5V9.5H6.5V14.5H3C2.72386 14.5 2.5 14.2761 2.5 14V6.97597Z" stroke="currentColor" stroke-linejoin="round"></path></g></svg><span class="gp-nav-label">Home</span><span class="shell-tip" aria-hidden="true">Home</span></button></li>
+				<li class="shell-nav__tab" data-nav="tasks"><button class="shell-nav__tab-link" type="button" aria-label="My Tasks" aria-current="{{ nav.tasks }}" onClick="{{ goTasks }}"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.65 6.74999L7.1 11.3L5 9.19999M15.5 8.5C15.5 12.366 12.366 15.5 8.5 15.5C4.63401 15.5 1.5 12.366 1.5 8.5C1.5 4.63401 4.63401 1.5 8.5 1.5C12.366 1.5 15.5 4.63401 15.5 8.5Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="gp-nav-label">Tasks</span><sc-if value="{{ tasks.hasCount }}" hint-placeholder-val="{{ true }}"><span class="badge badge--important gp-tab-badge">{{ tasks.count }}</span></sc-if><span class="shell-tip" aria-hidden="true">My Tasks</span></button></li>
+			</ul>
+		</div>
+		<div class="shell-nav__scroll">
+			<ol class="shell-tree">
+				<sc-for list="{{ tree.forms }}" as="f" hint-placeholder-count="3">
+					<li class="shell-tree__node shell-tree__node--form">
+						<div class="{{ f.rowCls }}">
+							<button class="shell-tree__link" type="button" aria-expanded="{{ f.expandedText }}" onClick="{{ f.select }}"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5032 7.50427L11.5079 7.50427" stroke="currentColor" stroke-linecap="round"></path><path d="M5.5014 10.5026H9.49828" stroke="currentColor" stroke-linecap="round"></path><path d="M8 2.03868C8.3094 1.86004 8.6906 1.86004 9 2.03868L14.0622 4.96132C14.3716 5.13996 14.5622 5.47008 14.5622 5.82735L14.5622 11.6726C14.5622 12.0299 14.3716 12.36 14.0622 12.5387L9 15.4613C8.6906 15.64 8.3094 15.64 8 15.4613L2.93782 12.5387C2.62842 12.36 2.43782 12.0299 2.43782 11.6726L2.43782 5.82735C2.43782 5.47008 2.62842 5.13996 2.93782 4.96132L8 2.03868Z" stroke="currentColor"></path></svg><span class="shell-tree__name">{{ f.name }}</span></button>
+							<sc-if value="{{ f.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="badge badge--important gp-tree-stat">{{ f.badge }}</span></sc-if>
+						</div>
+						<sc-if value="{{ f.expanded }}" hint-placeholder-val="{{ true }}">
+							<ol class="shell-tree__children">
+								<sc-for list="{{ f.views }}" as="v" hint-placeholder-count="2">
+									<li class="shell-tree__node">
+										<div class="{{ v.rowCls }}">
+											<button class="shell-tree__link" type="button" aria-current="{{ v.current }}" onClick="{{ v.select }}"><sc-if value="{{ v.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ v.isTask }}" hint-placeholder-val="{{ false }}"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ v.isForm }}" hint-placeholder-val="{{ false }}"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span class="shell-tree__name">{{ v.name }}</span></button>
+											<sc-if value="{{ v.hasCount }}" hint-placeholder-val="{{ true }}"><span class="gp-tree-stat gp-tree-count">{{ v.count }}</span></sc-if>
+										</div>
+									</li>
+								</sc-for>
+							</ol>
+						</sc-if>
+					</li>
+				</sc-for>
+			</ol>
+		</div>
+		<div class="shell-nav__footer">
+			<button class="shell-nav__tool shell-nav__tool--close" type="button" aria-label="Close Sidebar"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.37482 5.97668L1.73022 8.49997M1.73022 8.49997L4.37482 11.0233M1.73022 8.49997H14.9998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.98706 4.34644H14.8972" stroke="currentColor" stroke-linecap="round"></path><path d="M7.9873 12.3464H14.8975" stroke="currentColor" stroke-linecap="round"></path></svg></button>
+		</div>
+	</div>
+	<div class="shell-nav__overlay"></div>
+</nav>
+<div class="shell-main">
+<div class="{{ nav.screenCls }}" style="min-height: 100vh">
+<header class="{{ nav.headCls }}">
+	<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+		<div class="gp-tdb__title">
+			<h1>My Tasks</h1>
+			<div class="gp-tdb__grouping">
+				<span>Group By&nbsp;</span>
+				<div class="gp-tdb__select" data-menu-root="true">
+					<button class="gp-tdb__select-button" type="button" aria-haspopup="true" aria-expanded="{{ tdb.groupExpanded }}" onClick="{{ tdb.toggleGroup }}">{{ tdb.groupLabel }}<svg class="gp-tdb__caret" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5263 7.5L8.5 11.5263L4.47368 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+					<sc-if value="{{ tdb.groupOpen }}" hint-placeholder-val="{{ false }}">
+						<div class="gp-tdb__menu" role="menu">
+							<sc-for list="{{ tdb.options }}" as="opt" hint-placeholder-count="3">
+								<button class="gp-tdb__option" type="button" role="menuitemradio" aria-checked="{{ opt.checked }}" onClick="{{ opt.pick }}">{{ opt.label }}</button>
+							</sc-for>
+						</div>
+					</sc-if>
+				</div>
+			</div>
+		</div>
+	</sc-if>
+	<sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+		<div class="gp-tdb__title"><span class="gp-ev__name">{{ fv.formName }}</span></div>
+	</sc-if>
+	<sc-if value="{{ isGreeting }}" hint-placeholder-val="{{ true }}">
+		<p class="gp-greeting__message">Good Afternoon!</p>
+	</sc-if>
+	<div class="gp-greeting__actions">
+		<div class="account-anchor" data-account-menu="true">
+			<button class="account-anchor__button gp-greeting__avatar" type="button" aria-label="Account" aria-haspopup="true" aria-expanded="{{ menu.expanded }}" onClick="{{ menu.toggle }}"><span class="avatar" style="background: #d0efec; color: #234652">JR</span></button>
+			<sc-if value="{{ menu.open }}" hint-placeholder-val="{{ false }}">
+				<div class="account-menu gp-menu" role="group" aria-label="Account">
+					<div class="account-menu__heading">
+						<span class="account-menu__avatar" style="background: #d0efec; color: #234652">JR</span>
+						<div class="account-menu__name">Jordan Rivera</div>
+						<div class="account-menu__email">jordan.rivera@gmail.com</div>
+					</div>
+					<div class="gp-menu__group">
+						<button class="gp-menu__item" type="button" onClick="{{ menu.savedCards }}"><svg class="icon icon--credit-card" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.125 10.5H6.75M2 6.5H15M2.77273 3.5H14.2273C14.9302 3.5 15.5 4.05964 15.5 4.75V12.25C15.5 12.9404 14.9302 13.5 14.2273 13.5H2.77273C2.06982 13.5 1.5 12.9404 1.5 12.25V4.75C1.5 4.05964 2.06982 3.5 2.77273 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>Saved Cards</button>
+					</div>
+				</div>
+			</sc-if>
+		</div>
+	</div>
+</header>
+<main class="gp-portal">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="gp-main"><div class="gp-in">
+	<sc-if value="{{ wm.shown }}" hint-placeholder-val="{{ true }}">
+		<section class="gp-wm gp-wm--above" aria-label="Welcome message">
+			<button class="gp-wm__lk gp-wm__hide" type="button" onClick="{{ wm.hide }}">Hide</button>
+			<h2 class="gp-wm__h">Welcome to Greenway Landscaping</h2>
+			<div class="gp-wm__grid">
+				<div class="gp-wm__body"><p>We are glad to have you on our service schedule. This portal is where you can pay invoices, review quotes for new projects, and keep a card on file.</p><p><strong>Scheduling:</strong> requests made by 2 PM are confirmed the next business day. Questions? Call <a href="#call">(555) 014-2200</a> or email <a href="#email">office@greenwaylandscaping.com</a>.</p></div>
+			</div>
+		</section>
+	</sc-if>
+	<sc-if value="{{ wm.hidden }}" hint-placeholder-val="{{ false }}">
+		<section class="gp-wm gp-wm--min" aria-label="Welcome message"><span class="gp-wm__min-h">Welcome to Greenway Landscaping</span><button class="gp-wm__lk" type="button" onClick="{{ wm.show }}">Show Message</button></section>
+	</sc-if>
+	<sc-if value="{{ attn.show }}" hint-placeholder-val="{{ true }}">
+		<section class="gp-atn" aria-label="{{ attn.label }}">
+			<div>
+				<div class="gp-car__track" tabindex="0" role="region" aria-label="Items that need your attention" onScroll="{{ attn.onScroll }}">
+					<sc-for list="{{ attn.items }}" as="a" hint-placeholder-count="2">
+						<div class="gp-car__item">
+							<button class="gp-tc" type="button" onClick="{{ a.open }}">
+								<span class="gp-tc__flag"><sc-if value="{{ a.isPay }}" hint-placeholder-val="{{ true }}"><svg class="icon icon--credit-card" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.125 10.5H6.75M2 6.5H15M2.77273 3.5H14.2273C14.9302 3.5 15.5 4.05964 15.5 4.75V12.25C15.5 12.9404 14.9302 13.5 14.2273 13.5H2.77273C2.06982 13.5 1.5 12.9404 1.5 12.25V4.75C1.5 4.05964 2.06982 3.5 2.77273 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></sc-if><sc-if value="{{ a.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon icon--tasks" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.65 6.74999L7.1 11.3L5 9.19999M15.5 8.5C15.5 12.366 12.366 15.5 8.5 15.5C4.63401 15.5 1.5 12.366 1.5 8.5C1.5 4.63401 4.63401 1.5 8.5 1.5C12.366 1.5 15.5 4.63401 15.5 8.5Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span>{{ a.flag }}</span></span>
+								<span class="gp-tc__main"><span class="gp-tx"><b>{{ a.title }}</b><span>{{ a.sub }}</span></span><sc-if value="{{ a.hasAmount }}" hint-placeholder-val="{{ true }}"><span class="gp-tc__amount">{{ a.amount }}</span></sc-if></span>
+								<span class="gp-tc__foot"><span class="gp-tc__meta">{{ a.meta }}</span><span class="gp-act gp-act--solid">{{ a.verb }}</span></span>
+							</button>
+						</div>
+					</sc-for>
+				</div>
+				<sc-if value="{{ attn.hasNav }}" hint-placeholder-val="{{ false }}">
+					<div class="gp-car__nav">
+						<button class="gp-car__arrow" type="button" aria-label="Previous Cards" disabled="{{ attn.atStart }}" onClick="{{ attn.previous }}"><svg class="icon icon--chevron-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M11.5 14.5L5.5 8.5L11.5 2.50001" stroke="currentColor" stroke-width="0.957983" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+						<div class="gp-car__dots" role="group" aria-label="Choose a page of cards">
+							<sc-for list="{{ attn.pages }}" as="pg" hint-placeholder-count="2">
+								<button class="{{ pg.cls }}" type="button" aria-label="{{ pg.label }}" aria-current="{{ pg.current }}" onClick="{{ pg.go }}"></button>
+							</sc-for>
+						</div>
+						<button class="gp-car__arrow" type="button" aria-label="Next Cards" disabled="{{ attn.atEnd }}" onClick="{{ attn.next }}"><svg class="icon icon--chevron-right" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M5.5 2.5L11.5 8.5L5.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+					</div>
+				</sc-if>
+			</div>
+		</section>
+	</sc-if>
+	<div class="gp-grid">
+		<section class="gp-w" aria-labelledby="gp-w-invoices">
+			<header class="gp-w__head">
+				<span class="gp-w__icon"><svg class="icon icon--receipt" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6 5.5H11M6 8.5H11M6 11.5H8.5M3.5 15.5V2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V15.5L11.8333 14.5L10.1667 15.5L8.5 14.5L6.83333 15.5L5.16667 14.5L3.5 15.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span>
+				<h2 id="gp-w-invoices"><button class="gp-w__title" type="button" onClick="{{ inv.openList }}"><span>Invoices</span><svg class="icon icon--chevron-right" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M5.5 2.5L11.5 8.5L5.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button></h2>
+			</header>
+			<div class="gp-w__body">
+				<div class="gp-sum">
+					<span class="gp-sum__cap">Amount Due</span>
+					<b class="gp-sum__big">{{ inv.total }}</b>
+					<span class="gp-sum__sub"><span>{{ inv.sub }}</span><sc-if value="{{ inv.hasOverdue }}" hint-placeholder-val="{{ true }}"><span>{{ sep }}</span><b class="gp-sw--red">{{ inv.overdueText }}</b></sc-if><sc-if value="{{ inv.hasFailed }}" hint-placeholder-val="{{ false }}"><span>{{ sep }}</span><b class="gp-sw--red">{{ inv.failedText }}</b></sc-if></span>
+				</div>
+				<sc-if value="{{ inv.hasRows }}" hint-placeholder-val="{{ true }}">
+					<div class="gp-list">
+						<sc-for list="{{ inv.rows }}" as="r" hint-placeholder-count="4">
+							<div class="{{ r.cls }}">
+								<span class="gp-tx"><b>{{ r.name }}</b><span><span>{{ r.numLead }}</span><em class="gp-when">{{ r.when }}</em></span></span>
+								<span class="gp-amount">{{ r.amount }}</span>
+								<button class="gp-act" type="button" aria-label="{{ r.actionLabel }}" onClick="{{ r.open }}">{{ r.action }}</button>
+							</div>
+						</sc-for>
+					</div>
+				</sc-if>
+				<sc-if value="{{ inv.isEmpty }}" hint-placeholder-val="{{ false }}">
+					<div class="gp-none"><b>You are all paid up.</b><span>Nothing is due right now.</span></div>
+				</sc-if>
+			</div>
+		</section>
+		<sc-if value="{{ quotes.show }}" hint-placeholder-val="{{ true }}">
+			<section class="gp-w" aria-labelledby="gp-w-quotes">
+				<header class="gp-w__head">
+					<span class="gp-w__icon"><svg class="icon icon--tag" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M1.5 2.5V7.58579C1.5 7.851 1.60536 8.10536 1.79289 8.29289L8.70711 15.2071C9.09763 15.5976 9.7308 15.5976 10.1213 15.2071L15.2071 10.1213C15.5976 9.7308 15.5976 9.09763 15.2071 8.70711L8.29289 1.79289C8.10536 1.60536 7.851 1.5 7.58579 1.5H2.5C1.94772 1.5 1.5 1.94772 1.5 2.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="5" cy="5" r="1" stroke="currentColor"></circle></g></svg></span>
+					<h2 id="gp-w-quotes"><button class="gp-w__title" type="button" onClick="{{ quotes.openList }}"><span>Quotes</span><svg class="icon icon--chevron-right" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M5.5 2.5L11.5 8.5L5.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button></h2>
+				</header>
+				<div class="gp-w__body">
+					<div class="gp-sum">
+						<span class="gp-sum__cap">Quoted to You</span>
+						<b class="gp-sum__big">{{ quotes.total }}</b>
+						<span class="gp-sum__sub">{{ quotes.sub }}</span>
+					</div>
+					<div class="gp-list">
+						<sc-for list="{{ quotes.rows }}" as="q" hint-placeholder-count="2">
+							<div class="{{ q.cls }}">
+								<span class="gp-tx"><b>{{ q.name }}</b><span><span>{{ q.numLead }}</span><em class="gp-when">{{ q.when }}</em></span></span>
+								<span class="gp-amount">{{ q.amount }}</span>
+								<button class="gp-act" type="button" aria-label="{{ q.actionLabel }}" onClick="{{ q.open }}">View</button>
+							</div>
+						</sc-for>
+					</div>
+				</div>
+			</section>
+		</sc-if>
+	</div>
+</div></div>
+</sc-if>
+<sc-if value="{{ isInvoiceList }}" hint-placeholder-val="{{ false }}">
+<div class="gp-pg"><div class="gp-pg__in">
+	<button class="gp-back" type="button" onClick="{{ goHome }}"><svg class="icon icon--arrow-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.57665 4.49771L2.38194 8.5M2.38194 8.5L6.57665 12.5023M2.38194 8.5L14.5 8.50001" stroke="currentColor" stroke-width="0.941716" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>Home</button>
+	<div class="gp-pg__head"><h1>Invoices</h1></div>
+	<div class="gp-tools">
+		<div class="gp-chips" role="group" aria-label="Filter">
+			<sc-for list="{{ invList.chips }}" as="ichip" hint-placeholder-count="5">
+				<button class="gp-chip" type="button" aria-pressed="{{ ichip.pressed }}" onClick="{{ ichip.pick }}">{{ ichip.label }}<em>{{ ichip.count }}</em></button>
+			</sc-for>
+		</div>
+		<div class="gp-sort" data-menu-root="true">
+			<button class="gp-sort__button" type="button" aria-label="Sort" title="Sort" aria-expanded="{{ sort.expanded }}" onClick="{{ sort.toggle }}"><svg class="icon icon--sort" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M12.271 10.729L8.5 14.5L4.72904 10.729M4.72904 6.27096L8.5 2.5L12.271 6.27096" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+			<sc-if value="{{ sort.open }}" hint-placeholder-val="{{ false }}">
+				<div class="gp-sort__menu"><label class="gp-sort__field"><span>Sort</span><select class="gp-sort__select" value="{{ sort.value }}" onChange="{{ sort.set }}"><option value="def">Most Urgent First</option><option value="alt">Amount</option></select></label></div>
+			</sc-if>
+		</div>
+	</div>
+	<sc-for list="{{ invList.groups }}" as="grp" hint-placeholder-count="3">
+		<div class="gp-grp">
+			<h3>{{ grp.label }}<em>{{ grp.count }}</em></h3>
+			<div class="gp-cards">
+				<sc-for list="{{ grp.items }}" as="ic" hint-placeholder-count="2">
+					<div class="{{ ic.cls }}">
+						<span class="gp-cd__top">
+							<span class="gp-icon-c"><svg class="icon icon--receipt" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6 5.5H11M6 8.5H11M6 11.5H8.5M3.5 15.5V2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V15.5L11.8333 14.5L10.1667 15.5L8.5 14.5L6.83333 15.5L5.16667 14.5L3.5 15.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span>
+							<span class="gp-tx"><b>{{ ic.name }}</b></span>
+							<span class="gp-cd__end"><span class="gp-cd__amount">{{ ic.amount }}</span><sc-if value="{{ ic.hasPill }}" hint-placeholder-val="{{ false }}"><span class="gp-pill"><span class="gp-dot"></span>{{ ic.pill }}</span></sc-if></span>
+						</span>
+						<span class="gp-cd__facts">
+							<span><svg class="icon icon--time" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M8.5 4.125V8.5L11.125 10.25M15.5 8.5C15.5 12.366 12.366 15.5 8.5 15.5C4.63401 15.5 1.5 12.366 1.5 8.5C1.5 4.63401 4.63401 1.5 8.5 1.5C12.366 1.5 15.5 4.63401 15.5 8.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>{{ ic.fact }}</span>
+							<sc-if value="{{ ic.hasCard }}" hint-placeholder-val="{{ false }}"><span><svg class="icon icon--credit-card" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.125 10.5H6.75M2 6.5H15M2.77273 3.5H14.2273C14.9302 3.5 15.5 4.05964 15.5 4.75V12.25C15.5 12.9404 14.9302 13.5 14.2273 13.5H2.77273C2.06982 13.5 1.5 12.9404 1.5 12.25V4.75C1.5 4.05964 2.06982 3.5 2.77273 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>{{ ic.method }}</span></sc-if>
+							<sc-if value="{{ ic.hasBank }}" hint-placeholder-val="{{ false }}"><span><svg class="icon icon--bank" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.46143 14.4932L14.5386 14.4932" stroke="currentColor" stroke-linecap="round"></path><path d="M4.04785 12.4814H12.9521" stroke="currentColor" stroke-linecap="round"></path><path d="M5.49765 12.3379V7.5" stroke="currentColor" stroke-linecap="round"></path><path d="M4.99658 7.49707H6.0188" stroke="currentColor" stroke-linecap="round"></path><path d="M7.99683 7.49707H9.01904" stroke="currentColor" stroke-linecap="round"></path><path d="M11.0232 7.49707H12.0454" stroke="currentColor" stroke-linecap="round"></path><path d="M8.50598 12.3379V7.5" stroke="currentColor" stroke-linecap="round"></path><path d="M11.5222 12.3379V7.5" stroke="currentColor" stroke-linecap="round"></path><path d="M8.5 1.6701L2.46143 5.49002H14.5386L8.5 1.6701Z" stroke="currentColor" stroke-linejoin="round"></path></svg>{{ ic.method }}</span></sc-if>
+							<span><svg class="icon icon--document" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.33333 15.5H12.6667C13.1269 15.5 13.5 15.1082 13.5 14.625V5.91421C13.5 5.649 13.3946 5.39464 13.2071 5.20711L9.79289 1.79289C9.60536 1.60536 9.351 1.5 9.08579 1.5H4.33333C3.8731 1.5 3.5 1.89175 3.5 2.375V3.75222V14.625C3.5 15.1082 3.8731 15.5 4.33333 15.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><line x1="6.59131" y1="8.46875" x2="10.3867" y2="8.46875" stroke="currentColor" stroke-linecap="round"></line><line x1="6.59131" y1="11.6094" x2="10.3867" y2="11.6094" stroke="currentColor" stroke-linecap="round"></line></svg>{{ ic.num }}</span>
+						</span>
+						<span class="gp-cd__acts"><button class="gp-act gp-act--solid" type="button" aria-label="{{ ic.actionLabel }}" onClick="{{ ic.open }}">{{ ic.action }}</button></span>
+					</div>
+				</sc-for>
+			</div>
+		</div>
+	</sc-for>
+	<sc-if value="{{ invList.none }}" hint-placeholder-val="{{ false }}">
+		<div class="gp-none-found">No invoices found.</div>
+	</sc-if>
+</div></div>
+</sc-if>
+<sc-if value="{{ isQuoteList }}" hint-placeholder-val="{{ false }}">
+<div class="gp-pg"><div class="gp-pg__in">
+	<button class="gp-back" type="button" onClick="{{ goHome }}"><svg class="icon icon--arrow-left" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.57665 4.49771L2.38194 8.5M2.38194 8.5L6.57665 12.5023M2.38194 8.5L14.5 8.50001" stroke="currentColor" stroke-width="0.941716" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>Home</button>
+	<div class="gp-pg__head"><h1>Quotes</h1></div>
+	<div class="gp-tools gp-tools--end">
+		<div class="gp-sort" data-menu-root="true">
+			<button class="gp-sort__button" type="button" aria-label="Sort" title="Sort" aria-expanded="{{ sort.expanded }}" onClick="{{ sort.toggle }}"><svg class="icon icon--sort" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M12.271 10.729L8.5 14.5L4.72904 10.729M4.72904 6.27096L8.5 2.5L12.271 6.27096" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+			<sc-if value="{{ sort.open }}" hint-placeholder-val="{{ false }}">
+				<div class="gp-sort__menu"><label class="gp-sort__field"><span>Sort</span><select class="gp-sort__select" value="{{ sort.value }}" onChange="{{ sort.set }}"><option value="def">Newest First</option><option value="alt">Amount</option></select></label></div>
+			</sc-if>
+		</div>
+	</div>
+	<div class="gp-grp">
+		<div class="gp-cards">
+			<sc-for list="{{ quoteList.items }}" as="qc" hint-placeholder-count="2">
+				<div class="{{ qc.cls }}">
+					<span class="gp-cd__top">
+						<span class="gp-icon-c"><svg class="icon icon--tag" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M1.5 2.5V7.58579C1.5 7.851 1.60536 8.10536 1.79289 8.29289L8.70711 15.2071C9.09763 15.5976 9.7308 15.5976 10.1213 15.2071L15.2071 10.1213C15.5976 9.7308 15.5976 9.09763 15.2071 8.70711L8.29289 1.79289C8.10536 1.60536 7.851 1.5 7.58579 1.5H2.5C1.94772 1.5 1.5 1.94772 1.5 2.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="5" cy="5" r="1" stroke="currentColor"></circle></g></svg></span>
+						<span class="gp-tx"><b>{{ qc.name }}</b></span>
+						<span class="gp-cd__end"><span class="gp-cd__amount">{{ qc.amount }}</span><span class="gp-pill"><span class="gp-dot"></span>{{ qc.pill }}</span></span>
+					</span>
+					<span class="gp-cd__facts">
+						<span><svg class="icon icon--time" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M8.5 4.125V8.5L11.125 10.25M15.5 8.5C15.5 12.366 12.366 15.5 8.5 15.5C4.63401 15.5 1.5 12.366 1.5 8.5C1.5 4.63401 4.63401 1.5 8.5 1.5C12.366 1.5 15.5 4.63401 15.5 8.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>{{ qc.fact }}</span>
+						<span><svg class="icon icon--document" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.33333 15.5H12.6667C13.1269 15.5 13.5 15.1082 13.5 14.625V5.91421C13.5 5.649 13.3946 5.39464 13.2071 5.20711L9.79289 1.79289C9.60536 1.60536 9.351 1.5 9.08579 1.5H4.33333C3.8731 1.5 3.5 1.89175 3.5 2.375V3.75222V14.625C3.5 15.1082 3.8731 15.5 4.33333 15.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><line x1="6.59131" y1="8.46875" x2="10.3867" y2="8.46875" stroke="currentColor" stroke-linecap="round"></line><line x1="6.59131" y1="11.6094" x2="10.3867" y2="11.6094" stroke="currentColor" stroke-linecap="round"></line></svg>{{ qc.num }}</span>
+					</span>
+					<span class="gp-cd__acts"><button class="gp-act gp-act--solid" type="button" aria-label="{{ qc.actionLabel }}" onClick="{{ qc.open }}">View</button></span>
+				</div>
+			</sc-for>
+		</div>
+	</div>
+	<sc-if value="{{ quoteList.none }}" hint-placeholder-val="{{ false }}">
+		<div class="gp-none-found">No quotes found.</div>
+	</sc-if>
+</div></div>
+</sc-if>
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+<div class="gp-ev">
+	<div class="{{ fv.toolbarCls }}">
+		<div class="tabs entries-tabs gp-vtabs" data-vtabs="true" data-menu-root="true">
+			<sc-if value="{{ fv.single }}" hint-placeholder-val="{{ false }}">
+				<span class="gp-vtabs__anchor"><button class="gp-vtabs__single" type="button" aria-haspopup="true" aria-expanded="{{ fv.menuExpanded }}" onClick="{{ fv.toggleMenu }}"><sc-if value="{{ fv.selected.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ fv.selected.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ fv.selected.isForm }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span class="gp-vtabs__name">{{ fv.selected.name }}</span><span class="{{ fv.selected.badgeCls }}">{{ fv.selected.count }}</span><svg class="icon gp-vtabs__chev" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5263 7.5L8.5 11.5263L4.47368 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+					<sc-if value="{{ fv.menuOpen }}" hint-placeholder-val="{{ false }}">
+						<div class="{{ fv.menuCls }}" role="menu">
+							<sc-for list="{{ fv.menuItems }}" as="mi" hint-placeholder-count="2">
+								<button class="gp-vmenu__item" type="button" role="menuitem" onClick="{{ mi.select }}"><sc-if value="{{ mi.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ mi.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ mi.isForm }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span class="gp-vmenu__name">{{ mi.name }}</span><span class="{{ mi.badgeCls }}"><sc-if value="{{ mi.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 3.5L5.875 12.8333L1.5 8.52564" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>{{ mi.count }}</span></button>
+							</sc-for>
+						</div>
+					</sc-if>
+				</span>
+			</sc-if>
+			<sc-if value="{{ fv.multi }}" hint-placeholder-val="{{ true }}">
+				<sc-for list="{{ fv.tabs }}" as="tab" hint-placeholder-count="2">
+					<button class="{{ tab.cls }}" type="button" aria-current="{{ tab.current }}" onClick="{{ tab.select }}"><sc-if value="{{ tab.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ tab.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ tab.isForm }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>{{ tab.name }} <span class="{{ tab.badgeCls }}">{{ tab.count }}</span></button>
+				</sc-for>
+				<sc-if value="{{ fv.hasMore }}" hint-placeholder-val="{{ false }}">
+					<span class="gp-vtabs__anchor"><button class="gp-vtabs__more" type="button" aria-haspopup="true" aria-expanded="{{ fv.menuExpanded }}" onClick="{{ fv.toggleMenu }}">{{ fv.moreLabel }}<svg class="icon gp-vtabs__chev" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5263 7.5L8.5 11.5263L4.47368 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+						<sc-if value="{{ fv.menuOpen }}" hint-placeholder-val="{{ false }}">
+							<div class="{{ fv.menuCls }}" role="menu">
+								<sc-for list="{{ fv.menuItems }}" as="mi" hint-placeholder-count="2">
+									<button class="gp-vmenu__item" type="button" role="menuitem" onClick="{{ mi.select }}"><sc-if value="{{ mi.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ mi.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ mi.isForm }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span class="gp-vmenu__name">{{ mi.name }}</span><span class="{{ mi.badgeCls }}"><sc-if value="{{ mi.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 3.5L5.875 12.8333L1.5 8.52564" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>{{ mi.count }}</span></button>
+								</sc-for>
+							</div>
+						</sc-if>
+					</span>
+				</sc-if>
+			</sc-if>
+		</div>
+		<div class="tabs gp-vtabs__measure" data-vtabs-measure="true" aria-hidden="true">
+			<sc-for list="{{ fv.allTabs }}" as="tab" hint-placeholder-count="2">
+				<span class="{{ tab.cls }}" data-key="{{ tab.key }}"><sc-if value="{{ tab.isGrid }}" hint-placeholder-val="{{ true }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H15.5M1.5 10.25H15.5M1.5 4.32759C1.5 3.87052 1.87988 3.5 2.34848 3.5H14.6515C15.1201 3.5 15.5 3.87052 15.5 4.32759V12.6724C15.5 13.1295 15.1201 13.5 14.6515 13.5H2.34848C1.87988 13.5 1.5 13.1295 1.5 12.6724V4.32759Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6.16667 3.52814V13.4665M10.8333 3.55394V13.4036" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ tab.isTask }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 6.75002H8.1301M1.5 10.25H5.29098M13.1401 5.56746V4.32759C13.1401 3.87052 12.8243 3.5 12.4347 3.5H2.20546C1.81584 3.5 1.5 3.87052 1.5 4.32759V12.6724C1.5 13.1295 1.81584 13.5 2.20546 13.5H6.63311" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.50839 3.52808V13.4664" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.57529 3.52808V5.56738" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5788 10.1849L11.2137 12.5501L10.1221 11.4585M15.5801 11.0946C15.5801 13.1042 13.951 14.7333 11.9414 14.7333C9.93185 14.7333 8.30276 13.1042 8.30276 11.0946C8.30276 9.08502 9.93185 7.45593 11.9414 7.45593C13.951 7.45593 15.5801 9.08502 15.5801 11.0946Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ tab.isForm }}" hint-placeholder-val="{{ false }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 15.5H4.5C3.94772 15.5 3.5 15.0523 3.5 14.5L3.5 2.5C3.5 1.94772 3.94772 1.5 4.5 1.5H12.5C13.0523 1.5 13.5 1.94772 13.5 2.5V7.5M6.5 11.5H7.5M6.5 7.5H10.5M6.5 4.5H10.5" stroke="currentColor" stroke-linecap="round"></path><path d="M9 16L11.2614 15.4971L15 11.7675C15.5542 11.2129 15.6082 10.3677 15.1206 9.8797C14.633 9.39172 13.7885 9.44576 13.2344 10.0004L9.50253 13.7367L9 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>{{ tab.name }} <span class="{{ tab.badgeCls }}">{{ tab.count }}</span></span>
+			</sc-for>
+		</div>
+		<div class="entries-menu">
+			<sc-if value="{{ fv.hasNew }}" hint-placeholder-val="{{ false }}">
+				<button class="button button--text button--shade" type="button" aria-label="{{ fv.newLabel }}" title="{{ fv.newLabel }}" onClick="{{ fv.newEntry }}"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 1.5V15.5M15.5 8.5H1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="entries-menu__label">{{ fv.newLabel }}</span></button>
+			</sc-if>
+		</div>
+	</div>
+	<div class="entries-split"><div class="entries-split__grid gp-ev__grid">
+		<sc-if value="{{ fv.isInvoices }}" hint-placeholder-val="{{ true }}">
+			<table class="grid">
+				<thead><tr><th>#</th><th>Service Date</th><th class="right">Amount Due</th><th>Due Date</th><th>Payment Status</th><th>Submitted</th></tr></thead>
+				<tbody>
+					<sc-for list="{{ fv.invoiceRows }}" as="ir" hint-placeholder-count="4">
+						<tr onClick="{{ ir.open }}"><td><button class="grid__link" type="button">{{ ir.num }}</button></td><td>{{ ir.serviceDate }}</td><td class="right">{{ ir.amountDue }}</td><td><span class="{{ ir.dueCls }}">{{ ir.due }}</span></td><td><span class="{{ ir.badgeCls }}">{{ ir.payment }}</span></td><td>{{ ir.submitted }}</td></tr>
+					</sc-for>
+				</tbody>
+			</table>
+		</sc-if>
+		<sc-if value="{{ fv.isRequests }}" hint-placeholder-val="{{ false }}">
+			<table class="grid">
+				<thead><tr><th>#</th><th>Service</th><th>Visit Date</th><th>Status</th><th>Submitted</th></tr></thead>
+				<tbody>
+					<sc-for list="{{ fv.requestRows }}" as="rr" hint-placeholder-count="4">
+						<tr onClick="{{ rr.open }}"><td><button class="grid__link" type="button">{{ rr.num }}</button></td><td>{{ rr.service }}</td><td>{{ rr.visitDate }}</td><td><span class="row gap-2"><span class="swatch" style="background: {{ rr.color }}"></span>{{ rr.status }}</span></td><td>{{ rr.submitted }}</td></tr>
+					</sc-for>
+				</tbody>
+			</table>
+		</sc-if>
+		<sc-if value="{{ fv.isApprovals }}" hint-placeholder-val="{{ false }}">
+			<table class="grid">
+				<thead><tr><th>#</th><th>Service</th><th>Proposed Visit Date</th><th>Status</th><th>Submitted</th></tr></thead>
+				<tbody>
+					<sc-for list="{{ fv.approvalRows }}" as="ar" hint-placeholder-count="1">
+						<tr onClick="{{ ar.open }}"><td><button class="grid__link" type="button">{{ ar.num }}</button></td><td>{{ ar.service }}</td><td>{{ ar.visitDate }}</td><td><span class="row gap-2"><span class="swatch" style="background: {{ ar.color }}"></span>{{ ar.status }}</span></td><td>{{ ar.submitted }}</td></tr>
+					</sc-for>
+				</tbody>
+			</table>
+		</sc-if>
+		<sc-if value="{{ fv.none }}" hint-placeholder-val="{{ false }}">
+			<div class="gp-ev__empty"><span>{{ fv.emptyText }}</span></div>
+		</sc-if>
+	</div></div>
+</div>
+</sc-if>
+<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+<div class="gp-tdb"><div class="gp-tdb__content">
+	<sc-if value="{{ tdb.none }}" hint-placeholder-val="{{ false }}">
+		<div class="gp-tdb__none"><strong>You don't have any tasks.</strong><svg class="gp-tdb__none-art" aria-hidden="true" viewBox="0 0 48 49" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24.7052 29.4985L18.3505 23.0777L5.05569 45.1249L33.3809 33.1585L41.9153 39.7533L36.1898 25.817L32.5264 29.5519L28.8088 25.3949L24.7052 29.4985Z" fill="var(--shade-4)"></path><path d="M8.99986 44.2964L26.7847 11.726L34.7266 15.6055L44.7049 40.975" stroke="currentColor" stroke-miterlimit="16" stroke-linecap="square"></path><path d="M21.2405 22.2806L24.8633 25.8787L28.9669 21.7751L33.0705 25.8787L36.9375 22.0142" stroke="currentColor" stroke-miterlimit="16" stroke-linecap="square"></path><path d="M30.6266 13.0268V13.2822V6.16266H36.3924L35.3967 7.95938L36.3924 9.75609H30.7652" stroke="currentColor" stroke-miterlimit="16" stroke-linecap="square"></path><path d="M14.4571 29.1835C14.4571 29.1835 6.91124 29.1835 5.75373 29.1835C4.59622 29.1835 3.43871 27.6402 4.21038 26.3026C4.98205 24.9651 6.88552 25.1451 6.88552 25.1451C6.88552 25.1451 6.42564 22.2545 9.71498 21.2353C13.0043 20.2161 14.2678 23.6275 14.2678 23.6275C14.2678 23.6275 14.995 23.139 15.9603 23.2738C16.9257 23.4085 17.4917 23.8627 17.4917 23.8627" stroke="currentColor" stroke-linecap="square"></path></svg></div>
+	</sc-if>
+	<sc-for list="{{ tdb.groups }}" as="tg" hint-placeholder-count="1">
+		<div class="{{ tg.cls }}">
+			<div class="gp-tg__head">
+				<button class="gp-tg__toggle" type="button" aria-expanded="{{ tg.expandedText }}" onClick="{{ tg.toggle }}"><span class="gp-tg__chev"><svg class="icon" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 5.5L8.47369 11.5263L2.44738 5.5" stroke="currentColor" stroke-width="0.962184" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><h2>{{ tg.name }}</h2><span class="gp-badge">{{ tg.count }}</span></button>
+			</div>
+			<sc-if value="{{ tg.expanded }}" hint-placeholder-val="{{ true }}">
+				<sc-for list="{{ tg.tasks }}" as="t" hint-placeholder-count="1">
+					<div class="gp-tcard" tabindex="0" onClick="{{ t.open }}" onKeyDown="{{ t.key }}">
+						<div class="gp-tcard__bar"></div>
+						<div class="gp-tcard__inner">
+							<div class="gp-tcard__top">
+								<span class="gp-tcard__swatch" title="{{ t.status }}"><span class="gp-tcard__dot" style="background: {{ t.swatch }}"></span></span>
+								<div class="gp-tcard__top-content">
+									<div class="gp-tcard__summary">{{ t.summary }}</div>
+									<div class="gp-tcard__email">{{ t.email }}</div>
+								</div>
+							</div>
+							<div class="gp-tcard__bottom">
+								<span class="gp-tcard__source">{{ t.source }}</span>
+								<span class="gp-tcard__pay"><svg class="icon icon--credit-card" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.125 10.5H6.75M2 6.5H15M2.77273 3.5H14.2273C14.9302 3.5 15.5 4.05964 15.5 4.75V12.25C15.5 12.9404 14.9302 13.5 14.2273 13.5H2.77273C2.06982 13.5 1.5 12.9404 1.5 12.25V4.75C1.5 4.05964 2.06982 3.5 2.77273 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>{{ t.payment }}</span>
+								<button class="gp-tcard__action" type="button" onClick="{{ t.perform }}">{{ t.action }}</button>
+							</div>
+						</div>
+					</div>
+				</sc-for>
+			</sc-if>
+		</div>
+	</sc-for>
+</div></div>
+</sc-if>
+</main>
+
+<sc-if value="{{ lb.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-overlay lightbox-overlay" style="z-index: 40" onClick="{{ lb.overlay }}">
+<div class="lightbox gp-form-dialog" role="dialog" aria-modal="true" aria-labelledby="gp-form-dialog-title">
+	<div class="gp-form-dialog__header">
+		<h2 id="gp-form-dialog-title" class="dialog__title">{{ lb.form }}</h2>
+		<button class="modal__close" type="button" aria-label="Close" onClick="{{ lb.close }}"><svg class="icon icon--ex" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 2.5L2.5 14.5M2.5 2.5L14.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+	</div>
+	<div class="gp-form-dialog__body">
+		<div class="form-lightbox app-styled-form">
+			<dc-import name="PublicForm" entry-id="{{ lb.entryId }}" presentation="Lightbox" on-change="{{ lb.onChange }}" on-close="{{ lb.close }}" hint-size="100%,500px"></dc-import>
+		</div>
+	</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ fd.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-overlay lightbox-overlay" style="z-index: 40" onClick="{{ fd.overlay }}">
+<div class="lightbox gp-form-dialog gp-fd" role="dialog" aria-modal="true" aria-labelledby="gp-fd-title">
+	<div class="gp-form-dialog__header">
+		<h2 id="gp-fd-title" class="dialog__title">{{ fd.title }}</h2>
+		<button class="modal__close" type="button" aria-label="Close" onClick="{{ fd.close }}"><svg class="icon icon--ex" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 2.5L2.5 14.5M2.5 2.5L14.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+	</div>
+	<div class="gp-form-dialog__body">
+		<div class="app-styled-form">
+			<div class="cog-cognito cog-form cog-cognito--styled">
+				<sc-if value="{{ fd.isView }}" hint-placeholder-val="{{ false }}">
+					<div class="cog-page">
+						<div class="cog-row"><div class="cog-field cog-col cog-col--12"><div class="cog-label">Name</div><div class="cog-input is-read-only">{{ fd.values.name }}</div></div><div class="cog-field cog-col cog-col--12"><div class="cog-label">Email</div><div class="cog-input is-read-only">{{ fd.values.email }}</div></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--24"><div class="cog-label">Service Address</div><div class="cog-input is-read-only">{{ fd.values.address }}</div></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--12"><div class="cog-label">Service</div><div class="cog-input is-read-only">{{ fd.values.service }}</div></div><div class="cog-field cog-col cog-col--12"><div class="cog-label">Proposed Visit Date</div><div class="cog-input is-read-only">{{ fd.values.visitDate }}</div></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--24"><div class="cog-label">Notes</div><div class="cog-input is-read-only">{{ fd.values.notes }}</div></div></div>
+					</div>
+				</sc-if>
+				<sc-if value="{{ fd.isRequest }}" hint-placeholder-val="{{ false }}">
+					<div class="cog-page">
+						<div class="cog-row"><div class="cog-field cog-col cog-col--12"><div class="cog-label">Name</div><div class="cog-input"><input id="gp-f-name" type="text" autocomplete="name"></div></div><div class="cog-field cog-col cog-col--12"><div class="cog-label">Email</div><div class="cog-input"><input id="gp-f-email" type="email" autocomplete="email"></div></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--24"><div class="cog-label">Service Address</div><div class="cog-input"><input id="gp-f-address" type="text" autocomplete="street-address"></div></div></div>
+						<div class="cog-row"><div class="{{ fd.serviceCls }}"><div class="cog-label">Service<span class="cog-asterisk">*</span></div><div class="cog-input"><select id="gp-f-service"><option value=""></option><option>Lawn Care</option><option>Leaf Removal &amp; Bed Cleanup</option><option>Pruning</option><option>Planting</option><option>Irrigation</option><option>Hardscaping</option><option>Other</option></select></div><sc-if value="{{ fd.serviceErr }}" hint-placeholder-val="{{ false }}"><div class="cog-error-message">This field is required.</div></sc-if></div><div class="cog-field cog-col cog-col--12"><div class="cog-label">Proposed Visit Date</div><div class="cog-input"><input id="gp-f-date" type="date"></div></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--24"><div class="cog-label">Notes</div><div class="cog-input"><textarea id="gp-f-notes" rows="4"></textarea></div></div></div>
+						<div class="cog-page__navigation"><button class="cog-button cog-button--primary" type="button" onClick="{{ fd.submit }}">Submit</button></div>
+					</div>
+				</sc-if>
+				<sc-if value="{{ fd.isFeedback }}" hint-placeholder-val="{{ false }}">
+					<div class="cog-page">
+						<div class="cog-row"><div class="cog-field cog-col cog-col--12"><div class="cog-label">Name</div><div class="cog-input"><input id="gp-f-name" type="text" autocomplete="name"></div></div><div class="cog-field cog-col cog-col--12"><div class="cog-label">Email</div><div class="cog-input"><input id="gp-f-email" type="email" autocomplete="email"></div></div></div>
+						<div class="cog-row"><div class="{{ fd.ratingCls }}"><div class="cog-label">How would you rate your recent service?<span class="cog-asterisk">*</span></div><div class="cog-input"><div class="cog-choices"><label class="cog-checkable"><input type="radio" name="gp-f-rating" value="Excellent"><span>Excellent</span></label><label class="cog-checkable"><input type="radio" name="gp-f-rating" value="Good"><span>Good</span></label><label class="cog-checkable"><input type="radio" name="gp-f-rating" value="Fair"><span>Fair</span></label><label class="cog-checkable"><input type="radio" name="gp-f-rating" value="Poor"><span>Poor</span></label></div></div><sc-if value="{{ fd.ratingErr }}" hint-placeholder-val="{{ false }}"><div class="cog-error-message">This field is required.</div></sc-if></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--24"><div class="cog-label">Which visit is this about?</div><div class="cog-input"><select id="gp-f-visit"><option value=""></option><option>Leaf Removal &amp; Bed Cleanup</option><option>Irrigation Winterization</option><option>Fall Cleanup Package</option><option>Lawn Aeration</option><option>Other</option></select></div></div></div>
+						<div class="cog-row"><div class="cog-field cog-col cog-col--24"><div class="cog-label">Comments</div><div class="cog-input"><textarea id="gp-f-comments" rows="4"></textarea></div></div></div>
+						<div class="cog-page__navigation"><button class="cog-button cog-button--primary" type="button" onClick="{{ fd.submit }}">Submit</button></div>
+					</div>
+				</sc-if>
+				<sc-if value="{{ fd.isDone }}" hint-placeholder-val="{{ false }}">
+					<div class="gp-fd__confirm">{{ fd.confirmation }}</div>
+				</sc-if>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ tk.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-overlay lightbox-overlay" style="z-index: 40" onClick="{{ tk.overlay }}">
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Entry details">
+<div class="ed-root ed-root--lightbox">
+	<div class="lb-header">
+		<div class="lb-header__submission">
+			<span class="lb-header__summary truncate">{{ tk.summary }}</span>
+			<span class="lb-header__breadcrumb"><svg class="icon icon--form" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5032 7.50427L11.5079 7.50427" stroke="currentColor" stroke-linecap="round"></path><path d="M5.5014 10.5026H9.49828" stroke="currentColor" stroke-linecap="round"></path><path d="M8 2.03868C8.3094 1.86004 8.6906 1.86004 9 2.03868L14.0622 4.96132C14.3716 5.13996 14.5622 5.47008 14.5622 5.82735L14.5622 11.6726C14.5622 12.0299 14.3716 12.36 14.0622 12.5387L9 15.4613C8.6906 15.64 8.3094 15.64 8 15.4613L2.93782 12.5387C2.62842 12.36 2.43782 12.0299 2.43782 11.6726L2.43782 5.82735C2.43782 5.47008 2.62842 5.13996 2.93782 4.96132L8 2.03868Z" stroke="currentColor"></path></svg><span class="truncate">{{ tk.form }}</span></span>
+		</div>
+		<button class="modal__close" type="button" aria-label="Close" onClick="{{ tk.close }}"><svg class="icon icon--ex" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 2.5L2.5 14.5M2.5 2.5L14.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+	</div>
+	<div class="ed-layout">
+		<div class="ed-tabs-bar">
+			<div class="ed-tabs-nav">
+				<div class="tabs ed-tabs" role="tablist">
+					<button class="tabs__tab tabs__tab--active" type="button" role="tab" aria-selected="true"><svg class="icon icon--form" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5032 7.50427L11.5079 7.50427" stroke="currentColor" stroke-linecap="round"></path><path d="M5.5014 10.5026H9.49828" stroke="currentColor" stroke-linecap="round"></path><path d="M8 2.03868C8.3094 1.86004 8.6906 1.86004 9 2.03868L14.0622 4.96132C14.3716 5.13996 14.5622 5.47008 14.5622 5.82735L14.5622 11.6726C14.5622 12.0299 14.3716 12.36 14.0622 12.5387L9 15.4613C8.6906 15.64 8.3094 15.64 8 15.4613L2.93782 12.5387C2.62842 12.36 2.43782 12.0299 2.43782 11.6726L2.43782 5.82735C2.43782 5.47008 2.62842 5.13996 2.93782 4.96132L8 2.03868Z" stroke="currentColor"></path></svg><span>Details</span></button>
+				</div>
+			</div>
+			<div class="ed-tabs-status"><span class="swatch" style="background: {{ tk.swatch }}"></span><span class="ed-tabs-status__text">{{ tk.status }}</span></div>
+		</div>
+		<div class="ed-tab-content">
+			<div class="ed-pane" role="tabpanel">
+				<div class="c-entry-details-embedded-form app-styled-form">
+					<div class="cog-cognito cog-form cog-cognito--styled">
+						<div class="cog-page">
+							<div class="cog-row">
+								<div class="cog-field cog-col cog-col--12 cog-name">
+									<div class="cog-label">Name</div>
+									<div class="cog-input is-read-only">{{ tk.values.name }}</div>
+								</div>
+								<div class="cog-field cog-col cog-col--12 cog-email">
+									<div class="cog-label">Email</div>
+									<div class="cog-input is-read-only">{{ tk.values.email }}</div>
+								</div>
+							</div>
+							<div class="cog-row">
+								<div class="cog-field cog-col cog-col--24 cog-address">
+									<div class="cog-label">Service Address</div>
+									<div class="cog-input is-read-only">{{ tk.values.address }}</div>
+								</div>
+							</div>
+							<div class="cog-row">
+								<div class="cog-field cog-col cog-col--12 cog-choice">
+									<div class="cog-label">Service</div>
+									<div class="cog-input is-read-only">{{ tk.values.service }}</div>
+								</div>
+								<div class="cog-field cog-col cog-col--12 cog-date">
+									<div class="cog-label">Proposed Visit Date</div>
+									<div class="cog-picker cog-input is-read-only">{{ tk.values.visitDate }}</div>
+								</div>
+							</div>
+							<div class="cog-row">
+								<div class="cog-field cog-col cog-col--24 cog-textarea">
+									<div class="cog-label">Notes</div>
+									<div class="cog-input is-read-only">{{ tk.values.notes }}</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="ed-action-bar">
+			<div class="ed-action-bar__buttons">
+				<button class="button button--primary ed-action-bar__button" type="button" onClick="{{ tk.perform }}">{{ tk.action }}</button>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ saved.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-overlay modal-overlay--scroll" style="z-index: 50" onClick="{{ saved.overlay }}">
+<div class="modal gp-saved" role="dialog" aria-modal="true" aria-labelledby="gp-saved-title">
+	<button class="modal__close" type="button" aria-label="Close" onClick="{{ saved.close }}"><svg class="icon icon--ex" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 2.5L2.5 14.5M2.5 2.5L14.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+	<h2 id="gp-saved-title" class="dialog__title">Saved Cards</h2>
+	<sc-if value="{{ saved.hasCards }}" hint-placeholder-val="{{ true }}">
+		<div class="gp-saved__list">
+			<sc-for list="{{ saved.cards }}" as="card" hint-placeholder-count="2">
+				<div class="gp-saved__card">
+					<sc-if value="{{ saved.collapsible }}" hint-placeholder-val="{{ true }}">
+						<button class="{{ card.headerCls }}" type="button" aria-expanded="{{ card.expandedText }}" onClick="{{ card.toggle }}">
+							<span class="gpay-method gp-saved__method"><sc-if value="{{ card.isVisa }}" hint-placeholder-val="{{ true }}"><svg class="gpay-brand" role="img" aria-label="Visa" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#1434CB" rx="2"></rect><path fill="#fff" d="M19.428 9.212 14.453 20.82h-3.246L8.76 11.556c-.149-.57-.278-.78-.73-1.02-.738-.391-1.957-.759-3.029-.987l.073-.337h5.225c.666 0 1.264.434 1.415 1.184l1.294 6.715 3.195-7.9h3.226v.001Zm12.718 7.817c.013-3.063-4.332-3.232-4.302-4.6.009-.417.415-.86 1.302-.973.44-.056 1.652-.099 3.027.52l.54-2.461A8.415 8.415 0 0 0 29.84 9c-3.035 0-5.17 1.578-5.189 3.837-.02 1.67 1.525 2.603 2.688 3.158 1.197.569 1.599.934 1.594 1.443-.008.778-.954 1.122-1.838 1.135-1.544.024-2.44-.408-3.153-.733l-.557 2.543c.718.322 2.042.603 3.415.617 3.226 0 5.336-1.558 5.346-3.97Zm8.014 3.79H43L40.521 9.212H37.9c-.59 0-1.087.336-1.307.852l-4.607 10.755h3.224l.64-1.734h3.94l.37 1.733Zm-3.426-4.113 1.616-4.358.93 4.358h-2.546ZM23.815 9.212 21.276 20.82h-3.07l2.54-11.607h3.07Z"></path></svg></sc-if><sc-if value="{{ card.isMastercard }}" hint-placeholder-val="{{ false }}"><svg class="gpay-brand" role="img" aria-label="Mastercard" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#231F20" rx="2"></rect><path fill="#FF5F00" d="M28.528 7.139h-8.75V22.86h8.75V7.14Z"></path><path fill="#EB001B" d="M20.333 15c0-3.056 1.417-5.972 3.806-7.861C19.805 3.722 13.5 4.472 10.083 8.833c-3.389 4.334-2.639 10.611 1.723 14.028a9.974 9.974 0 0 0 12.36 0A10.004 10.004 0 0 1 20.334 15Z"></path><path fill="#F79E1B" d="M40.333 15c0 5.528-4.472 10-10 10-2.25 0-4.416-.75-6.166-2.139 4.333-3.417 5.083-9.694 1.666-14.055-.5-.612-1.055-1.195-1.666-1.667C28.5 3.722 34.806 4.472 38.194 8.833A9.897 9.897 0 0 1 40.334 15Z"></path></svg></sc-if><sc-if value="{{ card.isAmex }}" hint-placeholder-val="{{ false }}"><svg class="gpay-brand" role="img" aria-label="American Express" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#fff" rx="2"></rect><path fill="#006FCF" d="m42.65 7.36.96-2.61H48V2c0-1.1-.9-2-2-2H2C.9 0 0 .9 0 2v26c0 1.1.9 2 2 2h44c1.1 0 2-.9 2-2v-2.74h-4.14l-1.53-1.79-1.59 1.79H28.98v-9.53H25.1l4.85-10.98h4.72l1.14 2.49V4.75h5.86l.98 2.61Zm-3.31 1.73V8.04l.39 1.05 1.95 5.21h1.94l1.96-5.21.38-1.04v6.25H48v-8h-3.39l-1.54 4.06-.41 1.1-.42-1.1-1.55-4.06H37.3v8h2.04V9.09Zm-4.39 5.21h2.35l-3.52-8h-2.73l-3.54 8h2.32l.62-1.54h3.88l.62 1.54Zm-2.96-5.29.4-1 .4 1 .83 2.02h-2.46l.83-2.02Zm-1.37 6.73v7.97h6.68v-1.73h-4.64v-1.39h4.55v-1.72h-4.55v-1.4h4.64v-1.73h-6.68Zm14.11 7.97h2.65l-3.74-4 3.74-3.97h-2.61l-2.41 2.59-2.4-2.59H37.3l3.73 4-3.73 3.97h2.58l2.43-2.6 2.42 2.6Zm1.01-4.01L48 22v-4.57l-2.26 2.27Z"></path></svg></sc-if><sc-if value="{{ card.isOtherBrand }}" hint-placeholder-val="{{ false }}"><svg class="gpay-brand" aria-hidden="true" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#D0DBDB" rx="2"></rect><path stroke="#234652" stroke-linecap="round" stroke-linejoin="round" d="M16.794 18.294h4.324m-7.824-6.588h21.412m-20.14-4.941h18.867c1.158 0 2.096.921 2.096 2.059v12.353c0 1.137-.938 2.058-2.096 2.058H14.567c-1.158 0-2.096-.921-2.096-2.058V8.824c0-1.138.938-2.06 2.096-2.06Z"></path></svg></sc-if><span class="gpay-method__mask">••••</span><span>{{ card.last4 }}</span></span>
+							<sc-if value="{{ card.expired }}" hint-placeholder-val="{{ false }}"><span class="badge badge--error">Expired</span></sc-if>
+							<sc-if value="{{ card.soon }}" hint-placeholder-val="{{ false }}"><span class="badge badge--warning">Expires Soon</span></sc-if>
+							<sc-if value="{{ card.expanded }}" hint-placeholder-val="{{ true }}"><span class="gp-saved__chevron"><svg class="icon icon--chevron-up" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.5 11.5L8.5 5.5L14.5 11.5" stroke="currentColor" stroke-width="0.957983" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span></sc-if>
+							<sc-if value="{{ card.collapsed }}" hint-placeholder-val="{{ false }}"><span class="gp-saved__chevron"><svg class="icon icon--chevron-down" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 5.5L8.47369 11.5263L2.44738 5.5" stroke="currentColor" stroke-width="0.962184" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span></sc-if>
+						</button>
+					</sc-if>
+					<sc-if value="{{ saved.single }}" hint-placeholder-val="{{ false }}">
+						<div class="gp-saved__header">
+							<span class="gpay-method gp-saved__method"><sc-if value="{{ card.isVisa }}" hint-placeholder-val="{{ true }}"><svg class="gpay-brand" role="img" aria-label="Visa" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#1434CB" rx="2"></rect><path fill="#fff" d="M19.428 9.212 14.453 20.82h-3.246L8.76 11.556c-.149-.57-.278-.78-.73-1.02-.738-.391-1.957-.759-3.029-.987l.073-.337h5.225c.666 0 1.264.434 1.415 1.184l1.294 6.715 3.195-7.9h3.226v.001Zm12.718 7.817c.013-3.063-4.332-3.232-4.302-4.6.009-.417.415-.86 1.302-.973.44-.056 1.652-.099 3.027.52l.54-2.461A8.415 8.415 0 0 0 29.84 9c-3.035 0-5.17 1.578-5.189 3.837-.02 1.67 1.525 2.603 2.688 3.158 1.197.569 1.599.934 1.594 1.443-.008.778-.954 1.122-1.838 1.135-1.544.024-2.44-.408-3.153-.733l-.557 2.543c.718.322 2.042.603 3.415.617 3.226 0 5.336-1.558 5.346-3.97Zm8.014 3.79H43L40.521 9.212H37.9c-.59 0-1.087.336-1.307.852l-4.607 10.755h3.224l.64-1.734h3.94l.37 1.733Zm-3.426-4.113 1.616-4.358.93 4.358h-2.546ZM23.815 9.212 21.276 20.82h-3.07l2.54-11.607h3.07Z"></path></svg></sc-if><sc-if value="{{ card.isMastercard }}" hint-placeholder-val="{{ false }}"><svg class="gpay-brand" role="img" aria-label="Mastercard" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#231F20" rx="2"></rect><path fill="#FF5F00" d="M28.528 7.139h-8.75V22.86h8.75V7.14Z"></path><path fill="#EB001B" d="M20.333 15c0-3.056 1.417-5.972 3.806-7.861C19.805 3.722 13.5 4.472 10.083 8.833c-3.389 4.334-2.639 10.611 1.723 14.028a9.974 9.974 0 0 0 12.36 0A10.004 10.004 0 0 1 20.334 15Z"></path><path fill="#F79E1B" d="M40.333 15c0 5.528-4.472 10-10 10-2.25 0-4.416-.75-6.166-2.139 4.333-3.417 5.083-9.694 1.666-14.055-.5-.612-1.055-1.195-1.666-1.667C28.5 3.722 34.806 4.472 38.194 8.833A9.897 9.897 0 0 1 40.334 15Z"></path></svg></sc-if><sc-if value="{{ card.isAmex }}" hint-placeholder-val="{{ false }}"><svg class="gpay-brand" role="img" aria-label="American Express" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#fff" rx="2"></rect><path fill="#006FCF" d="m42.65 7.36.96-2.61H48V2c0-1.1-.9-2-2-2H2C.9 0 0 .9 0 2v26c0 1.1.9 2 2 2h44c1.1 0 2-.9 2-2v-2.74h-4.14l-1.53-1.79-1.59 1.79H28.98v-9.53H25.1l4.85-10.98h4.72l1.14 2.49V4.75h5.86l.98 2.61Zm-3.31 1.73V8.04l.39 1.05 1.95 5.21h1.94l1.96-5.21.38-1.04v6.25H48v-8h-3.39l-1.54 4.06-.41 1.1-.42-1.1-1.55-4.06H37.3v8h2.04V9.09Zm-4.39 5.21h2.35l-3.52-8h-2.73l-3.54 8h2.32l.62-1.54h3.88l.62 1.54Zm-2.96-5.29.4-1 .4 1 .83 2.02h-2.46l.83-2.02Zm-1.37 6.73v7.97h6.68v-1.73h-4.64v-1.39h4.55v-1.72h-4.55v-1.4h4.64v-1.73h-6.68Zm14.11 7.97h2.65l-3.74-4 3.74-3.97h-2.61l-2.41 2.59-2.4-2.59H37.3l3.73 4-3.73 3.97h2.58l2.43-2.6 2.42 2.6Zm1.01-4.01L48 22v-4.57l-2.26 2.27Z"></path></svg></sc-if><sc-if value="{{ card.isOtherBrand }}" hint-placeholder-val="{{ false }}"><svg class="gpay-brand" aria-hidden="true" width="30" height="21" viewBox="0 0 48 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="30" fill="#D0DBDB" rx="2"></rect><path stroke="#234652" stroke-linecap="round" stroke-linejoin="round" d="M16.794 18.294h4.324m-7.824-6.588h21.412m-20.14-4.941h18.867c1.158 0 2.096.921 2.096 2.059v12.353c0 1.137-.938 2.058-2.096 2.058H14.567c-1.158 0-2.096-.921-2.096-2.058V8.824c0-1.138.938-2.06 2.096-2.06Z"></path></svg></sc-if><span class="gpay-method__mask">••••</span><span>{{ card.last4 }}</span></span>
+							<sc-if value="{{ card.expired }}" hint-placeholder-val="{{ false }}"><span class="badge badge--error">Expired</span></sc-if>
+							<sc-if value="{{ card.soon }}" hint-placeholder-val="{{ false }}"><span class="badge badge--warning">Expires Soon</span></sc-if>
+						</div>
+					</sc-if>
+					<sc-if value="{{ card.expanded }}" hint-placeholder-val="{{ true }}">
+						<dl class="gp-saved__details">
+							<div>
+								<dt>Name on Card</dt>
+								<dd class="{{ card.nameCls }}">{{ card.name }}</dd>
+							</div>
+							<div>
+								<dt>Expiration Date</dt>
+								<dd>{{ card.expiration }}</dd>
+							</div>
+							<div class="gp-saved__wide">
+								<dt>Billing Address</dt>
+								<dd class="{{ card.addressCls }}">{{ card.address }}</dd>
+							</div>
+						</dl>
+						<div class="gp-saved__actions">
+							<button class="button button--secondary" type="button" onClick="{{ card.requestDelete }}"><svg class="icon icon--trash" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2 4.49068H3.5M3.5 4.49068V14.0093C3.5 14.4047 3.65296 14.7838 3.92524 15.0634C4.19751 15.3429 4.5668 15.5 4.95185 15.5H12.0481C12.4332 15.5 12.8025 15.3429 13.0748 15.0634C13.347 14.7838 13.5 14.4047 13.5 14.0093V4.49068L3.5 4.49068ZM3.5 4.49068H15M6 4V3C6 2.44772 6.44772 2 7 2H10C10.5523 2 11 2.44772 11 3L11 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>Delete Card</button>
+						</div>
+					</sc-if>
+				</div>
+			</sc-for>
+		</div>
+	</sc-if>
+	<sc-if value="{{ saved.empty }}" hint-placeholder-val="{{ false }}">
+		<p class="gp-saved__empty">You do not have any saved cards.</p>
+	</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ del.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-overlay modal-overlay--scroll" style="z-index: 55" onClick="{{ del.overlay }}">
+<div class="modal gp-delete" role="dialog" aria-modal="true" aria-labelledby="gp-delete-title">
+	<button class="modal__close" type="button" aria-label="Close" onClick="{{ del.close }}"><svg class="icon icon--ex" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M14.5 2.5L2.5 14.5M2.5 2.5L14.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></button>
+	<h2 id="gp-delete-title" class="dialog__title">Delete Saved Card?</h2>
+	<div class="callout callout--warning"><svg class="icon icon--warning" aria-hidden="true" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M8.50358 6.02112L8.50358 8.71976M7.32849 2.66618L1.52572 12.4504C1.40608 12.6597 1.34278 12.897 1.34211 13.1386C1.34144 13.3803 1.40343 13.6179 1.52191 13.8278C1.64038 14.0377 1.81122 14.2127 2.01742 14.3352C2.22362 14.4578 2.458 14.5237 2.69724 14.5263H14.3028C14.542 14.5237 14.7764 14.4578 14.9826 14.3352C15.1888 14.2127 15.3596 14.0377 15.4781 13.8278C15.5966 13.6179 15.6586 13.3803 15.6579 13.1386C15.6572 12.897 15.5939 12.6597 15.4743 12.4504L9.67152 2.66618C9.54938 2.46282 9.37742 2.29468 9.17221 2.17799C8.96701 2.0613 8.73549 2 8.5 2C8.26451 2 8.03299 2.0613 7.82779 2.17799C7.62258 2.29468 7.45062 2.46282 7.32849 2.66618ZM9 11.5C9 11.7761 8.77614 12 8.5 12C8.22386 12 8 11.7761 8 11.5C8 11.2239 8.22386 11 8.5 11C8.77614 11 9 11.2239 9 11.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Are you sure you want to delete the {{ del.brand }} ending in <span class="bold">{{ del.last4 }}</span>?</span></div>
+	<div class="dialog__buttons">
+		<button class="button button--secondary" type="button" onClick="{{ del.close }}">Cancel</button>
+		<button class="button button--primary" type="button" onClick="{{ del.confirm }}">Delete</button>
+	</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status">{{ toast }}</div>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":880}}'>
+// Organization Appearance: what the app sets on <html> when an org has custom colors
+document.documentElement.setAttribute('data-has-custom-theme', 'true');
+document.documentElement.setAttribute('data-color-scheme', 'light');
+// Sample dates are written as of 11/18/2026 and shifted at load time so they stay relative to today
+const __DATE_BASE = Date.UTC(2026, 10, 18);
+const __DATE_NOW = new Date();
+const __DATE_OFF = Math.round((Date.UTC(__DATE_NOW.getFullYear(), __DATE_NOW.getMonth(), __DATE_NOW.getDate()) - __DATE_BASE) / 864e5);
+function __shift(s) { return String(s).replace(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g, (m, mo, d, y) => { const t = new Date(Date.UTC(+y, +mo - 1, +d) + __DATE_OFF * 864e5); return String(t.getUTCMonth() + 1).padStart(2, '0') + '/' + String(t.getUTCDate()).padStart(2, '0') + '/' + t.getUTCFullYear(); }); }
+function __exp(month, year) { const t = new Date(Date.UTC(year, month - 1, 15) + __DATE_OFF * 864e5); return { expMonth: t.getUTCMonth() + 1, expYear: t.getUTCFullYear() }; }
+const store = {
+	get(k, d) { try { const v = window.localStorage.getItem('invoicing.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+	set(k, v) { try { window.localStorage.setItem('invoicing.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+const TODAY = __shift('11/18/2026');
+const NOW_TEXT = __shift('11/18/2026 3:05 PM');
+
+const ENTRIES = [
+	{ id: '1055', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 2200, due: '', status: 'Quote', submitted: __shift('11/18/2026 11:36 AM'), viewed: '', serviceDate: __shift('12/18/2026'), orderId: 'F4E1055T1', items: [['Garden Bed Redesign', 1450], ['Perennial Planting', 750]] },
+	{ id: '1054', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 7400, due: '', status: 'Quote', submitted: __shift('11/18/2026 9:20 AM'), viewed: __shift('11/18/2026 9:58 AM'), serviceDate: __shift('12/15/2026'), orderId: 'F4E1054T1', items: [['Paver Patio Installation', 4800], ['Gas Fire Pit', 1650], ['Low-Voltage Path Lighting', 950]] },
+	{ id: '1053', name: 'Hannah Brooks', initials: 'HB', email: 'hannah@brooksfamilydental.com', total: 2350, due: '', status: 'Quote', submitted: __shift('11/17/2026 4:26 PM'), viewed: '', serviceDate: __shift('12/09/2026'), orderId: 'F4E1053T1', items: [['Front Entry Landscape Refresh', 1900], ['Decorative Boulder Placement', 450]] },
+	{ id: '1052', name: 'Owen Gallagher', initials: 'OG', email: 'owen@gallagherbrewing.com', total: 1480, due: __shift('11/30/2026'), status: 'Pending', submitted: __shift('11/16/2026 9:12 AM'), viewed: __shift('11/17/2026 7:55 PM'), serviceDate: __shift('11/13/2026'), orderId: 'F4E1052T1', pendingAt: __shift('11/18/2026 9:41 AM'), method: 'Bank account - 6789', items: [['Fall Aeration and Overseeding', 980], ['Leaf Removal', 500]] },
+	{ id: '1051', name: 'Camille Laurent', initials: 'CL', email: 'camille@laurentvineyards.com', total: 11175, due: '', status: 'Quote', submitted: __shift('11/14/2026 10:18 AM'), viewed: __shift('11/15/2026 6:40 PM'), serviceDate: __shift('12/14/2026'), orderId: 'F4E1051T1', items: [['Landscape Design Plan', 1800], ['Stone Walkway Installation', 4250], ['Native Shrub Planting', 1375], ['Drip Irrigation System', 2150], ['Landscape Lighting', 1600]] },
+	{ id: '1050', name: 'Rafael Mendes', initials: 'RM', email: 'rafael@mendesautobody.com', total: 2750, due: __shift('12/01/2026'), status: 'Declined', submitted: __shift('11/13/2026 1:37 PM'), viewed: __shift('11/14/2026 8:12 AM'), serviceDate: __shift('11/11/2026'), orderId: 'F4E1050T1', attemptAt: __shift('11/17/2026 6:08 PM'), method: 'MasterCard - 4412', items: [['Retaining Wall Repair', 2750]] },
+	{ id: '1049', name: 'Beatrice Chen', initials: 'BC', email: 'beatrice@chenacupuncture.com', total: 540, due: __shift('11/26/2026'), status: 'Void', submitted: __shift('11/12/2026 3:48 PM'), viewed: __shift('11/13/2026 9:15 AM'), serviceDate: __shift('11/20/2026'), orderId: 'F4E1049T1', voidedAt: __shift('11/16/2026 10:22 AM'), items: [['Winter Garden Prep', 540]] },
+	{ id: '1048', name: 'Isaac Thornton', initials: 'IT', email: 'isaac@thorntonproperties.com', total: 780, due: '', status: 'Quote', submitted: __shift('11/11/2026 10:05 AM'), viewed: __shift('11/11/2026 1:32 PM'), serviceDate: __shift('12/02/2026'), orderId: 'F4E1048T1', items: [['Holiday Lighting Installation', 780]] },
+	{ id: '1047', name: 'Naomi Goldberg', initials: 'NG', email: 'naomi@goldberglawgroup.com', total: 2500, due: __shift('11/19/2026'), status: 'Partially Reversed', submitted: __shift('11/05/2026 9:26 AM'), viewed: __shift('11/05/2026 11:02 AM'), serviceDate: __shift('11/03/2026'), orderId: 'F4E1047T1', paidAt: __shift('11/06/2026 2:18 PM'), method: 'Bank account - 2204', reversed: 600, reversedAt: __shift('11/12/2026 8:03 AM'), items: [['Lawn Renovation', 1900], ['Topsoil and Grading', 600]] },
+	{ id: '1046', name: 'Victor Almeida', initials: 'VA', email: 'victor@almeidaimports.com', total: 1120, due: __shift('11/16/2026'), status: 'Reversed', submitted: __shift('11/02/2026 12:40 PM'), viewed: __shift('11/03/2026 8:20 AM'), serviceDate: __shift('10/31/2026'), orderId: 'F4E1046T1', paidAt: __shift('11/04/2026 9:15 AM'), method: 'Bank account - 5531', reversedAt: __shift('11/09/2026 7:30 AM'), items: [['Storm Cleanup', 1120]] },
+	{ id: '1045', name: 'Lydia Hargrove', initials: 'LH', email: 'lydia@hargrovegallery.com', total: 4300, due: __shift('11/04/2026'), status: 'Disputed', submitted: __shift('10/21/2026 2:02 PM'), viewed: __shift('10/22/2026 11:31 AM'), serviceDate: __shift('10/19/2026'), orderId: 'F4E1045T1', paidAt: __shift('10/22/2026 11:48 AM'), method: 'American Express - 1009', disputedAt: __shift('11/10/2026 4:16 PM'), items: [['Courtyard Fountain Installation', 4300]] },
+	{ id: '1044', name: 'Samuel Ortiz', initials: 'SO', email: 'samuel@ortizveterinary.com', total: 450, due: __shift('11/03/2026'), status: 'Refunded', submitted: __shift('10/20/2026 8:55 AM'), viewed: __shift('10/20/2026 5:10 PM'), serviceDate: __shift('10/17/2026'), orderId: 'F4E1044T1', paidAt: __shift('10/20/2026 5:21 PM'), method: 'Visa - 3318', refundedAt: __shift('10/27/2026 10:04 AM'), items: [['Shrub Removal', 450]] },
+	{ id: '1043', name: 'Keiko Tanaka', initials: 'KT', email: 'keiko@tanakaceramics.com', total: 1400, due: __shift('10/30/2026'), status: 'Partially Refunded', submitted: __shift('10/16/2026 3:15 PM'), viewed: __shift('10/17/2026 9:44 AM'), serviceDate: __shift('10/14/2026'), orderId: 'F4E1043T1', paidAt: __shift('10/19/2026 9:37 AM'), method: 'Discover - 6011', refunded: 250, refundedAt: __shift('10/23/2026 1:50 PM'), items: [['Fall Cleanup Package', 1150], ['Gutter Cleaning', 250]] },
+	{ id: '1042', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 1250, due: __shift('11/25/2026'), status: 'Unpaid', submitted: __shift('11/10/2026 2:14 PM'), viewed: __shift('11/11/2026 9:02 AM'), serviceDate: __shift('11/06/2026'), orderId: 'F4E1042T1', items: [['Leaf Removal & Bed Cleanup', 950], ['Mulch Delivery — 2 cubic yards', 300]] },
+	{ id: '1041', name: 'Priya Natarajan', initials: 'PN', email: 'priya@sunriseclinic.org', total: 480, due: __shift('11/12/2026'), status: 'Unpaid', submitted: __shift('10/29/2026 10:30 AM'), viewed: __shift('10/29/2026 4:47 PM'), serviceDate: __shift('10/27/2026'), orderId: 'F4E1041T1', items: [['Monthly Grounds Maintenance', 480]] },
+	{ id: '1040', name: 'Marcus Okafor', initials: 'MO', email: 'm.okafor@blueharbor.co', total: 3600, due: __shift('11/13/2026'), status: 'Paid', submitted: __shift('10/28/2026 9:05 AM'), viewed: __shift('10/28/2026 9:40 AM'), serviceDate: __shift('10/26/2026'), orderId: 'F4E1040T1', paidAt: __shift('10/28/2026 9:52 AM'), method: 'Visa - 0077', items: [['Annual Maintenance Plan', 3600]] },
+	{ id: '1039', name: 'Elena Vasquez', initials: 'EV', email: 'elena@vasquezbakery.com', total: 2100, due: __shift('11/20/2026'), status: 'Unpaid', submitted: __shift('11/06/2026 4:51 PM'), viewed: '', serviceDate: __shift('11/04/2026'), orderId: 'F4E1039T1', items: [['Patio Planter Installation', 1650], ['Seasonal Flowers', 450]] },
+	{ id: '1038', name: 'Tom Lindqvist', initials: 'TL', email: 'tom@lindqvistphoto.se', total: 325, due: '', status: 'Unpaid', submitted: __shift('11/04/2026 3:40 PM'), viewed: '', serviceDate: __shift('11/02/2026'), orderId: 'F4E1038T1', items: [['Hedge Trimming', 325]] },
+	{ id: '1037', name: 'Aisha Bello', initials: 'AB', email: 'aisha@bellodesignstudio.com', total: 640, due: __shift('11/02/2026'), status: 'Paid', submitted: __shift('10/19/2026 1:22 PM'), viewed: __shift('10/19/2026 2:03 PM'), serviceDate: __shift('10/16/2026'), orderId: 'F4E1037T1', paidAt: __shift('10/20/2026 8:47 AM'), method: 'MasterCard - 5524', items: [['Irrigation Tune-Up', 640]] },
+	{ id: '1036', name: 'Daniel Park', initials: 'DP', email: 'dpark@parkandsons.com', total: 760, due: __shift('11/04/2026'), status: 'Unpaid', submitted: __shift('10/14/2026 11:12 AM'), viewed: __shift('10/15/2026 8:15 AM'), serviceDate: __shift('10/12/2026'), orderId: 'F4E1036T1', items: [['Tree Pruning', 760]] },
+	{ id: '1035', name: 'Grace Whitfield', initials: 'GW', email: 'grace@whitfieldevents.com', total: 5000, due: '', status: 'Quote', submitted: __shift('11/12/2026 8:20 AM'), viewed: __shift('11/13/2026 10:11 AM'), serviceDate: __shift('12/05/2026'), orderId: 'F4E1035T1', items: [['Event Grounds Design', 5000]] },
+	{ id: '1034', name: 'Noah Fitzgerald', initials: 'NF', email: 'noah@fitzgeraldhvac.com', total: 1890, due: __shift('11/18/2026'), status: 'Unpaid', submitted: __shift('11/03/2026 8:20 AM'), viewed: '', serviceDate: __shift('10/30/2026'), orderId: 'F4E1034T1', items: [['Sod Installation', 1890]] },
+	{ id: '1033', name: 'Sofia Moreau', initials: 'SM', email: 'sofia@moreauinteriors.fr', total: 900, due: __shift('11/09/2026'), status: 'Paid', submitted: __shift('10/26/2026 2:45 PM'), viewed: __shift('10/26/2026 3:30 PM'), serviceDate: __shift('10/23/2026'), orderId: 'F4E1033T1', paidAt: __shift('10/26/2026 3:34 PM'), method: 'Visa - 8830', items: [['Garden Consultation', 900]] },
+	{ id: '1031', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 385, due: __shift('11/06/2026'), status: 'Unpaid', submitted: __shift('10/23/2026 9:30 AM'), viewed: __shift('10/23/2026 12:48 PM'), serviceDate: __shift('10/21/2026'), orderId: 'F4E1031T1', items: [['Irrigation Winterization', 385]] },
+	{ id: '1032', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 405, due: __shift('11/07/2026'), status: 'Paid', submitted: __shift('10/24/2026 3:20 PM'), viewed: __shift('10/24/2026 7:05 PM'), serviceDate: __shift('10/22/2026'), orderId: 'F4E1032T1', paidAt: __shift('10/30/2026 8:45 AM'), method: 'Bank account - 3306', items: [['Shrub Trimming', 310], ['Yard Waste Haul-Away', 95]] },
+	{ id: '1030', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 240, due: __shift('10/29/2026'), status: 'Paid', submitted: __shift('10/15/2026 9:10 AM'), viewed: __shift('10/15/2026 12:30 PM'), serviceDate: __shift('10/13/2026'), orderId: 'F4E1030T1', paidAt: __shift('10/24/2026 5:15 PM'), method: 'Visa - 4490', items: [['Gutter Cleaning', 240]] },
+	{ id: '1029', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 1150, due: __shift('10/22/2026'), status: 'Paid', submitted: __shift('10/08/2026 1:45 PM'), viewed: __shift('10/08/2026 6:02 PM'), serviceDate: __shift('10/06/2026'), orderId: 'F4E1029T1', paidAt: __shift('10/21/2026 7:40 PM'), method: 'Bank account - 3306', items: [['Fall Cleanup Package', 1150]] },
+	{ id: '1027', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 540, due: __shift('10/31/2026'), status: 'Paid', submitted: __shift('10/01/2026 11:05 AM'), viewed: __shift('10/01/2026 4:40 PM'), serviceDate: __shift('09/29/2026'), orderId: 'F4E1027T1', paidAt: __shift('10/22/2026 6:30 PM'), method: 'Visa - 4490', items: [['Mulch Installation', 540]] },
+	{ id: '1024', name: 'Jordan Rivera', initials: 'JR', email: 'jordan.rivera@gmail.com', total: 730, due: __shift('09/28/2026'), status: 'Paid', submitted: __shift('09/14/2026 10:20 AM'), viewed: __shift('09/14/2026 6:11 PM'), serviceDate: __shift('09/11/2026'), orderId: 'F4E1024T1', paidAt: __shift('09/15/2026 8:02 AM'), method: 'Visa - 4490', items: [['Lawn Aeration', 420], ['Overseeding', 310]] },
+];
+
+const AVATAR_COLORS = {
+	1055: ['#d0efec', '#234652'], 1054: ['#d0efec', '#234652'], 1053: ['#d0efec', '#234652'], 1052: ['#d1ed7e', '#234652'], 1051: ['#e7f5be', '#234652'], 1050: ['#ffe49d', '#234652'], 1049: ['#eba49f', '#172d35'],
+	1048: ['#f9cf62', '#234652'], 1047: ['#e5d1ed', '#6a148c'], 1046: ['#73d6d3', '#234652'], 1045: ['#e3f8f8', '#234652'], 1044: ['#f9cf62', '#234652'], 1043: ['#d0efec', '#234652'], 1042: ['#d0efec', '#234652'],
+	1041: ['#ffe49d', '#234652'], 1040: ['#e3f8f8', '#234652'], 1039: ['#d1ed7e', '#234652'], 1038: ['#f9cf62', '#234652'], 1037: ['#e7f5be', '#234652'], 1036: ['#d1ed7e', '#234652'], 1035: ['#e5d1ed', '#6a148c'],
+	1034: ['#73d6d3', '#234652'], 1033: ['#eba49f', '#172d35'], 1031: ['#d0efec', '#234652'], 1029: ['#d0efec', '#234652'], 1024: ['#d0efec', '#234652'],
+};
+const DEFAULT_AVATAR = ['#d0efec', '#234652'];
+
+function initialsOf(name) {
+	return name.split(' ').filter(Boolean).map((part) => part[0]).slice(0, 2).join('').toUpperCase();
+}
+
+function readNewEntries() {
+	const saved = store.get('newEntries', []);
+	if (!Array.isArray(saved))
+		return [];
+	const text = (value) => (typeof value === 'string' ? value : '');
+	const color = (value) => typeof value === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(value);
+	return saved
+		.filter((entry) => entry && typeof entry === 'object' && entry.form === 'Invoice' && /^\d+$/.test(text(entry.id)) && text(entry.name).trim() !== '' && typeof entry.total === 'number' && Array.isArray(entry.items))
+		.filter((entry, index, list) => !ENTRIES.some((known) => known.id === entry.id) && list.findIndex((other) => other.id === entry.id) === index)
+		.map((entry) => ({
+			id: entry.id,
+			name: entry.name,
+			initials: text(entry.initials) || initialsOf(entry.name),
+			email: text(entry.email),
+			av: Array.isArray(entry.av) && color(entry.av[0]) && color(entry.av[1]) ? [entry.av[0], entry.av[1]] : DEFAULT_AVATAR,
+			total: entry.total,
+			due: /^\d{2}\/\d{2}\/\d{4}$/.test(text(entry.due)) ? entry.due : '',
+			status: orderStatusName(text(entry.status) || 'Unpaid'),
+			submitted: /^\d{2}\/\d{2}\/\d{4} \d{1,2}:\d{2} (AM|PM)$/.test(text(entry.submitted)) ? entry.submitted : NOW_TEXT,
+			viewed: text(entry.viewed),
+			serviceDate: text(entry.serviceDate),
+			orderId: text(entry.orderId),
+			items: entry.items.filter((item) => Array.isArray(item) && typeof item[0] === 'string' && typeof item[1] === 'number').map((item) => [item[0], item[1]]),
+		}));
+}
+
+const SWATCH = { Sent: 'swatch swatch--sent', Complete: 'swatch swatch--complete', Closed: 'swatch swatch--closed' };
+const BADGE_TYPE = { Paid: 'success', Overdue: 'warning', 'Partially Refunded': 'warning', 'Partially Reversed': 'warning', Disputed: 'error', Refunded: 'error', Reversed: 'error', Declined: 'error', Void: 'error' };
+const COLLECTED = ['Paid', 'Partially Refunded', 'Refunded', 'Disputed', 'Reversed', 'Partially Reversed'];
+const ENTRY_STATUSES = ['Incomplete', 'Quoted', 'Accepted', 'Sent', 'Complete', 'Closed'];
+
+function money(amount) {
+	return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function dayNumber(date) {
+	const parts = date.split('/');
+	return Math.round(Date.UTC(Number(parts[2]), Number(parts[0]) - 1, Number(parts[1])) / 86400000);
+}
+
+function orderStatusName(status) {
+	return status === 'Canceled' || status === 'Cancelled' ? 'Void' : status;
+}
+
+function withEdits(entry, patch) {
+	const text = (value) => (typeof value === 'string' ? value.trim() : '');
+	const isDate = (value) => typeof value === 'string' && (value === '' || /^\d{2}\/\d{2}\/\d{4}$/.test(value));
+	const items = Array.isArray(patch.items) ? patch.items.filter((item) => Array.isArray(item) && text(item[0]) !== '' && typeof item[1] === 'number' && item[1] > 0).map((item) => [item[0], item[1]]) : [];
+	const name = text(patch.name).replace(/\s+/g, ' ');
+	return {
+		...entry,
+		name: name || entry.name,
+		initials: name ? name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase() : entry.initials,
+		email: text(patch.email) || entry.email,
+		serviceDate: isDate(patch.serviceDate) ? patch.serviceDate : entry.serviceDate,
+		due: isDate(patch.due) ? patch.due : entry.due,
+		items: items.length ? items : entry.items,
+		total: items.length ? Math.round(items.reduce((sum, item) => sum + item[1], 0) * 100) / 100 : entry.total,
+	};
+}
+
+function resolveEntry(source, override) {
+	const patch = override || {};
+	const entry = withEdits(source, patch);
+	const baseStatus = orderStatusName(patch.status || entry.status);
+	const changedHere = baseStatus !== entry.status;
+	const daysLate = baseStatus === 'Unpaid' && entry.due ? dayNumber(TODAY) - dayNumber(entry.due) : null;
+	const isOverdue = daysLate !== null && daysLate > 0;
+	const orderStatus = isOverdue ? 'Overdue' : baseStatus;
+	const isOpen = baseStatus === 'Unpaid';
+	const isPaid = orderStatus === 'Paid';
+	const isVoid = orderStatus === 'Void';
+	const isCollected = COLLECTED.includes(orderStatus);
+	const owesBalance = isOpen || orderStatus === 'Pending' || orderStatus === 'Declined';
+	const entryStatus = ENTRY_STATUSES.includes(patch.entryStatus) ? patch.entryStatus : orderStatus === 'Quote' ? 'Quoted' : isCollected || orderStatus === 'Pending' ? 'Complete' : isVoid ? 'Closed' : 'Sent';
+	const refunded = orderStatus === 'Refunded' ? entry.total : orderStatus === 'Partially Refunded' ? entry.refunded : 0;
+	const reversed = orderStatus === 'Reversed' ? entry.total : orderStatus === 'Partially Reversed' ? entry.reversed : 0;
+	let dueNote = '';
+	if (isOverdue)
+		dueNote = daysLate === 1 ? '1 day overdue' : daysLate + ' days overdue';
+	else if (daysLate === 0)
+		dueNote = 'Due today';
+	return {
+		id: entry.id,
+		name: entry.name,
+		firstName: entry.name.split(' ')[0],
+		initials: entry.initials,
+		email: entry.email,
+		serviceDate: entry.serviceDate,
+		submitted: entry.submitted,
+		viewed: (typeof patch.viewed === 'string' && patch.viewed) || entry.viewed,
+		orderId: entry.orderId,
+		hasDue: !!entry.due,
+		due: entry.due,
+		dueText: entry.due || 'No due date',
+		dueCls: entry.due ? '' : 'text-subtle',
+		dueFieldCls: 'field-ro__value' + (entry.due ? '' : ' text-subtle'),
+		dueSummaryCls: entry.due ? 'invoice-summary__value' : 'text-subtle',
+		hasDueNote: dueNote !== '',
+		dueNote,
+		dueNoteCls: 'due-note' + (isOverdue ? '' : ' due-note--today'),
+		orderStatus,
+		isOpen,
+		isPaid,
+		isQuote: orderStatus === 'Quote',
+		isVoid,
+		isOverdue,
+		isCollected,
+		owesBalance,
+		badgeCls: 'badge badge--' + (BADGE_TYPE[orderStatus] || 'alt'),
+		entryStatus,
+		swatchCls: SWATCH[entryStatus],
+		avBg: (entry.av || AVATAR_COLORS[entry.id] || DEFAULT_AVATAR)[0],
+		avFg: (entry.av || AVATAR_COLORS[entry.id] || DEFAULT_AVATAR)[1],
+		total: entry.total,
+		totalText: money(entry.total),
+		hasAmountDue: isCollected || owesBalance,
+		amountDue: isCollected ? money(0) : owesBalance ? money(entry.total) : '',
+		paidText: money(isCollected ? entry.total : 0),
+		paymentAmount: '-' + money(entry.total),
+		paidAt: changedHere && isPaid ? (typeof patch.paidAt === 'string' && patch.paidAt) || NOW_TEXT : isCollected ? entry.paidAt || '' : '',
+		method: changedHere ? (typeof patch.method === 'string' && patch.method) || '' : entry.method || '',
+		pendingAt: orderStatus === 'Pending' ? entry.pendingAt || '' : '',
+		attemptAt: orderStatus === 'Declined' ? entry.attemptAt || '' : '',
+		hasRefund: refunded > 0,
+		refundText: money(refunded),
+		refundedAt: refunded > 0 ? entry.refundedAt || '' : '',
+		hasReversal: reversed > 0,
+		reversalText: money(reversed),
+		reversedAt: reversed > 0 ? entry.reversedAt || '' : '',
+		disputedAt: orderStatus === 'Disputed' ? entry.disputedAt || '' : '',
+		voidedAt: isVoid ? (changedHere ? (typeof patch.voidedAt === 'string' && patch.voidedAt) || NOW_TEXT : entry.voidedAt || '') : '',
+		reminded: patch.reminded || '',
+		acceptedAt: entryStatus === 'Accepted' && typeof patch.acceptedAt === 'string' ? patch.acceptedAt : '',
+		inQuotes: orderStatus === 'Quote' || (orderStatusName(entry.status) === 'Quote' && isVoid && !patch.invoicedAt),
+		changedHere,
+		items: entry.items.map((item, index) => ({
+			label: item[0],
+			amount: money(item[1]),
+			cls: index === entry.items.length - 1 ? 'order__group' : '',
+		})),
+	};
+}
+
+const DEFAULT_CARDS = [
+	{ id: 'visa-4490', brand: 'Visa', last4: '4490', expMonth: 8, expYear: 2028, name: 'Jordan Rivera', address: '2418 Birchwood Lane, Asheville, NC 28804' },
+	{ id: 'mastercard-5127', brand: 'Mastercard', last4: '5127', ...__exp(12, 2026), name: 'Jordan Rivera', address: '2418 Birchwood Lane, Asheville, NC 28804' },
+];
+const CARD_BRANDS = { 3: 'American Express', 4: 'Visa', 5: 'Mastercard', 6: 'Discover' };
+const CARD_SOON_DAYS = 60;
+
+function readSavedCards() {
+	const saved = store.get('portal', null);
+	const list = saved && typeof saved === 'object' && Array.isArray(saved.cards) ? saved.cards : null;
+	if (!list)
+		return DEFAULT_CARDS.map((card) => ({ ...card }));
+	const text = (value) => (typeof value === 'string' ? value : '');
+	const whole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+	return list
+		.filter((card) => card && typeof card === 'object' && text(card.id) !== '' && text(card.brand).trim() !== '' && /^\d{4}$/.test(text(card.last4)) && whole(card.expMonth, 1, 12) && whole(card.expYear, 2000, 2999))
+		.filter((card, index, all) => all.findIndex((other) => other.id === card.id) === index)
+		.map((card) => ({ id: card.id, brand: card.brand, last4: card.last4, expMonth: card.expMonth, expYear: card.expYear, name: text(card.name), address: text(card.address) }));
+}
+
+function cardEnds(card) {
+	return Date.UTC(card.expYear, card.expMonth, 1);
+}
+
+function cardExpired(card) {
+	return dayNumber(TODAY) * 86400000 >= cardEnds(card);
+}
+
+function cardExpiresSoon(card) {
+	return !cardExpired(card) && (dayNumber(TODAY) + CARD_SOON_DAYS) * 86400000 >= cardEnds(card);
+}
+
+function cardExpiration(card) {
+	return String(card.expMonth).padStart(2, '0') + '/' + String(card.expYear % 100).padStart(2, '0');
+}
+
+function cardBrandMarks(brand) {
+	const compact = String(brand).toLowerCase().replace(/\s/g, '');
+	const key = compact === 'amex' ? 'americanexpress' : compact;
+	return { isVisa: key === 'visa', isMastercard: key === 'mastercard', isAmex: key === 'americanexpress', isOtherBrand: key !== 'visa' && key !== 'mastercard' && key !== 'americanexpress' };
+}
+
+function newCardErrors(fields) {
+	const errors = {};
+	const digits = fields.num.replace(/\D/g, '');
+	if (!digits)
+		errors.num = 'Card number is required.';
+	else if (digits.length < 13)
+		errors.num = 'Please enter a valid card number.';
+	if (!fields.exp.trim())
+		errors.exp = 'Expiration date is required.';
+	else if (!/^(0[1-9]|1[0-2])\s*\/\s*\d{2}$/.test(fields.exp.trim()))
+		errors.exp = 'Expiration date must be formatted as MM/YY.';
+	if (!fields.cvc.trim())
+		errors.cvc = 'Security code is required.';
+	if (!fields.zip.trim())
+		errors.zip = 'ZIP code is required.';
+	return errors;
+}
+
+function newCardLabel(fields) {
+	const digits = fields.num.replace(/\D/g, '');
+	return (CARD_BRANDS[digits[0]] || 'Card') + ' - ' + digits.slice(-4);
+}
+
+const GUEST_EMAIL = 'jordan.rivera@gmail.com';
+const SEP = ' · ';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const BAND_ORDER = { overdue: 0, due: 1, pending: 2, paid: 3, void: 4, other: 5 };
+const INVOICE_GROUPS = [['overdue', 'Overdue'], ['due', 'Due'], ['pending', 'Pending'], ['paid', 'Paid'], ['void', 'Void'], ['other', 'Other']];
+const WIDGET_ROWS = 5;
+const MORE_BUTTON_WIDTH = 81;
+const NAV_WORDS_ROOM = 16;
+const EXPAND_ALL_BELOW = 3;
+
+function patchOf(value) {
+	return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+}
+
+function utcDate(text) {
+	const parts = String(text || '').split(' ')[0].split('/').map(Number);
+	return parts.length === 3 && parts.every((part) => Number.isFinite(part)) ? new Date(Date.UTC(parts[2], parts[0] - 1, parts[1])) : null;
+}
+
+function shortDate(text) {
+	const date = utcDate(text);
+	return date ? MONTHS[date.getUTCMonth()] + ' ' + date.getUTCDate() : '';
+}
+
+function dayDate(text) {
+	const date = utcDate(text);
+	return date ? WEEKDAYS[date.getUTCDay()] + ', ' + shortDate(text) : '';
+}
+
+function gridStamp(text) {
+	return String(text || '').replace(/^0?(\d+)\/0?(\d+)\//, '$1/$2/');
+}
+
+function stamp(text) {
+	const parts = /^(\d+)\/(\d+)\/(\d+) (\d+):(\d+) (AM|PM)$/.exec(String(text || ''));
+	return parts ? Date.UTC(Number(parts[3]), Number(parts[1]) - 1, Number(parts[2]), (Number(parts[4]) % 12) + (parts[6] === 'PM' ? 12 : 0), Number(parts[5])) : 0;
+}
+
+function plural(count, one, many) {
+	return count + ' ' + (count === 1 ? one : many);
+}
+
+function dated(prefix, text) {
+	const date = shortDate(text);
+	return date ? prefix + ' ' + date : prefix;
+}
+
+function shortName(detail, fallback) {
+	const first = detail.items.length ? detail.items[0].label : fallback;
+	return detail.items.length > 1 ? first + ' + ' + (detail.items.length - 1) + ' more' : first;
+}
+
+function invoiceModel(detail) {
+	const status = detail.orderStatus;
+	const model = {
+		id: detail.id,
+		name: shortName(detail, 'Invoice'),
+		num: detail.orderId,
+		due: detail.due,
+		amount: detail.totalText,
+		total: detail.total,
+		method: detail.method,
+		band: 'other',
+		tone: 'gray',
+		when: status,
+		fact: status,
+		flag: '',
+		pill: status,
+		payable: false,
+		failed: false,
+		order: detail.due ? dayNumber(detail.due) : Number.MAX_SAFE_INTEGER,
+	};
+	if (status === 'Overdue')
+		return { ...model, band: 'overdue', tone: 'red', when: detail.dueNote, fact: 'Was due ' + shortDate(detail.due) + SEP + detail.dueNote.replace('overdue', 'late'), flag: 'Payment overdue', pill: '', payable: true };
+	if (status === 'Unpaid')
+		return { ...model, band: 'due', tone: 'yellow', when: detail.due ? 'Due ' + dayDate(detail.due) : 'No due date', fact: detail.due ? 'Due ' + dayDate(detail.due) : 'No due date', flag: 'Payment due', pill: '', payable: true };
+	if (status === 'Declined')
+		return { ...model, band: 'due', tone: 'red', when: 'Payment failed' + (detail.due ? SEP + 'Due ' + shortDate(detail.due) : ''), fact: 'Payment failed' + (detail.due ? SEP + 'Due ' + dayDate(detail.due) : ''), flag: 'Payment failed', pill: 'Payment Failed', payable: true, failed: true };
+	if (status === 'Pending')
+		return { ...model, band: 'pending', tone: 'teal', when: 'Payment pending', fact: 'Payment pending', pill: 'Payment Pending' };
+	if (status === 'Paid')
+		return { ...model, band: 'paid', tone: 'green', when: dated('Paid', detail.paidAt), fact: dated('Paid', detail.paidAt), order: -stamp(detail.paidAt) };
+	if (detail.isCollected)
+		return { ...model, band: 'paid', fact: dated('Paid', detail.paidAt), order: -stamp(detail.paidAt) };
+	if (status === 'Void')
+		return { ...model, band: 'void', fact: dated('Voided', detail.voidedAt), order: -stamp(detail.voidedAt) };
+	return model;
+}
+
+const QUOTE_PILLS = { Quoted: 'Open', Accepted: 'Accepted', Closed: 'Closed' };
+const QUOTE_TONES = { Quoted: 'teal', Accepted: 'green' };
+
+function quoteModel(detail) {
+	const accepted = detail.entryStatus === 'Accepted';
+	return {
+		id: detail.id,
+		name: shortName(detail, 'Quote'),
+		num: detail.orderId,
+		amount: detail.totalText,
+		total: detail.total,
+		sent: detail.submitted,
+		sentAt: stamp(detail.submitted),
+		isOpen: detail.entryStatus === 'Quoted',
+		pill: QUOTE_PILLS[detail.entryStatus] || detail.entryStatus,
+		tone: QUOTE_TONES[detail.entryStatus] || 'gray',
+		when: accepted ? dated('Accepted', detail.acceptedAt) : dated('Sent', detail.submitted),
+		fact: accepted ? dated('Accepted', detail.acceptedAt) : 'Sent ' + dayDate(detail.submitted),
+	};
+}
+
+const TASKS = [];
+const TASK_VIEWS = { 'awaiting-approval': { name: 'Awaiting Approval', action: 'Approve', swatch: '#1d5aa8' }, 'payment-due': { name: 'Payment Due', action: 'Pay Invoice', swatch: '#d9603b' } };
+
+function taskViewOf(detail) {
+	if (detail.inQuotes)
+		return detail.entryStatus === 'Quoted' ? 'awaiting-approval' : null;
+	return invoiceModel(detail).payable ? 'payment-due' : null;
+}
+const SERVICE_REQUESTS = [
+	{ id: '1056', service: 'Winter Pruning Visit', visitDate: __shift('11/24/2026'), submitted: __shift('11/18/2026 1:40 PM'), status: 'Awaiting Approval', notes: 'Dormant pruning for the front hedges and the two maples, plus cleanup of the back beds.' },
+	{ id: '1032', service: 'Leaf Removal & Bed Cleanup', visitDate: __shift('11/06/2026'), submitted: __shift('10/24/2026 8:42 AM'), status: 'Completed', notes: 'Front and back beds, plus 2 cubic yards of mulch.' },
+	{ id: '1030', service: 'Irrigation Winterization', visitDate: __shift('10/21/2026'), submitted: __shift('10/14/2026 7:15 PM'), status: 'Completed', notes: 'Blow out all zones before the first freeze.' },
+	{ id: '1026', service: 'Fall Cleanup Package', visitDate: __shift('10/06/2026'), submitted: __shift('09/29/2026 12:05 PM'), status: 'Completed', notes: '' },
+];
+const REQUEST_STATUS_COLORS = { 'Awaiting Approval': '#73d6d3', Approved: '#9fd8f0', Completed: '#94cc3f', Submitted: '#ffe49d' };
+const GUEST_ADDRESS = '2418 Birchwood Lane, Asheville, NC 28804';
+const GUEST_FORMS = [
+	{ key: 'invoice', name: 'Landscaping Services', views: [{ key: 'my-invoices', name: 'My Submissions', type: 'grid' }, { key: 'awaiting-approval', name: 'Awaiting Approval', type: 'task' }, { key: 'payment-due', name: 'Payment Due', type: 'task' }] },
+	{ key: 'feedback', name: 'Customer Feedback', views: [{ key: 'leave-feedback', name: 'Leave Feedback', type: 'form' }] },
+];
+
+function readRequests() {
+	const added = portalState().requests;
+	return Array.isArray(added) ? added.filter((entry) => entry && typeof entry === 'object' && Number(entry.id) > 1055 && entry.service) : [];
+}
+
+const TASK_GROUPINGS = [['Type', 'Type'], ['DueDate', 'Due Date'], ['Priority', 'Priority']];
+const DUE_BUCKETS = ['Unscheduled', 'Past Due', 'Today', 'Tomorrow', 'This Week', 'Next Week', 'Later'];
+
+// use-task-management.ts getDatePriorityKey, with Sunday as the first day of the week
+function dueBucket(due) {
+	const parts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(due || ''));
+	if (!parts)
+		return 'Unscheduled';
+	const date = new Date(+parts[3], +parts[1] - 1, +parts[2]);
+	const now = new Date();
+	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+	const days = Math.round((date - today) / 864e5);
+	const toWeekEnd = 6 - today.getDay();
+	if (days < 0) return 'Past Due';
+	if (days === 0) return 'Today';
+	if (days === 1) return 'Tomorrow';
+	if (days <= toWeekEnd) return 'This Week';
+	if (days <= toWeekEnd + 7) return 'Next Week';
+	return 'Later';
+}
+
+// The form's short date format ('d'), as TaskCard shows it
+function taskDate(due) {
+	const parts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(due || ''));
+	return parts ? +parts[1] + '/' + +parts[2] + '/' + parts[3] : '';
+}
+
+const ACTION_CONFIRMATION = 'Thank you for filling out the form. Your response has been recorded.';
+const FORM_NAME = 'Landscaping Services';
+
+function portalState() {
+	const saved = store.get('portal', null);
+	return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+}
+
+function readDoneTasks() {
+	const done = portalState().doneTasks;
+	return Array.isArray(done) ? TASKS.filter((task) => done.includes(task.id)).map((task) => task.id) : [];
+}
+
+class Component extends DCLogic {
+	state = {
+		orders: {},
+		added: readNewEntries(),
+		cards: readSavedCards(),
+		done: readDoneTasks(),
+		task: null,
+		view: 'home',
+		list: 'invoices',
+		filter: 'all',
+		sort: 'def',
+		sortOpen: false,
+		lightbox: null,
+		saved: false,
+		expanded: null,
+		deleting: null,
+		menu: false,
+		toast: '',
+		carPage: 0,
+		carPages: 1,
+		wmHidden: false,
+		grouping: TASK_GROUPINGS.some(([key]) => key === store.get('taskGrouping', 'Type')) ? store.get('taskGrouping', 'Type') : 'Type',
+		groupOpen: false,
+		collapsed: [],
+		formKey: null,
+		viewKey: null,
+		treeCollapsed: [],
+		requests: readRequests(),
+		fd: null,
+		tabFit: null,
+		noNavWords: false,
+		viewMenu: false,
+		viewMenuFlip: false,
+		barMenu: false,
+	};
+
+	// Close only when the press started and ended on the overlay itself
+	overlayClick(event, close) {
+		const isOverlay = (el) => !!el && !!el.classList && el.classList.contains('modal-overlay');
+		if (isOverlay(event.target) && this.pressTarget === event.target)
+			close();
+	}
+
+	componentDidMount() {
+		this.setState({ orders: patchOf(store.get('orders', null)), added: readNewEntries(), cards: readSavedCards(), done: readDoneTasks() });
+		this.handlePointerDown = (event) => {
+			this.pressTarget = event.target;
+			if (!this.state.menu && !this.state.sortOpen && !this.state.groupOpen && !this.state.viewMenu && !this.state.barMenu)
+				return;
+			const target = event.target;
+			if (target && target.closest && target.closest('[data-account-menu], [data-menu-root]'))
+				return;
+			this.setState({ menu: false, sortOpen: false, groupOpen: false, viewMenu: false, barMenu: false });
+		};
+		document.addEventListener('pointerdown', this.handlePointerDown, true);
+		const portal = document.querySelector('.gp-portal');
+		if (portal && window.ResizeObserver) {
+			this.carObserver = new ResizeObserver(() => this.measureCarousel());
+			this.carObserver.observe(portal);
+			const navMain = document.querySelector('.shell-nav__main');
+			if (navMain)
+				this.carObserver.observe(navMain);
+		}
+		this.scheduleMeasure();
+	}
+
+	componentWillUnmount() {
+		document.removeEventListener('pointerdown', this.handlePointerDown, true);
+		if (this.carObserver)
+			this.carObserver.disconnect();
+		clearTimeout(this.toastTimer);
+	}
+
+	update(patch) {
+		this.setState(patch);
+		this.scheduleMeasure();
+	}
+
+	scheduleMeasure() {
+		requestAnimationFrame(() => this.measureCarousel());
+	}
+
+	carousel() {
+		const track = document.querySelector('.gp-car__track');
+		const items = track ? track.querySelectorAll('.gp-car__item') : [];
+		if (!track || !items.length)
+			return null;
+		const width = items[0].getBoundingClientRect().width;
+		const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+		const perView = Math.max(1, Math.round((track.clientWidth + gap) / (width + gap)));
+		const max = track.scrollWidth - track.clientWidth;
+		const pages = max > 4 ? Math.ceil(items.length / perView) : 1;
+		const step = (width + gap) * perView;
+		const page = track.scrollLeft >= max - 4 ? pages - 1 : Math.min(pages - 1, Math.round(track.scrollLeft / step));
+		return { track, pages, step, page: Math.max(0, page) };
+	}
+
+	// use-overflow-tabs.ts: fit tabs left to right, keep the selected tab, and fall back to one dropdown when only it fits
+	measureTabs() {
+		const bar = document.querySelector('[data-vtabs]');
+		const measure = document.querySelector('[data-vtabs-measure]');
+		if (!bar || !measure)
+			return;
+		const items = Array.from(measure.querySelectorAll('[data-key]')).map((el) => ({ key: el.getAttribute('data-key'), width: Math.ceil(el.getBoundingClientRect().width), active: el.classList.contains('tabs__tab--active') }));
+		const available = bar.getBoundingClientRect().width;
+		if (!items.length || !available)
+			return;
+		const fit = (reserve) => {
+			let total = 0;
+			return items.filter((item) => (total += item.width) + reserve <= available);
+		};
+		let visible = fit(0);
+		if (visible.length < items.length)
+			visible = fit(MORE_BUTTON_WIDTH);
+		const selected = items.find((item) => item.active);
+		if (selected && !visible.includes(selected)) {
+			let used = visible.reduce((sum, item) => sum + item.width, 0);
+			while (visible.length && used + selected.width + MORE_BUTTON_WIDTH > available)
+				used -= visible.pop().width;
+			visible.push(selected);
+		}
+		const keys = visible.length === items.length ? null : visible.map((item) => item.key);
+		if (JSON.stringify(keys) !== JSON.stringify(this.state.tabFit))
+			this.setState({ tabFit: keys });
+	}
+
+	// NavMain.vue: drop the words when the last tab would come within a few pixels of the sidebar's edge
+	measureNav() {
+		const tabs = document.querySelector('[data-nav-tabs]');
+		const main = tabs && tabs.closest('.shell-nav__main');
+		const last = tabs && tabs.querySelector('li:last-child');
+		if (!main || !last || window.matchMedia('(max-width: 699px)').matches)
+			return;
+		const had = tabs.classList.contains('gp-nav--no-words');
+		tabs.classList.remove('gp-nav--no-words');
+		const noRoom = main.getBoundingClientRect().right - last.getBoundingClientRect().right < NAV_WORDS_ROOM;
+		if (had)
+			tabs.classList.add('gp-nav--no-words');
+		if (noRoom !== this.state.noNavWords)
+			this.setState({ noNavWords: noRoom });
+	}
+
+	// Open the view menu to the left of its button when it would run past the page's right edge
+	placeViewMenu() {
+		const menu = document.querySelector('.gp-vmenu');
+		const page = document.querySelector('.gp-ev');
+		if (!menu || !page)
+			return;
+		const anchor = menu.parentElement.getBoundingClientRect();
+		const flip = anchor.left + menu.offsetWidth > page.getBoundingClientRect().right;
+		if (flip !== this.state.viewMenuFlip)
+			this.setState({ viewMenuFlip: flip });
+	}
+
+	measureCarousel() {
+		this.measureNav();
+		this.measureTabs();
+		this.placeViewMenu();
+		const info = this.carousel();
+		const pages = info ? info.pages : 1;
+		const page = info ? info.page : 0;
+		if (pages !== this.state.carPages || page !== this.state.carPage)
+			this.setState({ carPages: pages, carPage: page });
+	}
+
+	scrollCarousel(page) {
+		const info = this.carousel();
+		if (!info)
+			return;
+		const target = Math.max(0, Math.min(info.pages - 1, page));
+		info.track.scrollTo({ left: target * info.step, behavior: 'smooth' });
+		this.setState({ carPage: target });
+	}
+
+	showToast(message) {
+		clearTimeout(this.toastTimer);
+		this.setState({ toast: message });
+		this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 4000);
+	}
+
+	entries() {
+		return this.state.added.concat(ENTRIES).filter((entry) => String(entry.email || '').toLowerCase() === GUEST_EMAIL);
+	}
+
+	go(view, patch) {
+		const drawer = document.querySelector('.shell-nav__check');
+		if (drawer)
+			drawer.checked = false;
+		this.update({ view, sortOpen: false, menu: false, groupOpen: false, viewMenu: false, barMenu: false, ...(patch || {}) });
+	}
+
+	openEntry(id) {
+		const entry = this.entries().find((candidate) => candidate.id === id);
+		if (!entry)
+			return;
+		const orders = { ...patchOf(store.get('orders', null)) };
+		const current = patchOf(orders[id]);
+		if (!entry.viewed && !current.viewed) {
+			orders[id] = { ...current, viewed: NOW_TEXT, viewedBy: entry.name };
+			store.set('orders', orders);
+		}
+		this.update({ orders, lightbox: id, menu: false, sortOpen: false });
+	}
+
+	onEntryChange(id, patch) {
+		const orders = { ...patchOf(store.get('orders', null)) };
+		orders[id] = { ...patchOf(orders[id]), ...patchOf(patch) };
+		store.set('orders', orders);
+		this.update({ orders });
+	}
+
+	expandedIds() {
+		const cards = this.state.cards;
+		if (Array.isArray(this.state.expanded))
+			return this.state.expanded;
+		return (cards.length < EXPAND_ALL_BELOW ? cards : cards.slice(0, 1)).map((card) => card.id);
+	}
+
+	toggleCard(id) {
+		const open = this.expandedIds();
+		this.setState({ expanded: open.includes(id) ? open.filter((other) => other !== id) : open.concat([id]) });
+	}
+
+	deleteCard() {
+		const id = this.state.deleting;
+		const cards = this.state.cards.filter((card) => card.id !== id);
+		if (cards.length === this.state.cards.length) {
+			this.setState({ deleting: null });
+			return;
+		}
+		store.set('portal', { ...portalState(), cards });
+		this.setState({ cards, deleting: null, expanded: this.expandedIds().filter((other) => other !== id) });
+	}
+
+	openTask(id) {
+		if (TASKS.some((task) => task.id === id) && !this.state.done.includes(id))
+			this.update({ task: id, menu: false, sortOpen: false });
+	}
+
+	performTask(id) {
+		const done = this.state.done.includes(id) ? this.state.done : this.state.done.concat([id]);
+		store.set('portal', { ...portalState(), doneTasks: done });
+		this.update({ done, task: null });
+		this.showToast(ACTION_CONFIRMATION);
+	}
+
+	selectForm(form) {
+		const state = this.state;
+		if (state.view === 'form' && state.formKey === form.key) {
+			const collapsed = state.treeCollapsed.includes(form.key);
+			this.setState({ treeCollapsed: collapsed ? state.treeCollapsed.filter((key) => key !== form.key) : state.treeCollapsed.concat([form.key]) });
+			return;
+		}
+		const first = form.views[0];
+		this.selectView(form, first);
+	}
+
+	selectView(form, view) {
+		const treeCollapsed = this.state.treeCollapsed.filter((key) => key !== form.key);
+		if (view.type !== 'form') {
+			this.go('form', { formKey: form.key, viewKey: view.key, treeCollapsed });
+			return;
+		}
+		// Form views open in a lightbox over the form's first table view, or over Home when there is none
+		const background = form.views.find((other) => other.key === 'my-requests') || form.views.find((other) => other.type !== 'form');
+		const fd = { kind: form.key === 'feedback' ? 'feedback' : 'request', title: form.name, done: false, errors: [] };
+		if (background)
+			this.go('form', { formKey: form.key, viewKey: background.key, treeCollapsed, fd });
+		else
+			this.go('home', { formKey: null, viewKey: null, treeCollapsed, fd });
+	}
+
+	submitForm() {
+		const fd = this.state.fd;
+		if (!fd)
+			return;
+		const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+		if (fd.kind === 'request') {
+			const service = val('gp-f-service');
+			if (!service) {
+				this.setState({ fd: { ...fd, errors: ['service'] } });
+				return;
+			}
+			const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val('gp-f-date'));
+			const ids = ENTRIES.concat(this.state.added, SERVICE_REQUESTS, this.state.requests).map((entry) => Number(entry.id) || 0);
+			const entry = { id: String(Math.max(...ids) + 1), service, visitDate: date ? date[2] + '/' + date[3] + '/' + date[1] : '', submitted: NOW_TEXT, status: 'Submitted', notes: val('gp-f-notes'), name: val('gp-f-name'), email: val('gp-f-email'), address: val('gp-f-address') };
+			const requests = [entry].concat(this.state.requests);
+			store.set('portal', { ...portalState(), requests });
+			this.setState({ requests, fd: null });
+			this.showToast(ACTION_CONFIRMATION);
+			return;
+		}
+		const rating = document.querySelector('input[name="gp-f-rating"]:checked');
+		if (!rating) {
+			this.setState({ fd: { ...fd, errors: ['rating'] } });
+			return;
+		}
+		this.setState({ fd: null });
+		this.showToast(ACTION_CONFIRMATION);
+	}
+
+	renderVals() {
+		const state = this.state;
+		const details = this.entries().map((entry) => resolveEntry({ refunded: 0, reversed: 0, ...entry }, patchOf(state.orders[entry.id])));
+		const invoices = details.filter((detail) => !detail.inQuotes).map(invoiceModel).sort((a, b) => BAND_ORDER[a.band] - BAND_ORDER[b.band] || a.order - b.order || Number(b.id) - Number(a.id));
+		const quotes = details.filter((detail) => detail.inQuotes).map(quoteModel).sort((a, b) => b.sentAt - a.sentAt || Number(b.id) - Number(a.id));
+		const openQuotes = quotes.filter((quote) => quote.isOpen);
+		const toPay = invoices.filter((invoice) => invoice.payable);
+		const overdue = toPay.filter((invoice) => invoice.band === 'overdue');
+		const failed = toPay.filter((invoice) => invoice.failed);
+		const dueTotal = money(toPay.reduce((sum, invoice) => sum + invoice.total, 0));
+		const openEntry = (id) => () => this.openEntry(id);
+		const dueMeta = (due) => (due ? 'Due ' + shortDate(due) : '');
+		const invoiceFilters = { all: () => true, unpaid: (invoice) => invoice.payable, od: (invoice) => invoice.band === 'overdue', fail: (invoice) => invoice.failed, paid: (invoice) => invoice.band === 'paid' };
+		const chipCounts = [['all', 'All'], ['unpaid', 'Unpaid'], ['od', 'Overdue'], ['fail', 'Payment Failed'], ['paid', 'Paid']]
+			.map(([key, label]) => ({ key, label, count: invoices.filter(invoiceFilters[key]).length }))
+			.filter((entry) => entry.key === 'all' || entry.count > 0);
+		const filter = chipCounts.some((entry) => entry.key === state.filter) ? state.filter : 'all';
+		const altSort = state.sort === 'alt';
+		const chip = (key, label, count) => ({ label, count, pressed: filter === key ? 'true' : 'false', pick: () => this.update({ filter: key, sortOpen: false }) });
+		const carPages = Math.max(1, state.carPages);
+		const carPage = Math.min(state.carPage, carPages - 1);
+		const openTasks = TASKS.filter((task) => !state.done.includes(task.id));
+		const activeTask = openTasks.find((task) => task.id === state.task) || null;
+		const attention = toPay.map((invoice) => ({
+			isPay: true,
+			isTask: false,
+			flag: invoice.flag,
+			title: invoice.name,
+			sub: invoice.num,
+			hasAmount: true,
+			amount: invoice.amount,
+			meta: dueMeta(invoice.due),
+			verb: 'Pay',
+			open: openEntry(invoice.id),
+		})).concat(openTasks.map((task) => ({
+			isPay: false,
+			isTask: true,
+			flag: 'Task',
+			title: task.summary,
+			sub: 'From ' + task.from,
+			hasAmount: false,
+			amount: '',
+			meta: dueMeta(task.due),
+			verb: task.action,
+			open: () => this.openTask(task.id),
+		})));
+
+		const listedInvoices = invoices.filter(invoiceFilters[filter] || invoiceFilters.all);
+		if (altSort)
+			listedInvoices.sort((a, b) => b.total - a.total);
+		const invoiceGroups = INVOICE_GROUPS.map(([band, label]) => {
+			const items = listedInvoices.filter((invoice) => invoice.band === band).map((invoice) => ({
+				cls: 'gp-cd gp-cd--static gp-sw--' + invoice.tone,
+				name: invoice.name,
+				amount: invoice.amount,
+				hasPill: invoice.pill !== '',
+				pill: invoice.pill,
+				fact: invoice.fact,
+				hasCard: invoice.method !== '' && !/^bank/i.test(invoice.method),
+				hasBank: /^bank/i.test(invoice.method),
+				method: invoice.method,
+				num: invoice.num,
+				action: invoice.payable ? 'Pay' : 'View',
+				actionLabel: (invoice.payable ? 'Pay ' : 'View ') + invoice.name + SEP + invoice.num,
+				open: openEntry(invoice.id),
+			}));
+			return { label, count: items.length, items };
+		}).filter((group) => group.items.length);
+
+		const listedQuotes = quotes.slice();
+		if (altSort)
+			listedQuotes.sort((a, b) => b.total - a.total);
+
+		const expanded = this.expandedIds();
+		const deleting = state.cards.find((card) => card.id === state.deleting);
+		const lightboxEntry = state.lightbox ? details.find((detail) => detail.id === state.lightbox) : null;
+
+		const isTasks = state.view === 'tasks';
+		const customerTasks = details.filter((detail) => taskViewOf(detail)).sort((a, b) => Number(b.id) - Number(a.id)).map((detail) => {
+			const view = TASK_VIEWS[taskViewOf(detail)];
+			return {
+				id: detail.id,
+				name: detail.name,
+				email: detail.email,
+				due: detail.due,
+				view: view.name,
+				source: FORM_NAME + ' - ' + view.name + ' (Customer)',
+				payment: (detail.inQuotes ? detail.totalText : detail.amountDue) + ' ' + detail.orderStatus,
+				swatch: view.swatch,
+				action: view.action,
+			};
+		});
+		const groupKey = (task) => (state.grouping === 'DueDate' ? dueBucket(task.due) : state.grouping === 'Priority' ? 'Unprioritized' : task.source);
+		const groupNames = Array.from(new Set(customerTasks.map(groupKey))).sort((a, b) => (state.grouping === 'DueDate' ? DUE_BUCKETS.indexOf(a) - DUE_BUCKETS.indexOf(b) : a.localeCompare(b)));
+		const taskGroups = groupNames.map((name) => {
+			const expanded = !state.collapsed.includes(name);
+			const items = customerTasks.filter((task) => groupKey(task) === name);
+			return {
+				name,
+				count: items.length,
+				expanded,
+				expandedText: expanded ? 'true' : 'false',
+				cls: 'gp-tg' + (expanded ? ' gp-tg--expanded' : ''),
+				toggle: () => this.setState({ collapsed: expanded ? state.collapsed.concat([name]) : state.collapsed.filter((other) => other !== name) }),
+				tasks: items.map((task) => ({
+					summary: task.name,
+					email: task.email,
+					status: task.view,
+					swatch: task.swatch,
+					source: task.source,
+					payment: task.payment,
+					action: task.action,
+					open: (event) => {
+						if (event && event.target && event.target.closest && event.target.closest('button'))
+							return;
+						this.openEntry(task.id);
+					},
+					key: (event) => {
+						if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+							event.preventDefault();
+							this.openEntry(task.id);
+						}
+					},
+					perform: () => this.openEntry(task.id),
+				})),
+			};
+		});
+		const isForm = state.view === 'form';
+		const requestStatus = (entry) => (entry.task ? (state.done.includes(entry.task) ? 'Approved' : 'Awaiting Approval') : entry.status);
+		const allRequests = state.requests.concat(SERVICE_REQUESTS);
+		const requestRows = allRequests.map((entry) => {
+			const status = requestStatus(entry);
+			return {
+				num: entry.id,
+				service: entry.service,
+				visitDate: taskDate(entry.visitDate),
+				status,
+				color: REQUEST_STATUS_COLORS[status] || '#d0dbdb',
+				submitted: gridStamp(entry.submitted),
+				isOpenTask: !!entry.task && openTasks.some((task) => task.id === entry.task),
+				task: entry.task,
+				open: () => this.setState({ menu: false, fd: { kind: 'view', title: 'Landscaping Services', entry: entry.id, done: false, errors: [] } }),
+			};
+		});
+		const approvalRows = requestRows.filter((row) => row.isOpenTask).map((row) => ({ ...row, open: () => this.openTask(row.task) }));
+		const invoiceRows = details.slice().sort((a, b) => Number(b.id) - Number(a.id)).map((detail) => ({
+			num: detail.id,
+			serviceDate: taskDate(detail.serviceDate),
+			amountDue: detail.amountDue,
+			due: detail.due ? taskDate(detail.due) : 'No due date',
+			dueCls: detail.due ? '' : 'text-subtle',
+			payment: detail.orderStatus,
+			badgeCls: detail.badgeCls,
+			submitted: gridStamp(detail.submitted),
+			taskView: taskViewOf(detail),
+			open: openEntry(detail.id),
+		}));
+		const viewRows = { 'my-invoices': invoiceRows, 'awaiting-approval': invoiceRows.filter((row) => row.taskView === 'awaiting-approval'), 'payment-due': invoiceRows.filter((row) => row.taskView === 'payment-due') };
+		const viewCounts = { 'my-invoices': invoiceRows.length, 'awaiting-approval': viewRows['awaiting-approval'].length, 'payment-due': viewRows['payment-due'].length, 'my-requests': requestRows.length, 'visit-approval': approvalRows.length };
+		const activeForm = isForm ? GUEST_FORMS.find((form) => form.key === state.formKey) || null : null;
+		const activeView = activeForm ? activeForm.views.find((view) => view.key === state.viewKey) || null : null;
+		const viewFlags = (view) => ({ isGrid: view.type === 'grid', isTask: view.type === 'task', isForm: view.type === 'form' });
+		const fdEntry = state.fd && state.fd.kind === 'view' ? allRequests.find((entry) => entry.id === state.fd.entry) : null;
+		const fdErr = (key) => !!state.fd && state.fd.errors.includes(key);
+		const grouping = TASK_GROUPINGS.find(([key]) => key === state.grouping) || TASK_GROUPINGS[0];
+		const allTabs = activeView ? activeForm.views.filter((view) => view.type !== 'form').map((view) => {
+			const count = viewCounts[view.key] || 0;
+			const active = view.key === activeView.key;
+			const isTask = view.type === 'task';
+			return {
+				...viewFlags(view),
+				key: view.key,
+				name: view.name + (isTask ? ' (Customer)' : ''),
+				count,
+				active,
+				cls: 'tabs__tab' + (active ? ' tabs__tab--active' : ''),
+				current: active ? 'page' : 'false',
+				badgeCls: 'badge ' + (isTask && count > 0 ? 'badge--important' : 'badge--alt'),
+				select: () => this.selectView(activeForm, view),
+			};
+		}) : [];
+		const fitKeys = Array.isArray(state.tabFit) ? state.tabFit.filter((key) => allTabs.some((tab) => tab.key === key)) : null;
+		const shownTabs = fitKeys && fitKeys.length ? allTabs.filter((tab) => fitKeys.includes(tab.key)) : allTabs;
+		const moreCount = allTabs.length - shownTabs.length;
+		const single = moreCount > 0 && shownTabs.length === 1;
+		const selectedTab = allTabs.find((tab) => tab.active) || null;
+		const bar = {
+			plain: !activeView,
+			views: !!activeView,
+			form: activeForm ? activeForm.name : '',
+			open: !!activeView && state.barMenu,
+			expanded: state.barMenu ? 'true' : 'false',
+			toggle: () => this.setState({ barMenu: !this.state.barMenu, viewMenu: false, menu: false, groupOpen: false }),
+			close: () => this.setState({ barMenu: false }),
+			items: allTabs.map((tab) => ({
+				...tab,
+				itemCls: 'gp-vmenu__item gp-bar__item' + (tab.active ? ' is-current' : ''),
+				menuBadgeCls: 'badge gp-vmenu__badge ' + (tab.isTask && tab.count > 0 ? 'badge--important' : 'badge--alt'),
+				pick: () => {
+					this.setState({ barMenu: false });
+					tab.select();
+				},
+			})),
+		};
+		const viewTabs = {
+			allTabs,
+			tabs: shownTabs,
+			single,
+			multi: !single,
+			hasMore: moreCount > 0,
+			moreLabel: moreCount + ' more',
+			selected: selectedTab || { name: '', count: 0, badgeCls: 'badge badge--alt', isGrid: false, isTask: false, isForm: false },
+			menuOpen: state.viewMenu && moreCount > 0,
+			menuExpanded: state.viewMenu ? 'true' : 'false',
+			menuCls: 'gp-vmenu' + (single ? '' : ' gp-vmenu--more') + (state.viewMenuFlip ? ' gp-vmenu--flip' : ''),
+			toggleMenu: () => {
+				this.setState({ viewMenu: !this.state.viewMenu, menu: false, groupOpen: false });
+				requestAnimationFrame(() => this.placeViewMenu());
+			},
+			menuItems: allTabs.filter((tab) => (single ? !tab.active : !shownTabs.includes(tab))).map((tab) => ({
+				...tab,
+				badgeCls: 'badge gp-vmenu__badge ' + (tab.isTask && tab.count > 0 ? 'badge--important' : 'badge--alt'),
+				select: () => {
+					this.setState({ viewMenu: false });
+					tab.select();
+				},
+			})),
+		};
+
+		return {
+			sep: SEP,
+			bar,
+			goHome: () => this.go('home'),
+			goTasks: () => this.go('tasks'),
+			isTasks,
+			isForm: !!activeView,
+			isGreeting: !isTasks && !activeView,
+			nav: {
+				shellCls: 'shell gp-shell' + (isTasks ? ' gp-shell--tasks' : '') + (activeView ? ' gp-shell--form' : ''),
+				screenCls: 'screen gp-screen' + (isTasks ? ' gp-screen--tasks' : '') + (activeView ? ' gp-screen--form' : ''),
+				headCls: 'gp-greeting' + (isTasks || activeView ? ' gp-tdb-head' : '') + (activeView ? ' gp-head--view' : ''),
+				title: isTasks ? 'My Tasks' : activeForm ? activeForm.name : 'Home',
+				tabsCls: 'shell-nav__tabs' + (state.noNavWords ? ' gp-nav--no-words' : ''),
+				home: isTasks || activeView ? 'false' : 'page',
+				tasks: isTasks ? 'page' : 'false',
+			},
+			tree: {
+				forms: GUEST_FORMS.map((form) => {
+					const expanded = !state.treeCollapsed.includes(form.key);
+					const tasksHere = form.key === 'invoice' ? customerTasks.length : 0;
+					return {
+						name: form.name,
+						rowCls: 'shell-tree__row',
+						expanded,
+						expandedText: expanded ? 'true' : 'false',
+						hasBadge: tasksHere > 0,
+						badge: tasksHere,
+						select: () => this.selectForm(form),
+						views: form.views.map((view) => {
+							const selected = !!activeView && activeForm.key === form.key && activeView.key === view.key;
+							return {
+								...viewFlags(view),
+								name: view.name,
+								rowCls: 'shell-tree__row' + (selected ? ' is-selected' : ''),
+								current: selected ? 'page' : 'false',
+								hasCount: view.type !== 'form',
+								count: viewCounts[view.key] || 0,
+								select: () => this.selectView(form, view),
+							};
+						}),
+					};
+				}),
+			},
+			fv: {
+				formName: activeForm ? activeForm.name : '',
+				...viewTabs,
+				toolbarCls: 'entries-toolbar' + (activeForm && activeForm.views.some((view) => view.type === 'form') ? '' : ' gp-ev__toolbar--tabs-only'),
+				hasNew: !!activeForm && activeForm.views.some((view) => view.type === 'form'),
+				newLabel: activeForm ? (activeForm.views.find((view) => view.type === 'form') || { name: 'New Entry' }).name : '',
+				newEntry: () => activeForm && this.selectView(activeForm, activeForm.views.find((view) => view.type === 'form')),
+				isInvoices: !!activeView && !!viewRows[activeView.key],
+				isRequests: !!activeView && activeView.key === 'my-requests' && requestRows.length > 0,
+				isApprovals: !!activeView && activeView.key === 'visit-approval' && approvalRows.length > 0,
+				invoiceRows: activeView && viewRows[activeView.key] ? viewRows[activeView.key] : invoiceRows,
+				requestRows,
+				approvalRows,
+				none: !!activeView && (viewCounts[activeView.key] || 0) === 0,
+				emptyText: activeView && activeView.type === 'task' ? 'You don\'t have any tasks.' : 'No Entries Found',
+			},
+			fd: {
+				open: !!state.fd,
+				title: state.fd ? state.fd.title : '',
+				isView: !!fdEntry,
+				isRequest: !!state.fd && state.fd.kind === 'request' && !state.fd.done,
+				isFeedback: !!state.fd && state.fd.kind === 'feedback' && !state.fd.done,
+				isDone: !!state.fd && state.fd.done,
+				confirmation: ACTION_CONFIRMATION,
+				values: fdEntry ? { name: fdEntry.name || 'Jordan Rivera', email: fdEntry.email || GUEST_EMAIL, address: fdEntry.address || GUEST_ADDRESS, service: fdEntry.service, visitDate: taskDate(fdEntry.visitDate), notes: fdEntry.notes } : {},
+				serviceCls: 'cog-field cog-col cog-col--12' + (fdErr('service') ? ' is-error' : ''),
+				serviceErr: fdErr('service'),
+				ratingCls: 'cog-field cog-col cog-col--24' + (fdErr('rating') ? ' is-error' : ''),
+				ratingErr: fdErr('rating'),
+				submit: () => this.submitForm(),
+				close: () => this.setState({ fd: null }),
+				overlay: (event) => this.overlayClick(event, () => this.setState({ fd: null })),
+			},
+			tdb: {
+				groupLabel: grouping[1],
+				groupOpen: state.groupOpen,
+				groupExpanded: state.groupOpen ? 'true' : 'false',
+				toggleGroup: () => this.setState({ groupOpen: !this.state.groupOpen, menu: false }),
+				options: TASK_GROUPINGS.map(([key, label]) => ({
+					label,
+					checked: key === grouping[0] ? 'true' : 'false',
+					pick: () => {
+						store.set('taskGrouping', key);
+						this.setState({ grouping: key, groupOpen: false });
+					},
+				})),
+				groups: taskGroups,
+				none: customerTasks.length === 0,
+			},
+			wm: { shown: !state.wmHidden, hidden: state.wmHidden, hide: () => this.setState({ wmHidden: true }), show: () => this.setState({ wmHidden: false }) },
+			isHome: state.view === 'home',
+			isInvoiceList: state.view === 'list' && state.list === 'invoices',
+			isQuoteList: state.view === 'list' && state.list === 'quotes',
+			menu: {
+				open: state.menu,
+				expanded: state.menu ? 'true' : 'false',
+				toggle: () => this.setState({ menu: !this.state.menu, sortOpen: false }),
+				savedCards: () => this.setState({ menu: false, sortOpen: false, saved: true, expanded: null, deleting: null, cards: readSavedCards() }),
+			},
+			tasks: {
+				hasCount: customerTasks.length > 0,
+				count: customerTasks.length,
+			},
+			attn: {
+				show: attention.length > 0,
+				label: 'Needs attention, ' + plural(attention.length, 'item', 'items'),
+				items: attention,
+				onScroll: () => this.measureCarousel(),
+				hasNav: carPages > 1,
+				atStart: carPage === 0,
+				atEnd: carPage >= carPages - 1,
+				previous: () => this.scrollCarousel(carPage - 1),
+				next: () => this.scrollCarousel(carPage + 1),
+				pages: Array.from({ length: carPages }, (unused, index) => ({
+					cls: 'gp-car__dot' + (index === carPage ? ' is-current' : ''),
+					label: 'Page ' + (index + 1) + ' of ' + carPages,
+					current: index === carPage ? 'true' : 'false',
+					go: () => this.scrollCarousel(index),
+				})),
+			},
+			inv: {
+				openList: () => this.go('list', { list: 'invoices', filter: 'all', sort: 'def' }),
+				total: dueTotal,
+				sub: toPay.length ? plural(toPay.length, 'invoice', 'invoices') + ' to pay' : 'Nothing to pay now',
+				hasOverdue: overdue.length > 0,
+				overdueText: overdue.length + ' overdue',
+				hasFailed: failed.length > 0,
+				failedText: failed.length + ' failed',
+				hasRows: invoices.length > 0,
+				isEmpty: invoices.length === 0,
+				rows: invoices.slice(0, WIDGET_ROWS).map((invoice) => ({
+					cls: 'gp-row gp-row--x gp-row--static gp-sw--' + invoice.tone,
+					name: invoice.name,
+					numLead: invoice.num + SEP,
+					when: invoice.when,
+					amount: invoice.amount,
+					action: invoice.payable ? 'Pay' : 'View',
+					actionLabel: (invoice.payable ? 'Pay ' : 'View ') + invoice.name + SEP + invoice.num,
+					open: openEntry(invoice.id),
+				})),
+			},
+			quotes: {
+				show: quotes.length > 0,
+				openList: () => this.go('list', { list: 'quotes', filter: 'all', sort: 'def' }),
+				total: money(openQuotes.reduce((sum, quote) => sum + quote.total, 0)),
+				sub: plural(openQuotes.length, 'open quote', 'open quotes'),
+				rows: quotes.slice(0, WIDGET_ROWS).map((quote) => ({
+					cls: 'gp-row gp-row--x gp-row--static gp-sw--' + quote.tone,
+					name: quote.name,
+					numLead: quote.num + SEP,
+					when: quote.when,
+					amount: quote.amount,
+					actionLabel: 'View ' + quote.name + SEP + quote.num,
+					open: openEntry(quote.id),
+				})),
+			},
+			sort: {
+				open: state.sortOpen,
+				expanded: state.sortOpen ? 'true' : 'false',
+				value: altSort ? 'alt' : 'def',
+				toggle: () => this.setState({ sortOpen: !this.state.sortOpen, menu: false }),
+				set: (event) => this.update({ sort: event.target.value === 'alt' ? 'alt' : 'def', sortOpen: false }),
+			},
+			invList: {
+				chips: chipCounts.map((entry) => chip(entry.key, entry.label, entry.count)),
+				groups: invoiceGroups,
+				none: invoiceGroups.length === 0,
+			},
+			quoteList: {
+				items: listedQuotes.map((quote) => ({
+					cls: 'gp-cd gp-cd--static gp-sw--' + quote.tone,
+					name: quote.name,
+					amount: quote.amount,
+					pill: quote.pill,
+					fact: quote.fact,
+					num: quote.num,
+					actionLabel: 'View ' + quote.name + SEP + quote.num,
+					open: openEntry(quote.id),
+				})),
+				none: listedQuotes.length === 0,
+			},
+			lb: {
+				open: !!lightboxEntry,
+				entryId: lightboxEntry ? lightboxEntry.id : '1042',
+				form: FORM_NAME,
+				close: () => this.update({ lightbox: null, orders: patchOf(store.get('orders', null)), cards: readSavedCards() }),
+				overlay: (event) => this.overlayClick(event, () => this.update({ lightbox: null, orders: patchOf(store.get('orders', null)), cards: readSavedCards() })),
+				onChange: (id, patch) => this.onEntryChange(id, patch),
+			},
+			tk: {
+				open: !!activeTask,
+				summary: activeTask ? activeTask.summary : '',
+				form: activeTask ? activeTask.form : '',
+				status: activeTask ? activeTask.status : '',
+				swatch: activeTask ? activeTask.swatch : '',
+				action: activeTask ? activeTask.action : '',
+				values: activeTask ? activeTask.values : {},
+				close: () => this.update({ task: null }),
+				overlay: (event) => this.overlayClick(event, () => this.update({ task: null })),
+				perform: () => activeTask && this.performTask(activeTask.id),
+			},
+			saved: {
+				open: state.saved,
+				close: () => this.setState({ saved: false, deleting: null }),
+				overlay: (event) => this.overlayClick(event, () => this.setState({ saved: false, deleting: null })),
+				hasCards: state.cards.length > 0,
+				empty: state.cards.length === 0,
+				collapsible: state.cards.length > 1,
+				single: state.cards.length === 1,
+				cards: state.cards.map((card) => {
+					const isExpanded = state.cards.length === 1 || expanded.includes(card.id);
+					return {
+						...cardBrandMarks(card.brand),
+						last4: card.last4,
+						expired: cardExpired(card),
+						soon: cardExpiresSoon(card),
+						expanded: isExpanded,
+						collapsed: !isExpanded,
+						expandedText: isExpanded ? 'true' : 'false',
+						headerCls: 'gp-saved__header gp-saved__header--button' + (isExpanded ? ' is-expanded' : ''),
+						name: card.name || 'No name provided',
+						nameCls: card.name ? '' : 'gp-saved__missing',
+						expiration: cardExpiration(card),
+						address: card.address || 'No address provided',
+						addressCls: card.address ? '' : 'gp-saved__missing',
+						toggle: () => this.toggleCard(card.id),
+						requestDelete: () => this.setState({ deleting: card.id }),
+					};
+				}),
+			},
+			del: {
+				open: state.saved && !!deleting,
+				brand: deleting ? deleting.brand : '',
+				last4: deleting ? deleting.last4 : '',
+				close: () => this.setState({ deleting: null }),
+				overlay: (event) => this.overlayClick(event, () => this.setState({ deleting: null })),
+				confirm: () => this.deleteCard(),
+			},
+			hasToast: state.toast !== '',
+			toast: state.toast,
+		};
+	}
+}
+</script>
+</body>
+</html>
