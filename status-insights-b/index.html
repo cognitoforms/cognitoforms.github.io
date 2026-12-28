@@ -4396,7 +4396,7 @@ let completeFlow = () => { taskBody.innerHTML = `<p class="task-card__done">Than
 function showFeedback(id) {
 	const last = FLOW.indexOf(id) === FLOW.length - 1;
 	taskBody.dataset.feedback = id;
-	taskBody.innerHTML = `<fieldset class="task-card__ease"><legend class="task-card__prompt">How easy or difficult was this task?</legend>
+	taskBody.innerHTML = `<fieldset class="task-card__ease"><legend class="task-card__prompt">How easy was this task?</legend>
 		<div class="task-card__scale">${[1, 2, 3, 4, 5, 6, 7].map(n => `<label><input type="radio" name="task-ease" value="${n}"><span>${n}</span></label>`).join('')}</div>
 		<div class="task-card__scale-ends"><span>Very difficult</span><span>Very easy</span></div></fieldset>
 		${last ? `<label for="task-comment">Anything confusing? (optional)</label><textarea class="input" id="task-comment" rows="3"></textarea>` : ''}
