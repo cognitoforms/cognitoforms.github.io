@@ -2277,7 +2277,7 @@ body.has-entry-details .task-card { right: min(calc(var(--entry-details-width, 7
 		<select id="proto-history" class="proto-panel__select"><option value="new">New form</option><option value="some">Some history</option><option value="established" selected>Established</option></select>
 		<span class="proto-panel__hint">Simulated past exits each status's baseline is built from</span>
 		<label class="proto-panel__label" for="proto-form">Form</label>
-		<select id="proto-form" class="proto-panel__select"><option value="volunteer" selected>Volunteer Application</option><option value="rental">Facility Rental Request</option></select>
+		<select id="proto-form" class="proto-panel__select"><option value="volunteer" selected>Volunteer Application</option><option value="rental">Rental Requests</option></select>
 		<span class="proto-panel__label">Usability Tasks</span>
 		<button type="button" class="proto-panel__task" data-task="review">Task 1: Longest in Review</button>
 		<button type="button" class="proto-panel__task" data-task="slowest">Task 2: Slowest Status</button>
@@ -4318,7 +4318,7 @@ let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { setDetailsWidth(); renderFilter(); }, 100); });
 
 // ---------- Forms (prototype only) ----------
-// Volunteer Application is the original form. Facility Rental Request is a second form for Task 2.
+// Volunteer Application is the original form. Rental Requests is a second form for Task 2.
 const FORMS = {
 	volunteer: {
 		name: 'Volunteer Application', statusCount: 6,
@@ -4327,7 +4327,7 @@ const FORMS = {
 		labels: { role: 'Preferred Role', location: 'Location', assigned: 'Assigned To', hours: 'Hours / Week' }
 	},
 	rental: {
-		name: 'Facility Rental Request', statusCount: 6,
+		name: 'Rental Requests', statusCount: 6,
 		statuses: [
 			{ name: 'Incomplete', color: '#d0dbdb', text: '#4b6363' },
 			{ name: 'Submitted', color: '#00B3AB', text: '#003d3a' },
@@ -4387,7 +4387,7 @@ render();
 // ---------- Session copy ----------
 // No prototype controls. Participants do Task 2 (slowest status) first, then Task 1 (longest in review).
 const FLOW = ['slowest', 'review'];
-const FLOW_NAMES = { slowest: 'Slowest status (Facility Rental Request)', review: 'Longest in review (Volunteer Application)' };
+const FLOW_NAMES = { slowest: 'Slowest status (Rental Requests)', review: 'Longest in review (Volunteer Application)' };
 let flowResults = [];
 let flowComment = '';
 let completeFlow = () => { taskBody.innerHTML = `<p class="task-card__done">Thanks! You’re all done.</p>`; };
